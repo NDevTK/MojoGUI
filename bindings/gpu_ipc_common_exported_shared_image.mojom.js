@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '160.0.8188.0';
+        const versionStr = window.mojoVersion || '160.0.8191.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -154,9 +154,10 @@ mojo.internal.bindings.gpu.mojom.SyncTokenSpec = mojo.internal.bindings.gpu.mojo
 // Struct: SharedImageExportResult
 mojo.internal.Struct(
     mojo.internal.bindings.gpu.mojom.SharedImageExportResultSpec, 'gpu.mojom.SharedImageExportResult', [
-      mojo.internal.StructField('arg_sync_tokens', 0, 0, mojo.internal.Array(mojo.internal.bindings.gpu.mojom.SyncTokenSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_write_sync_token', 0, 0, mojo.internal.bindings.gpu.mojom.SyncTokenSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_read_sync_tokens', 8, 0, mojo.internal.Array(mojo.internal.bindings.gpu.mojom.SyncTokenSpec, false), null, false, 0, undefined),
     ],
-    [[0, 16]]);
+    [[0, 24]]);
 
 // Struct: ExportedSharedImage
 mojo.internal.Struct(
