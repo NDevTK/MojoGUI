@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-29T18:25:50.168209Z",
-  "version": "160.0.8191.0",
+  "generated_at": "2026-11-30T23:01:54.224812Z",
+  "version": "160.0.8194.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -27979,6 +27979,10 @@
         "ClearUserDataForAllRegistrationsByKeyPrefix",
         "PerformStorageCleanup",
         "ApplyPolicyUpdates",
+        "StoreSyntheticResponseEntry",
+        "GetSyntheticResponseEntry",
+        "GetSyntheticResponseStorageKeys",
+        "DeleteSyntheticResponseEntries",
         "GetPurgingResourceIdsForTest",
         "GetPurgingResourceIdsForLiveVersionForTest",
         "GetPurgeableResourceIdsForTest",
@@ -66948,6 +66952,7 @@
       "imports": [
         "services/network/public/mojom/cross_origin_embedder_policy.mojom",
         "services/network/public/mojom/fetch_api.mojom",
+        "services/network/public/mojom/permissions_policy/permissions_policy.mojom",
         "third_party/blink/public/mojom/blob/blob_url_store.mojom",
         "third_party/blink/public/mojom/browser_interface_broker.mojom",
         "third_party/blink/public/mojom/frame/reporting_observer.mojom",

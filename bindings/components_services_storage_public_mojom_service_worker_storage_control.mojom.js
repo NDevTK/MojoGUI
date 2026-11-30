@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '160.0.8191.0';
+        const versionStr = window.mojoVersion || '160.0.8194.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -134,6 +134,8 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionInfoSpec = mojo.int
 if (mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionInfoSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionInfoSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionInfoSpec.$ = {};
 mojo.internal.bindings.storage.mojom.ServiceWorkerFindRegistrationResultSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerFindRegistrationResultSpec || { $: {} };
 if (mojo.internal.bindings.storage.mojom.ServiceWorkerFindRegistrationResultSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerFindRegistrationResultSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerFindRegistrationResultSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec = mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec.$ = {};
 mojo.internal.bindings.storage.mojom.ServiceWorkerUserDataSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerUserDataSpec || { $: {} };
 if (mojo.internal.bindings.storage.mojom.ServiceWorkerUserDataSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerUserDataSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerUserDataSpec.$ = {};
 mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionRef = mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionRef || {};
@@ -322,6 +324,22 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpda
 if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ParamsSpec.$ = {};
 mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParamsSpec || { $: {} };
 if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec.$ = {};
+mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec.$.structSpec && mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec.$ = {};
 mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ResponseParamsSpec = mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ResponseParamsSpec || { $: {} };
@@ -1175,6 +1193,18 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemote = class {
   applyPolicyUpdates(arg_policy_updates) {
     return this.$.applyPolicyUpdates(arg_policy_updates);
   }
+  storeSyntheticResponseEntry(arg_key, arg_scope, arg_response_head) {
+    return this.$.storeSyntheticResponseEntry(arg_key, arg_scope, arg_response_head);
+  }
+  getSyntheticResponseEntry(arg_key) {
+    return this.$.getSyntheticResponseEntry(arg_key);
+  }
+  getSyntheticResponseStorageKeys() {
+    return this.$.getSyntheticResponseStorageKeys();
+  }
+  deleteSyntheticResponseEntries(arg_keys) {
+    return this.$.deleteSyntheticResponseEntries(arg_keys);
+  }
   getPurgingResourceIdsForTest() {
     return this.$.getPurgingResourceIdsForTest();
   }
@@ -1196,6 +1226,10 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemoteCallHandle
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('storage.mojom.ServiceWorkerStorageControl', [
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1574,9 +1608,45 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemoteCallHandle
       false);
   }
 
-  getPurgingResourceIdsForTest() {
+  storeSyntheticResponseEntry(arg_key, arg_scope, arg_response_head) {
     return this.proxy.sendMessage(
       this.ordinals[37],  // ordinal
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec,
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec,
+      [arg_key, arg_scope, arg_response_head],
+      false);
+  }
+
+  getSyntheticResponseEntry(arg_key) {
+    return this.proxy.sendMessage(
+      this.ordinals[38],  // ordinal
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec,
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec,
+      [arg_key],
+      false);
+  }
+
+  getSyntheticResponseStorageKeys() {
+    return this.proxy.sendMessage(
+      this.ordinals[39],  // ordinal
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec,
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec,
+      [],
+      false);
+  }
+
+  deleteSyntheticResponseEntries(arg_keys) {
+    return this.proxy.sendMessage(
+      this.ordinals[40],  // ordinal
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec,
+      mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec,
+      [arg_keys],
+      false);
+  }
+
+  getPurgingResourceIdsForTest() {
+    return this.proxy.sendMessage(
+      this.ordinals[41],  // ordinal
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec,
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ResponseParamsSpec,
       [],
@@ -1585,7 +1655,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemoteCallHandle
 
   getPurgingResourceIdsForLiveVersionForTest(arg_version_id) {
     return this.proxy.sendMessage(
-      this.ordinals[38],  // ordinal
+      this.ordinals[42],  // ordinal
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForLiveVersionForTest_ParamsSpec,
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForLiveVersionForTest_ResponseParamsSpec,
       [arg_version_id],
@@ -1594,7 +1664,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemoteCallHandle
 
   getPurgeableResourceIdsForTest() {
     return this.proxy.sendMessage(
-      this.ordinals[39],  // ordinal
+      this.ordinals[43],  // ordinal
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgeableResourceIdsForTest_ParamsSpec,
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgeableResourceIdsForTest_ResponseParamsSpec,
       [],
@@ -1603,7 +1673,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemoteCallHandle
 
   getUncommittedResourceIdsForTest() {
     return this.proxy.sendMessage(
-      this.ordinals[40],  // ordinal
+      this.ordinals[44],  // ordinal
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetUncommittedResourceIdsForTest_ParamsSpec,
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetUncommittedResourceIdsForTest_ResponseParamsSpec,
       [],
@@ -1612,7 +1682,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlRemoteCallHandle
 
   setPurgingCompleteCallbackForTest() {
     return this.proxy.sendMessage(
-      this.ordinals[41],  // ordinal
+      this.ordinals[45],  // ordinal
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_SetPurgingCompleteCallbackForTest_ParamsSpec,
       mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_SetPurgingCompleteCallbackForTest_ResponseParamsSpec,
       [],
@@ -1637,6 +1707,10 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlReceiver = class
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('storage.mojom.ServiceWorkerStorageControl', [
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -2340,6 +2414,76 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlReceiver = class
         }
         case 37: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.storeSyntheticResponseEntry');
+          const result = this.impl.storeSyntheticResponseEntry(params.arg_key, params.arg_scope, params.arg_response_head);
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const val = (response && typeof response === 'object' && 'arg_status' in response) ? response['arg_status'] : response;
+              const resp_obj = { 'arg_status': val };
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] storeSyntheticResponseEntry FAILED:', e));
+          }
+          break;
+        }
+        case 38: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.getSyntheticResponseEntry');
+          const result = this.impl.getSyntheticResponseEntry(params.arg_key);
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const resp_obj = response;
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] getSyntheticResponseEntry FAILED:', e));
+          }
+          break;
+        }
+        case 39: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.getSyntheticResponseStorageKeys');
+          const result = this.impl.getSyntheticResponseStorageKeys();
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const resp_obj = response;
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] getSyntheticResponseStorageKeys FAILED:', e));
+          }
+          break;
+        }
+        case 40: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.deleteSyntheticResponseEntries');
+          const result = this.impl.deleteSyntheticResponseEntries(params.arg_keys);
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const val = (response && typeof response === 'object' && 'arg_status' in response) ? response['arg_status'] : response;
+              const resp_obj = { 'arg_status': val };
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] deleteSyntheticResponseEntries FAILED:', e));
+          }
+          break;
+        }
+        case 41: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForTest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getPurgingResourceIdsForTest');
           const result = this.impl.getPurgingResourceIdsForTest();
@@ -2355,7 +2499,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlReceiver = class
           }
           break;
         }
-        case 38: {
+        case 42: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgingResourceIdsForLiveVersionForTest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getPurgingResourceIdsForLiveVersionForTest');
@@ -2372,7 +2516,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlReceiver = class
           }
           break;
         }
-        case 39: {
+        case 43: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetPurgeableResourceIdsForTest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getPurgeableResourceIdsForTest');
@@ -2389,7 +2533,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlReceiver = class
           }
           break;
         }
-        case 40: {
+        case 44: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetUncommittedResourceIdsForTest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getUncommittedResourceIdsForTest');
@@ -2406,7 +2550,7 @@ mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControlReceiver = class
           }
           break;
         }
-        case 41: {
+        case 45: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_SetPurgingCompleteCallbackForTest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setPurgingCompleteCallbackForTest');
@@ -2454,6 +2598,15 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_version_reference', 0, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.storage.mojom.ServiceWorkerLiveVersionRefRemote), null, false, 0, undefined),
       mojo.internal.StructField('arg_registration', 8, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerRegistrationDataSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_resources', 16, 0, mojo.internal.Array(mojo.internal.bindings.storage.mojom.ServiceWorkerResourceRecordSpec, false), null, false, 0, undefined),
+    ],
+    [[0, 32]]);
+
+// Struct: ServiceWorkerSyntheticResponseEntry
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec, 'storage.mojom.ServiceWorkerSyntheticResponseEntry', [
+      mojo.internal.StructField('arg_scope', 0, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_captured_time', 8, 0, mojo.internal.bindings.mojo_base.mojom.TimeSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_response_head', 16, 0, mojo.internal.bindings.network.mojom.URLResponseHeadSpec, null, false, 0, undefined),
     ],
     [[0, 32]]);
 
@@ -2991,6 +3144,57 @@ mojo.internal.Struct(
 
 mojo.internal.Struct(
     mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_ApplyPolicyUpdates_ResponseParams', [
+      mojo.internal.StructField('arg_status', 0, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerDatabaseStatusSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_Params', [
+      mojo.internal.StructField('arg_key', 0, 0, mojo.internal.bindings.blink.mojom.StorageKeySpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_scope', 8, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_response_head', 16, 0, mojo.internal.bindings.network.mojom.URLResponseHeadSpec, null, false, 0, undefined),
+    ],
+    [[0, 32]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_StoreSyntheticResponseEntry_ResponseParams', [
+      mojo.internal.StructField('arg_status', 0, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerDatabaseStatusSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_Params', [
+      mojo.internal.StructField('arg_key', 0, 0, mojo.internal.bindings.blink.mojom.StorageKeySpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseEntry_ResponseParams', [
+      mojo.internal.StructField('arg_status', 0, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerDatabaseStatusSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_entry', 8, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerSyntheticResponseEntrySpec, null, true, 0, undefined),
+    ],
+    [[0, 24]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_Params', [
+    ],
+    [[0, 8]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_GetSyntheticResponseStorageKeys_ResponseParams', [
+      mojo.internal.StructField('arg_status', 0, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerDatabaseStatusSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_keys', 8, 0, mojo.internal.Array(mojo.internal.bindings.blink.mojom.StorageKeySpec, false), null, false, 0, undefined),
+    ],
+    [[0, 24]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_Params', [
+      mojo.internal.StructField('arg_keys', 0, 0, mojo.internal.Array(mojo.internal.bindings.blink.mojom.StorageKeySpec, false), null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParamsSpec, 'storage.mojom.ServiceWorkerStorageControl_DeleteSyntheticResponseEntries_ResponseParams', [
       mojo.internal.StructField('arg_status', 0, 0, mojo.internal.bindings.storage.mojom.ServiceWorkerDatabaseStatusSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);

@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '160.0.8191.0';
+        const versionStr = window.mojoVersion || '160.0.8194.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -200,6 +200,9 @@ mojo.internal.bindings.blink.mojom.WorkerMainScriptLoadParamsSpec = mojo.interna
 mojo.internal.bindings.network = mojo.internal.bindings.network || {};
 mojo.internal.bindings.network.mojom = mojo.internal.bindings.network.mojom || {};
 mojo.internal.bindings.network.mojom.CredentialsModeSpec = mojo.internal.bindings.network.mojom.CredentialsModeSpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.network = mojo.internal.bindings.network || {};
+mojo.internal.bindings.network.mojom = mojo.internal.bindings.network.mojom || {};
+mojo.internal.bindings.network.mojom.ParsedPermissionsPolicyDeclarationSpec = mojo.internal.bindings.network.mojom.ParsedPermissionsPolicyDeclarationSpec || { $: mojo.internal.OpaqueStruct.$ };
 mojo.internal.bindings.url = mojo.internal.bindings.url || {};
 mojo.internal.bindings.url.mojom = mojo.internal.bindings.url.mojom || {};
 mojo.internal.bindings.url.mojom.OriginSpec = mojo.internal.bindings.url.mojom.OriginSpec || { $: mojo.internal.OpaqueStruct.$ };
@@ -416,8 +419,8 @@ mojo.internal.bindings.blink.mojom.DedicatedWorkerHostFactoryRemote = class {
   close() {
     this.proxy.close();
   }
-  createWorkerHostAndStartScriptLoad(arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client) {
-    return this.$.createWorkerHostAndStartScriptLoad(arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client);
+  createWorkerHostAndStartScriptLoad(arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client, arg_allow_parameter) {
+    return this.$.createWorkerHostAndStartScriptLoad(arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client, arg_allow_parameter);
   }
 };
 
@@ -429,12 +432,12 @@ mojo.internal.bindings.blink.mojom.DedicatedWorkerHostFactoryRemoteCallHandler =
     ]);
   }
 
-  createWorkerHostAndStartScriptLoad(arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client) {
+  createWorkerHostAndStartScriptLoad(arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client, arg_allow_parameter) {
     return this.proxy.sendMessage(
       this.ordinals[0],  // ordinal
       mojo.internal.bindings.blink.mojom.DedicatedWorkerHostFactory_CreateWorkerHostAndStartScriptLoad_ParamsSpec,
       null,
-      [arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client],
+      [arg_token, arg_script_url, arg_credentials_mode, arg_outside_fetch_client_settings_object, arg_blob_url_token, arg_client, arg_allow_parameter],
       false);
   }
 
@@ -504,7 +507,7 @@ mojo.internal.bindings.blink.mojom.DedicatedWorkerHostFactoryReceiver = class {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.DedicatedWorkerHostFactory_CreateWorkerHostAndStartScriptLoad_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createWorkerHostAndStartScriptLoad');
-          const result = this.impl.createWorkerHostAndStartScriptLoad(params.arg_token, params.arg_script_url, params.arg_credentials_mode, params.arg_outside_fetch_client_settings_object, params.arg_blob_url_token, params.arg_client);
+          const result = this.impl.createWorkerHostAndStartScriptLoad(params.arg_token, params.arg_script_url, params.arg_credentials_mode, params.arg_outside_fetch_client_settings_object, params.arg_blob_url_token, params.arg_client, params.arg_allow_parameter);
           break;
         }
       }
@@ -558,6 +561,7 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_outside_fetch_client_settings_object', 24, 0, mojo.internal.bindings.blink.mojom.FetchClientSettingsObjectSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_blob_url_token', 32, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.blink.mojom.BlobURLTokenRemote), null, true, 0, undefined),
       mojo.internal.StructField('arg_client', 40, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.blink.mojom.DedicatedWorkerHostFactoryClientRemote), null, false, 0, undefined),
+      mojo.internal.StructField('arg_allow_parameter', 48, 0, mojo.internal.Array(mojo.internal.bindings.network.mojom.ParsedPermissionsPolicyDeclarationSpec, false), null, false, 0, undefined),
     ],
-    [[0, 56]]);
+    [[0, 64]]);
 

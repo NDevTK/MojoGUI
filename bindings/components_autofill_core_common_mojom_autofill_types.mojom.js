@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '160.0.8191.0';
+        const versionStr = window.mojoVersion || '160.0.8194.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -406,10 +406,6 @@ mojo.internal.bindings.autofill.mojom.AutofillSuggestionTriggerSource = {
   kPasswordManagerProcessedFocusedField: 17,
   kProactivePasswordRecovery: 20,
   kGlic: 21,
-  kAtMemoryContextMenu: 23,
-  kAtMemoryInactivityNudge: 24,
-  kAtMemoryKeyboardShortcut: 25,
-  kAtMemoryDoubleCtrl: 26,
   kGmailOneTimePasswordAvailable: 27,
 };
 
