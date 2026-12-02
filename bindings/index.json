@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T23:01:54.224812Z",
-  "version": "160.0.8194.0",
+  "generated_at": "2026-12-02T07:25:45.813715Z",
+  "version": "160.0.8195.8",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -12322,7 +12322,6 @@
         "OpenRecentlyClosedEntry",
         "ReplaceActiveSplitTab",
         "SaveRecentlyClosedExpandedPref",
-        "StartTabGroupTutorial",
         "MaybeShowUI"
       ],
       "metadata": {
@@ -13843,6 +13842,7 @@
         "OnLineFocusChanged",
         "OnReadAloudAudioStateChange",
         "OnAiPlaybackStateChanged",
+        "OnAiPlaybackFeedback",
         "OnLinkClicked",
         "OnImageDataRequested",
         "OnSelectionChange",
@@ -30090,24 +30090,6 @@
       }
     },
     {
-      "name": "MainFrameCounterTest",
-      "module": "content.mojom",
-      "file": "content_shell_common_main_frame_counter_test.mojom.js",
-      "methods": [
-        "HasMainFrame"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
       "name": "MemoryCoordinatorTest",
       "module": "content.mojom",
       "file": "content_shell_common_memory_coordinator_memory_coordinator_test.mojom.js",
@@ -41061,7 +41043,8 @@
         "DisableTracing",
         "ReadBuffers",
         "RequestBufferUsage",
-        "DisableTracingAndEmitJson"
+        "DisableTracingAndEmitJson",
+        "Flush"
       ],
       "metadata": {
         "usage": {
@@ -52284,6 +52267,15 @@
       ]
     },
     {
+      "filename": "chrome_browser_launchpad_mojom_launchpad_types.mojom.js",
+      "source": "chrome/browser/launchpad/mojom/launchpad_types.mojom",
+      "module": "launchpad.mojom",
+      "imports": [
+        "mojo/public/mojom/base/time.mojom",
+        "url/mojom/url.mojom"
+      ]
+    },
+    {
       "filename": "chrome_browser_lens_core_mojom_geometry.mojom.js",
       "source": "chrome/browser/lens/core/mojom/geometry.mojom",
       "module": "lens.mojom",
@@ -52798,6 +52790,7 @@
       "source": "chrome/browser/ui/webui/context_hub/context_hub.mojom",
       "module": "browser.context_hub.mojom",
       "imports": [
+        "chrome/browser/launchpad/mojom/launchpad_types.mojom",
         "mojo/public/mojom/base/time.mojom",
         "mojo/public/mojom/base/uuid.mojom",
         "skia/public/mojom/skcolor.mojom",
@@ -53211,6 +53204,7 @@
       "module": "organizer_panel.mojom",
       "imports": [
         "components/tab_groups/public/mojom/tab_group_types.mojom",
+        "mojo/public/mojom/base/time.mojom",
         "ui/gfx/geometry/mojom/geometry.mojom"
       ]
     },
@@ -53696,15 +53690,24 @@
       "source": "chrome/common/read_anything/read_anything.mojom",
       "module": "read_anything.mojom",
       "imports": [
+        "chrome/common/read_anything/read_anything_webui_enums.mojom",
         "mojo/public/mojom/base/big_string.mojom",
+        "mojo/public/mojom/base/empty.mojom",
         "mojo/public/mojom/base/file.mojom",
         "url/mojom/url.mojom",
         "skia/public/mojom/bitmap.mojom",
+        "ui/accessibility/ax_features.mojom",
         "ui/accessibility/mojom/ax_event.mojom",
         "ui/accessibility/mojom/ax_tree_id.mojom",
         "ui/accessibility/mojom/ax_tree_update.mojom",
         "mojo/public/mojom/base/values.mojom"
       ]
+    },
+    {
+      "filename": "chrome_common_read_anything_read_anything_webui_enums.mojom.js",
+      "source": "chrome/common/read_anything/read_anything_webui_enums.mojom",
+      "module": "read_anything.mojom",
+      "imports": []
     },
     {
       "filename": "chrome_common_readaloud_read_aloud.mojom.js",
@@ -58204,12 +58207,6 @@
       ]
     },
     {
-      "filename": "content_shell_common_main_frame_counter_test.mojom.js",
-      "source": "content/shell/common/main_frame_counter_test.mojom",
-      "module": "content.mojom",
-      "imports": []
-    },
-    {
       "filename": "content_shell_common_memory_coordinator_memory_coordinator_test.mojom.js",
       "source": "content/shell/common/memory_coordinator/memory_coordinator_test.mojom",
       "module": "content.mojom",
@@ -62472,6 +62469,7 @@
         "mojo/public/mojom/base/byte_string.mojom",
         "mojo/public/mojom/base/file.mojom",
         "mojo/public/mojom/base/shared_memory.mojom",
+        "mojo/public/mojom/base/time.mojom",
         "mojo/public/mojom/base/token.mojom",
         "mojo/public/mojom/base/unguessable_token.mojom"
       ]
