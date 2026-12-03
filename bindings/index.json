@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T07:25:45.813715Z",
-  "version": "160.0.8195.8",
+  "generated_at": "2026-12-03T12:10:55.003414Z",
+  "version": "161.0.8198.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -3817,7 +3817,8 @@
         "OnSidePanelStateChanged",
         "SetProfileAvatarUrl",
         "SetAccountInfo",
-        "SetSignedInAccountCount"
+        "SetSignedInAccountCount",
+        "OnLayoutConstantsVersionChanged"
       ],
       "metadata": {
         "usage": {
@@ -4168,6 +4169,7 @@
         "ClearClientStorage",
         "SetGuestUrlQueryParam",
         "GetSendTabToSelfDevices",
+        "SendTabToSelf",
         "OnTooltipImpression",
         "OnTooltipHidden",
         "SwitchAssistant",
@@ -4766,6 +4768,88 @@
       }
     },
     {
+      "name": "PageHandlerFactory",
+      "module": "launchpad.mojom",
+      "file": "chrome_browser_launchpad_mojom_launchpad.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: WebUI Binder (Restricted)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
+        ]
+      }
+    },
+    {
+      "name": "PageHandler",
+      "module": "launchpad.mojom",
+      "file": "chrome_browser_launchpad_mojom_launchpad.mojom.js",
+      "methods": [
+        "GetTasks",
+        "GenerateTasks",
+        "RunTask",
+        "OpenUrlsInTabGroup"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: launchpad.mojom.PageHandlerFactory.CreatePageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
+        ]
+      }
+    },
+    {
+      "name": "Page",
+      "module": "launchpad.mojom",
+      "file": "chrome_browser_launchpad_mojom_launchpad.mojom.js",
+      "methods": [
+        "OnTasksChanged",
+        "OnTasksGenerationStateChanged"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
+        ]
+      }
+    },
+    {
       "name": "LensPageHandlerFactory",
       "module": "lens.mojom",
       "file": "chrome_browser_lens_core_mojom_lens.mojom.js",
@@ -5053,6 +5137,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -5099,6 +5185,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -5153,7 +5241,81 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
+        ]
+      }
+    },
+    {
+      "name": "PageHandlerFactory",
+      "module": "ntp.widget_platform.mojom",
+      "file": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
+        ]
+      }
+    },
+    {
+      "name": "PageHandler",
+      "module": "ntp.widget_platform.mojom",
+      "file": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
+      "methods": [
+        "UpdateWidgetPlatformState",
+        "SetWidgetSize",
+        "SetWidgetPosition",
+        "SetActiveWidgetPreset"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: ntp.widget_platform.mojom.PageHandlerFactory.CreatePageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
+        ]
+      }
+    },
+    {
+      "name": "Page",
+      "module": "ntp.widget_platform.mojom",
+      "file": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
+      "methods": [
+        "SetWidgetPlatformState"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -5280,6 +5442,74 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kAiOverlayDialog"
+        ]
+      }
+    },
+    {
+      "name": "Page",
+      "module": "ttc_debug.mojom",
+      "file": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
+      "methods": [],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kAiOverlayDialog"
+        ]
+      }
+    },
+    {
+      "name": "PageHandler",
+      "module": "ttc_debug.mojom",
+      "file": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
+      "methods": [],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: ttc_debug.mojom.PageHandlerFactory.CreatePageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kAiOverlayDialog"
+        ]
+      }
+    },
+    {
+      "name": "PageHandlerFactory",
+      "module": "ttc_debug.mojom",
+      "file": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: WebUI Binder (Restricted)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
           "feature:kAiOverlayDialog"
         ]
       }
@@ -7788,9 +8018,10 @@
         "OnMemoryBankEntryUpdated",
         "OnMemoryBankEntriesDeleted",
         "OnTranscriptUpdate",
-        "OnAutoTabGroupsPreferencesChanged",
-        "OnTasksChanged",
-        "OnTasksGenerationStateChanged"
+        "OnSkillRecordingStarted",
+        "OnSkillRecordingActionUpdated",
+        "OnSkillRecordingStopped",
+        "OnAutoTabGroupsPreferencesChanged"
       ],
       "metadata": {
         "usage": {
@@ -7892,7 +8123,6 @@
         "ClearTopicFeedbacks",
         "GetTopicsFeedbackExportPreview",
         "GenerateTopicsFeedbackBundle",
-        "RunTodoTask",
         "OpenContextHubPage",
         "OpenWebUrl",
         "CopyAttachmentsToClipboard",
@@ -7902,8 +8132,8 @@
         "StartSkillRecording",
         "StopSkillRecording",
         "GenerateSkillFromRecording",
-        "GenerateTasks",
-        "GetTasks"
+        "GetSkillRecordingState",
+        "CloseRecordReplaySidePanel"
       ],
       "metadata": {
         "usage": {
@@ -9764,7 +9994,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -10209,6 +10441,7 @@
       "file": "chrome_browser_ui_webui_omnibox_everywhere_mojom_omnibox_everywhere.mojom.js",
       "methods": [
         "ShowContextActionMenu",
+        "OpenFileUploadDialog",
         "ShowOverflowMenu",
         "SetIsComposebox",
         "OnDismissMostVisited"
@@ -10702,8 +10935,7 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kAiOverlayDialog"
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -10726,8 +10958,7 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kAiOverlayDialog"
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -10752,8 +10983,7 @@
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kAiOverlayDialog"
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -11298,6 +11528,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11343,6 +11575,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11370,6 +11604,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11394,7 +11630,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11419,7 +11656,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11689,6 +11927,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11724,6 +11964,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11753,6 +11995,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -13641,7 +13885,8 @@
       "methods": [
         "GetHighScore",
         "UpdateHighScore",
-        "ResetHighScore"
+        "ResetHighScore",
+        "OnGameOver"
       ],
       "metadata": {
         "usage": {
@@ -13706,7 +13951,8 @@
       "module": "chrome.mojom",
       "file": "chrome_common_password_manager_remote_actor_credential_sharing.mojom.js",
       "methods": [
-        "RequestAgentAuthentication"
+        "RequestAgentAuthentication",
+        "SaveAgentPassword"
       ],
       "metadata": {
         "usage": {
@@ -14970,7 +15216,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -15435,54 +15683,6 @@
       "file": "chromecast_common_mojom_audio_socket.mojom.js",
       "methods": [
         "GetSocketDescriptor"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "CastDemoVolumeChangeObserver",
-      "module": "chromecast.shell.mojom",
-      "file": "chromecast_common_mojom_cast_demo.mojom.js",
-      "methods": [
-        "VolumeChanged"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "CastDemo",
-      "module": "chromecast.shell.mojom",
-      "file": "chromecast_common_mojom_cast_demo.mojom.js",
-      "methods": [
-        "RecordEvent",
-        "SetRetailerName",
-        "SetStoreId",
-        "GetRetailerName",
-        "GetStoreId",
-        "SetDefaultVolumeLevel",
-        "GetDefaultVolumeLevel",
-        "ApplyDefaultVolume",
-        "SetWifiCredentials",
-        "GetAvailableWifiNetworks",
-        "GetConnectionStatus",
-        "AddVolumeChangeObserver",
-        "PersistLocalStorage"
       ],
       "metadata": {
         "usage": {
@@ -23815,6 +24015,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -24461,7 +24663,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -24512,7 +24713,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -24535,7 +24735,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -24568,7 +24769,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -26132,6 +26334,7 @@
         "UpdateAimPopupEligibility",
         "UpdateSmartTabSharingActive",
         "OnPermissionPromptChanged",
+        "OnSpeechAudioLevelChanged",
         "SetRestoredTabIds",
         "SetAimThreadRestoredTabs",
         "OnScreenshotMenuClosed",
@@ -28521,7 +28724,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -28546,7 +28751,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -31449,7 +31656,6 @@
         "RequestScriptInjectionPermission",
         "GetAppInstallState",
         "Request",
-        "ResponseAck",
         "WatchedPageChange",
         "DetailedConsoleMessageAdded",
         "ContentScriptsExecuting",
@@ -31666,7 +31872,6 @@
         "DidStartServiceWorkerContext",
         "DidStopServiceWorkerContext",
         "RequestWorker",
-        "WorkerResponseAck",
         "OpenChannelToExtension",
         "OpenChannelToNativeApp",
         "OpenChannelToTab"
@@ -36874,24 +37079,6 @@
       }
     },
     {
-      "name": "SmartCardConnectionWatcher",
-      "module": "device.mojom",
-      "file": "services_device_public_mojom_smart_card.mojom.js",
-      "methods": [
-        "NotifyConnectionUsed"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
       "name": "SmartCardContext",
       "module": "device.mojom",
       "file": "services_device_public_mojom_smart_card.mojom.js",
@@ -39546,6 +39733,7 @@
         "SetBroadcast",
         "SetSendBufferSize",
         "SetReceiveBufferSize",
+        "SetDiffServCodePoint",
         "JoinGroup",
         "LeaveGroup",
         "ReceiveMore",
@@ -39597,8 +39785,7 @@
           "associated": [],
           "direct": [
             "Internal Interface: network.mojom.NetworkService.InterceptUrlLoaderForBodyDecoding",
-            "Internal Interface: network.mojom.URLLoaderFactory.CreateLoaderAndStart",
-            "Internal Interface: blink.mojom.Blob.Load"
+            "Internal Interface: network.mojom.URLLoaderFactory.CreateLoaderAndStart"
           ]
         },
         "scope": "context",
@@ -40004,7 +40191,8 @@
         "GetProbabilitiesBlocking",
         "SetPriority",
         "AsrStream",
-        "Hint"
+        "Hint",
+        "ScoreTokens"
       ],
       "metadata": {
         "usage": {
@@ -40550,8 +40738,6 @@
       "file": "services_screen_ai_public_mojom_screen_ai_service.mojom.js",
       "methods": [
         "ExtractMainContent",
-        "ExtractMainNode",
-        "IdentifyMainNode",
         "SetClientType"
       ],
       "metadata": {
@@ -40958,6 +41144,7 @@
       "methods": [
         "CommitData",
         "RegisterDataSource",
+        "OnInitialDataSourcesRegistered",
         "UpdateDataSource",
         "RegisterTraceWriter",
         "UnregisterTraceWriter"
@@ -43198,8 +43385,7 @@
         "AsDataPipeGetter",
         "ReadAll",
         "ReadRange",
-        "Load",
-        "CaptureSnapshot",
+        "GetMetadata",
         "GetInternalUUID"
       ],
       "metadata": {
@@ -49762,6 +49948,11 @@
         },
         "scope": "context",
         "category": "internal",
+        "gates": [
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
+        ],
         "scrambled": false
       }
     },
@@ -50645,7 +50836,9 @@
         "gates": [
           "feature:kSubApps",
           "feature:kPaymentLinkDetection",
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -50692,7 +50885,9 @@
         "gates": [
           "feature:kSubApps",
           "feature:kPaymentLinkDetection",
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -51155,7 +51350,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -51182,7 +51379,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kLaunchpad",
+          "feature:kNtpLaunchpadWidget"
         ]
       }
     },
@@ -52225,6 +52424,7 @@
       "source": "chrome/browser/glic/host/glic_internals.mojom",
       "module": "glic.mojom",
       "imports": [
+        "chrome/browser/glic/host/glic_provider_feature.mojom",
         "chrome/common/glic_enums.mojom",
         "mojo/public/mojom/base/time.mojom",
         "url/mojom/url.mojom"
@@ -52233,6 +52433,12 @@
     {
       "filename": "chrome_browser_glic_host_glic_overlay.mojom.js",
       "source": "chrome/browser/glic/host/glic_overlay.mojom",
+      "module": "glic.mojom",
+      "imports": []
+    },
+    {
+      "filename": "chrome_browser_glic_host_glic_provider_feature.mojom.js",
+      "source": "chrome/browser/glic/host/glic_provider_feature.mojom",
       "module": "glic.mojom",
       "imports": []
     },
@@ -52264,6 +52470,16 @@
         "skia/public/mojom/bitmap.mojom",
         "mojo/public/mojom/base/generic_pending_associated_receiver.mojom",
         "mojo/public/mojom/base/unguessable_token.mojom"
+      ]
+    },
+    {
+      "filename": "chrome_browser_launchpad_mojom_launchpad.mojom.js",
+      "source": "chrome/browser/launchpad/mojom/launchpad.mojom",
+      "module": "launchpad.mojom",
+      "imports": [
+        "chrome/browser/launchpad/mojom/features.mojom",
+        "chrome/browser/launchpad/mojom/launchpad_types.mojom",
+        "url/mojom/url.mojom"
       ]
     },
     {
@@ -52438,6 +52654,12 @@
       ]
     },
     {
+      "filename": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
+      "source": "chrome/browser/new_tab_page/modules/widget_platform/widget_platform.mojom",
+      "module": "ntp.widget_platform.mojom",
+      "imports": []
+    },
+    {
       "filename": "chrome_browser_pwc_pwc.mojom.js",
       "source": "chrome/browser/pwc/pwc.mojom",
       "module": "pwc.mojom",
@@ -52469,6 +52691,12 @@
         "mojo/public/mojom/base/values.mojom",
         "ui/gfx/geometry/mojom/geometry.mojom"
       ]
+    },
+    {
+      "filename": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
+      "source": "chrome/browser/ttc/debug/ttc_debug.mojom",
+      "module": "ttc_debug.mojom",
+      "imports": []
     },
     {
       "filename": "chrome_browser_ui_views_drive_picker_host_drive_picker_result_handler.mojom.js",
@@ -52790,7 +53018,6 @@
       "source": "chrome/browser/ui/webui/context_hub/context_hub.mojom",
       "module": "browser.context_hub.mojom",
       "imports": [
-        "chrome/browser/launchpad/mojom/launchpad_types.mojom",
         "mojo/public/mojom/base/time.mojom",
         "mojo/public/mojom/base/uuid.mojom",
         "skia/public/mojom/skcolor.mojom",
@@ -53662,7 +53889,9 @@
       "filename": "chrome_common_password_manager_remote_actor_credential_sharing.mojom.js",
       "source": "chrome/common/password_manager/remote_actor_credential_sharing.mojom",
       "module": "chrome.mojom",
-      "imports": []
+      "imports": [
+        "mojo/public/mojom/base/string16.mojom"
+      ]
     },
     {
       "filename": "chrome_common_plugin.mojom.js",
@@ -54149,14 +54378,6 @@
       "source": "chromecast/common/mojom/audio_socket.mojom",
       "module": "chromecast.mojom",
       "imports": []
-    },
-    {
-      "filename": "chromecast_common_mojom_cast_demo.mojom.js",
-      "source": "chromecast/common/mojom/cast_demo.mojom",
-      "module": "chromecast.shell.mojom",
-      "imports": [
-        "mojo/public/mojom/base/values.mojom"
-      ]
     },
     {
       "filename": "chromecast_common_mojom_feature_manager.mojom.js",
@@ -58539,7 +58760,6 @@
       "source": "extensions/common/mojom/frame.mojom",
       "module": "extensions.mojom",
       "imports": [
-        "mojo/public/mojom/base/uuid.mojom",
         "extensions/common/mojom/code_injection.mojom",
         "extensions/common/mojom/context_type.mojom",
         "extensions/common/mojom/extra_response_data.mojom",
@@ -58683,7 +58903,6 @@
       "module": "extensions.mojom",
       "imports": [
         "mojo/public/mojom/base/unguessable_token.mojom",
-        "mojo/public/mojom/base/uuid.mojom",
         "extensions/common/mojom/event_dispatcher.mojom",
         "extensions/common/mojom/extension_id.mojom",
         "extensions/common/mojom/extra_response_data.mojom",
@@ -62322,7 +62541,6 @@
       "imports": [
         "skia/public/mojom/bitmap.mojom",
         "ui/accessibility/ax_features.mojom",
-        "ui/accessibility/mojom/ax_tree_id.mojom",
         "ui/accessibility/mojom/ax_tree_update.mojom",
         "ui/gfx/geometry/mojom/geometry.mojom"
       ]
@@ -63812,9 +64030,7 @@
       "module": "blink.mojom",
       "imports": [
         "mojo/public/mojom/base/time.mojom",
-        "services/network/public/mojom/data_pipe_getter.mojom",
-        "services/network/public/mojom/http_request_headers.mojom",
-        "services/network/public/mojom/url_loader.mojom"
+        "services/network/public/mojom/data_pipe_getter.mojom"
       ]
     },
     {
