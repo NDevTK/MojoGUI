@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T12:10:55.003414Z",
-  "version": "161.0.8198.0",
+  "generated_at": "2026-12-04T18:35:25.299454Z",
+  "version": "161.0.8200.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -4664,6 +4664,7 @@
       "methods": [
         "RequestConsent",
         "GetExplanation",
+        "OnExplanationShown",
         "OpenTabForSearch",
         "AskGemini"
       ],
@@ -4972,7 +4973,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kActorTaskUi"
+        ]
       }
     },
     {
@@ -4990,7 +4994,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kActorTaskUi"
+        ]
       }
     },
     {
@@ -5115,7 +5122,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -5163,7 +5171,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -5215,6 +5224,7 @@
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5258,12 +5268,16 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+            "Source: WebUI Binder (Restricted)"
           ]
         },
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kNtpNextFeatures",
+          "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5289,6 +5303,10 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kNtpNextFeatures",
+          "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5314,6 +5332,10 @@
           "feature:kWebPayments",
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
+          "feature:kNtpNextFeatures",
+          "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5450,7 +5472,9 @@
       "name": "Page",
       "module": "ttc_debug.mojom",
       "file": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
-      "methods": [],
+      "methods": [
+        "OnState"
+      ],
       "metadata": {
         "usage": {
           "associated": [],
@@ -5474,7 +5498,9 @@
       "name": "PageHandler",
       "module": "ttc_debug.mojom",
       "file": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
-      "methods": [],
+      "methods": [
+        "RequestState"
+      ],
       "metadata": {
         "usage": {
           "associated": [],
@@ -8218,6 +8244,7 @@
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kNtpFooter"
         ]
       }
@@ -8244,6 +8271,7 @@
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kNtpFooter"
         ]
       }
@@ -8284,7 +8312,8 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -8315,7 +8344,8 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -8344,7 +8374,8 @@
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -8696,7 +8727,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -9910,7 +9942,6 @@
       "methods": [
         "StartActionChipsRetrieval",
         "ActivateMetricsFunnel",
-        "SetActionChipsVisibility",
         "NavigateToAim"
       ],
       "metadata": {
@@ -9925,7 +9956,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -9973,7 +10005,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -10044,7 +10077,6 @@
         "GetModulesOrder",
         "UpdateModulesLoadable",
         "SetModulesDisabled",
-        "UpdateActionChipsVisibility",
         "UpdateFooterVisibility",
         "IncrementComposeButtonShownCount",
         "MaybeTriggerAutomaticCustomizeChromePromo",
@@ -10084,7 +10116,6 @@
         "SetTheme",
         "SetDisabledModules",
         "SetModulesLoadable",
-        "SetActionChipsVisibility",
         "ShowWebstoreToast",
         "SetWallpaperSearchButtonVisibility",
         "FooterVisibilityUpdated",
@@ -11485,7 +11516,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -11506,7 +11538,54 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
+        ]
+      }
+    },
+    {
+      "name": "PageHandlerFactory",
+      "module": "actor_task.mojom",
+      "file": "chrome_browser_ui_webui_side_panel_actor_task_actor_task.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi"
+        ]
+      }
+    },
+    {
+      "name": "PageHandler",
+      "module": "actor_task.mojom",
+      "file": "chrome_browser_ui_webui_side_panel_actor_task_actor_task.mojom.js",
+      "methods": [
+        "ShowUI"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: actor_task.mojom.PageHandlerFactory.CreatePageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -11682,7 +11761,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -11713,8 +11793,6 @@
         "OpenNtpManagedByPage",
         "SetModulesVisible",
         "SetModuleDisabled",
-        "SetToolChipsVisible",
-        "UpdateToolChipsSettings",
         "UpdateScrollToSection",
         "UpdateAttachedTabState",
         "UpdateNtpManagedByName",
@@ -11733,7 +11811,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -11744,7 +11823,6 @@
       "methods": [
         "SetModulesSettings",
         "SetMostVisitedSettings",
-        "SetToolsSettings",
         "SetFooterSettings",
         "SetTheme",
         "SetThemeEditable",
@@ -11764,7 +11842,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -13166,7 +13245,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -13190,7 +13270,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -13219,7 +13300,8 @@
           "feature:kInstallElement",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -13242,7 +13324,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -13273,7 +13356,8 @@
           "feature:kInstallElement",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -13308,7 +13392,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -14275,7 +14360,8 @@
       "methods": [
         "SetInitialConfiguration",
         "SetConfiguration",
-        "SetConfigurationOnProcessLockUpdate"
+        "SetConfigurationOnProcessLockUpdate",
+        "SetContentSettingsManager"
       ],
       "metadata": {
         "usage": {
@@ -21430,7 +21516,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kPolicyPageMojoMigration"
+          "feature:kPolicyPageMojoMigration",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24043,7 +24130,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kActorTaskUi"
+        ]
       }
     },
     {
@@ -24064,7 +24154,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24132,7 +24223,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24172,7 +24264,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24193,7 +24286,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24258,7 +24352,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24283,7 +24378,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24311,7 +24407,8 @@
           "feature:kInstallElement",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -24392,7 +24489,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kPolicyPageMojoMigration"
+          "feature:kPolicyPageMojoMigration",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -26230,6 +26328,7 @@
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26303,6 +26402,7 @@
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26357,6 +26457,7 @@
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -43001,7 +43102,8 @@
         "OnStreaming",
         "OnStreamingThought",
         "OnToolCalls",
-        "OnContextOverflow"
+        "OnContextOverflow",
+        "OnExecutionDuration"
       ],
       "metadata": {
         "usage": {
@@ -49949,6 +50051,10 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kNtpNextFeatures",
+          "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
           "feature:kNtpLaunchpadWidget"
@@ -50678,8 +50784,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -50713,8 +50819,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -51201,7 +51307,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -51239,7 +51346,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -51263,7 +51371,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule"
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -51284,7 +51393,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpCalendarModule"
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -51308,7 +51417,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -51329,7 +51439,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter"
+          "feature:kNtpFooter",
+          "feature:kActorTaskUi"
         ]
       }
     },
@@ -53487,6 +53598,12 @@
         "mojo/public/mojom/base/string16.mojom",
         "ui/gfx/range/mojom/range.mojom"
       ]
+    },
+    {
+      "filename": "chrome_browser_ui_webui_side_panel_actor_task_actor_task.mojom.js",
+      "source": "chrome/browser/ui/webui/side_panel/actor_task/actor_task.mojom",
+      "module": "actor_task.mojom",
+      "imports": []
     },
     {
       "filename": "chrome_browser_ui_webui_side_panel_bookmarks_bookmarks.mojom.js",
@@ -63940,6 +64057,7 @@
       "source": "third_party/blink/public/mojom/ai/model_streaming_responder.mojom",
       "module": "blink.mojom",
       "imports": [
+        "mojo/public/mojom/base/time.mojom",
         "mojo/public/mojom/base/values.mojom",
         "third_party/blink/public/mojom/ai/ai_common.mojom"
       ]
