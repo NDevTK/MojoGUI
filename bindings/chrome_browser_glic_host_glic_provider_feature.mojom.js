@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8202.0';
+        const versionStr = window.mojoVersion || '161.0.8204.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -144,18 +144,17 @@ mojo.internal.bindings.glic.mojom.GlicFeature = {
   kSkills: 11,
   kGooglePageInvocation: 12,
   kMarketingAutoOpen: 13,
-  kWebContinuity: 14,
-  kIndigoOpenGlic: 15,
-  kAutofill: 16,
-  kAiOverlay: 17,
-  kDynamicChromeTools: 18,
-  kPersonalContext: 19,
-  kTextSelectionContextMenu: 20,
-  kDrivePicker: 21,
-  kSmartSuggestionContextMenu: 22,
-  kGeminiAppsActivity: 23,
-  kGuestUrlPresetControls: 24,
-  kExperimentalTriggeringScreenshot: 25,
+  kIndigoOpenGlic: 14,
+  kAutofill: 15,
+  kAiOverlay: 16,
+  kDynamicChromeTools: 17,
+  kPersonalContext: 18,
+  kTextSelectionContextMenu: 19,
+  kDrivePicker: 20,
+  kSmartSuggestionContextMenu: 21,
+  kGeminiAppsActivity: 22,
+  kGuestUrlPresetControls: 23,
+  kExperimentalTriggeringScreenshot: 24,
 };
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)

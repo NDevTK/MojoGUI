@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T18:34:07.381189Z",
-  "version": "161.0.8202.0",
+  "generated_at": "2026-12-06T18:25:15.389287Z",
+  "version": "161.0.8204.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -4167,6 +4167,7 @@
         "SubscribeToPageMetadata",
         "SwitchConversation",
         "RegisterConversation",
+        "UpdateConversationStatus",
         "SetOnboardingCompleted",
         "SubscribeToTabData",
         "SubscribeToTabFavicon",

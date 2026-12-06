@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8202.0';
+        const versionStr = window.mojoVersion || '161.0.8204.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -177,6 +177,7 @@ mojo.internal.bindings.glic.mojom.DrivePickerErrorReasonSpec = mojo.internal.bin
 mojo.internal.bindings.glic.mojom.ClientCapabilitiesSpec = mojo.internal.bindings.glic.mojom.ClientCapabilitiesSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.AssistantTargetSpec = mojo.internal.bindings.glic.mojom.AssistantTargetSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.SwitchAssistantResultSpec = mojo.internal.bindings.glic.mojom.SwitchAssistantResultSpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.glic.mojom.ConversationAttentionReasonSpec = mojo.internal.bindings.glic.mojom.ConversationAttentionReasonSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.GetContextResultSpec = mojo.internal.bindings.glic.mojom.GetContextResultSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.GetContextResultSpec.$.structSpec && mojo.internal.bindings.glic.mojom.GetContextResultSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.GetContextResultSpec.$ = {};
 mojo.internal.bindings.glic.mojom.ScrollToSelectorSpec = mojo.internal.bindings.glic.mojom.ScrollToSelectorSpec || { $: {} };
@@ -195,6 +196,8 @@ mojo.internal.bindings.glic.mojom.DrivePickerResultSpec = mojo.internal.bindings
 if (mojo.internal.bindings.glic.mojom.DrivePickerResultSpec.$.structSpec && mojo.internal.bindings.glic.mojom.DrivePickerResultSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.DrivePickerResultSpec.$ = {};
 mojo.internal.bindings.glic.mojom.ActuationLocalityStateSpec = mojo.internal.bindings.glic.mojom.ActuationLocalityStateSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.ActuationLocalityStateSpec.$.structSpec && mojo.internal.bindings.glic.mojom.ActuationLocalityStateSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.ActuationLocalityStateSpec.$ = {};
+mojo.internal.bindings.glic.mojom.ConversationStatusSpec = mojo.internal.bindings.glic.mojom.ConversationStatusSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.ConversationStatusSpec.$.structSpec && mojo.internal.bindings.glic.mojom.ConversationStatusSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.ConversationStatusSpec.$ = {};
 mojo.internal.bindings.glic.mojom.GeminiEnterpriseSettingsSpec = mojo.internal.bindings.glic.mojom.GeminiEnterpriseSettingsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.GeminiEnterpriseSettingsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.GeminiEnterpriseSettingsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.GeminiEnterpriseSettingsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.ZssConfigSpec = mojo.internal.bindings.glic.mojom.ZssConfigSpec || { $: {} };
@@ -337,6 +340,8 @@ mojo.internal.bindings.glic.mojom.SwitchAssistantResponseSpec = mojo.internal.bi
 if (mojo.internal.bindings.glic.mojom.SwitchAssistantResponseSpec.$.structSpec && mojo.internal.bindings.glic.mojom.SwitchAssistantResponseSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.SwitchAssistantResponseSpec.$ = {};
 mojo.internal.bindings.glic.mojom.LocalActuationTabSpec = mojo.internal.bindings.glic.mojom.LocalActuationTabSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.LocalActuationTabSpec.$.structSpec && mojo.internal.bindings.glic.mojom.LocalActuationTabSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.LocalActuationTabSpec.$ = {};
+mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec = mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec.$.structSpec && mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec.$ = {};
 mojo.internal.bindings.glic.mojom.PinCandidatesObserver = mojo.internal.bindings.glic.mojom.PinCandidatesObserver || {};
 mojo.internal.bindings.glic.mojom.PinCandidatesObserverSpec = mojo.internal.bindings.glic.mojom.PinCandidatesObserverSpec || { $ : {} };
 if (mojo.internal.bindings.glic.mojom.PinCandidatesObserverSpec.$.structSpec && mojo.internal.bindings.glic.mojom.PinCandidatesObserverSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.PinCandidatesObserverSpec.$ = {};
@@ -697,6 +702,8 @@ mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ParamsSp
 if (mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ResponseParamsSpec = mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ResponseParamsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.WebClientHandler_RegisterConversation_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec = mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec = mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToTabData_ParamsSpec = mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToTabData_ParamsSpec || { $: {} };
@@ -979,6 +986,9 @@ mojo.internal.bindings.glic.mojom.AdditionalContextPartSpec = mojo.internal.bind
 mojo.internal.bindings.glic = mojo.internal.bindings.glic || {};
 mojo.internal.bindings.glic.mojom = mojo.internal.bindings.glic.mojom || {};
 mojo.internal.bindings.glic.mojom.CapturedRegionSpec = mojo.internal.bindings.glic.mojom.CapturedRegionSpec || { $: mojo.internal.OpaqueStruct.$ };
+mojo.internal.bindings.glic = mojo.internal.bindings.glic || {};
+mojo.internal.bindings.glic.mojom = mojo.internal.bindings.glic.mojom || {};
+mojo.internal.bindings.glic.mojom.ConversationStatusSpec = mojo.internal.bindings.glic.mojom.ConversationStatusSpec || { $: mojo.internal.OpaqueStruct.$ };
 mojo.internal.bindings.glic = mojo.internal.bindings.glic || {};
 mojo.internal.bindings.glic.mojom = mojo.internal.bindings.glic.mojom || {};
 mojo.internal.bindings.glic.mojom.DrivePickerResultSpec = mojo.internal.bindings.glic.mojom.DrivePickerResultSpec || { $: mojo.internal.OpaqueStruct.$ };
@@ -1452,6 +1462,14 @@ mojo.internal.bindings.glic.mojom.SwitchAssistantResult = {
   kSuccess: 1,
   kErrorNotAllowed: 2,
   kErrorInvalidTarget: 3,
+};
+
+// Enum: ConversationAttentionReason
+mojo.internal.bindings.glic.mojom.ConversationAttentionReason = {
+  kUnknown: 0,
+  kConfirmation: 1,
+  kClarification: 2,
+  kAuthorization: 3,
 };
 
 // Interface: PinCandidatesObserver
@@ -3476,6 +3494,9 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemote = class {
   registerConversation(arg_info) {
     return this.$.registerConversation(arg_info);
   }
+  updateConversationStatus(arg_status) {
+    return this.$.updateConversationStatus(arg_status);
+  }
   setOnboardingCompleted() {
     return this.$.setOnboardingCompleted();
   }
@@ -3524,6 +3545,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('glic.mojom.WebClientHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -4341,9 +4363,18 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
       false);
   }
 
-  setOnboardingCompleted() {
+  updateConversationStatus(arg_status) {
     return this.proxy.sendMessage(
       this.ordinals[80],  // ordinal
+      mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec,
+      null,
+      [arg_status],
+      false);
+  }
+
+  setOnboardingCompleted() {
+    return this.proxy.sendMessage(
+      this.ordinals[81],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec,
       null,
       [],
@@ -4352,7 +4383,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   subscribeToTabData(arg_tab_id, arg_receiver) {
     return this.proxy.sendMessage(
-      this.ordinals[81],  // ordinal
+      this.ordinals[82],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToTabData_ParamsSpec,
       null,
       [arg_tab_id, arg_receiver],
@@ -4361,7 +4392,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   subscribeToTabFavicon(arg_tab_id, arg_receiver) {
     return this.proxy.sendMessage(
-      this.ordinals[82],  // ordinal
+      this.ordinals[83],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToTabFavicon_ParamsSpec,
       null,
       [arg_tab_id, arg_receiver],
@@ -4370,7 +4401,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   createGeminiEnterpriseHandler(arg_receiver) {
     return this.proxy.sendMessage(
-      this.ordinals[83],  // ordinal
+      this.ordinals[84],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_CreateGeminiEnterpriseHandler_ParamsSpec,
       null,
       [arg_receiver],
@@ -4379,7 +4410,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   setClientStorageItem(arg_key, arg_value) {
     return this.proxy.sendMessage(
-      this.ordinals[84],  // ordinal
+      this.ordinals[85],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SetClientStorageItem_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_SetClientStorageItem_ResponseParamsSpec,
       [arg_key, arg_value],
@@ -4388,7 +4419,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   clearClientStorage() {
     return this.proxy.sendMessage(
-      this.ordinals[85],  // ordinal
+      this.ordinals[86],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_ClearClientStorage_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_ClearClientStorage_ResponseParamsSpec,
       [],
@@ -4397,7 +4428,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   setGuestUrlQueryParam(arg_key, arg_value) {
     return this.proxy.sendMessage(
-      this.ordinals[86],  // ordinal
+      this.ordinals[87],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SetGuestUrlQueryParam_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_SetGuestUrlQueryParam_ResponseParamsSpec,
       [arg_key, arg_value],
@@ -4406,7 +4437,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   getSendTabToSelfDevices() {
     return this.proxy.sendMessage(
-      this.ordinals[87],  // ordinal
+      this.ordinals[88],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_GetSendTabToSelfDevices_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_GetSendTabToSelfDevices_ResponseParamsSpec,
       [],
@@ -4415,7 +4446,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   sendTabToSelf(arg_request) {
     return this.proxy.sendMessage(
-      this.ordinals[88],  // ordinal
+      this.ordinals[89],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SendTabToSelf_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_SendTabToSelf_ResponseParamsSpec,
       [arg_request],
@@ -4424,7 +4455,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   onTooltipImpression(arg_impression) {
     return this.proxy.sendMessage(
-      this.ordinals[89],  // ordinal
+      this.ordinals[90],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_OnTooltipImpression_ParamsSpec,
       null,
       [arg_impression],
@@ -4433,7 +4464,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   onTooltipHidden() {
     return this.proxy.sendMessage(
-      this.ordinals[90],  // ordinal
+      this.ordinals[91],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_OnTooltipHidden_ParamsSpec,
       null,
       [],
@@ -4442,7 +4473,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   switchAssistant(arg_options) {
     return this.proxy.sendMessage(
-      this.ordinals[91],  // ordinal
+      this.ordinals[92],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SwitchAssistant_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_SwitchAssistant_ResponseParamsSpec,
       [arg_options],
@@ -4451,7 +4482,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   showDrivePicker(arg_options) {
     return this.proxy.sendMessage(
-      this.ordinals[92],  // ordinal
+      this.ordinals[93],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_ShowDrivePicker_ParamsSpec,
       mojo.internal.bindings.glic.mojom.WebClientHandler_ShowDrivePicker_ResponseParamsSpec,
       [arg_options],
@@ -4460,7 +4491,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerRemoteCallHandler = class {
 
   subscribeToActionFirstSuggestions(arg_handler) {
     return this.proxy.sendMessage(
-      this.ordinals[93],  // ordinal
+      this.ordinals[94],  // ordinal
       mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToActionFirstSuggestions_ParamsSpec,
       null,
       [arg_handler],
@@ -4485,6 +4516,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('glic.mojom.WebClientHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -5485,33 +5517,40 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
         }
         case 80: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.updateConversationStatus');
+          const result = this.impl.updateConversationStatus(params.arg_status);
+          break;
+        }
+        case 81: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setOnboardingCompleted');
           const result = this.impl.setOnboardingCompleted();
           break;
         }
-        case 81: {
+        case 82: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToTabData_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.subscribeToTabData');
           const result = this.impl.subscribeToTabData(params.arg_tab_id, params.arg_receiver);
           break;
         }
-        case 82: {
+        case 83: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToTabFavicon_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.subscribeToTabFavicon');
           const result = this.impl.subscribeToTabFavicon(params.arg_tab_id, params.arg_receiver);
           break;
         }
-        case 83: {
+        case 84: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_CreateGeminiEnterpriseHandler_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createGeminiEnterpriseHandler');
           const result = this.impl.createGeminiEnterpriseHandler(params.arg_receiver);
           break;
         }
-        case 84: {
+        case 85: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SetClientStorageItem_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setClientStorageItem');
@@ -5528,7 +5567,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 85: {
+        case 86: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_ClearClientStorage_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.clearClientStorage');
@@ -5545,7 +5584,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 86: {
+        case 87: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SetGuestUrlQueryParam_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setGuestUrlQueryParam');
@@ -5562,7 +5601,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 87: {
+        case 88: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_GetSendTabToSelfDevices_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getSendTabToSelfDevices');
@@ -5580,7 +5619,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 88: {
+        case 89: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SendTabToSelf_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.sendTabToSelf');
@@ -5598,21 +5637,21 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 89: {
+        case 90: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_OnTooltipImpression_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onTooltipImpression');
           const result = this.impl.onTooltipImpression(params.arg_impression);
           break;
         }
-        case 90: {
+        case 91: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_OnTooltipHidden_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onTooltipHidden');
           const result = this.impl.onTooltipHidden();
           break;
         }
-        case 91: {
+        case 92: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SwitchAssistant_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.switchAssistant');
@@ -5630,7 +5669,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 92: {
+        case 93: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_ShowDrivePicker_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.showDrivePicker');
@@ -5648,7 +5687,7 @@ mojo.internal.bindings.glic.mojom.WebClientHandlerReceiver = class {
           }
           break;
         }
-        case 93: {
+        case 94: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.WebClientHandler_SubscribeToActionFirstSuggestions_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.subscribeToActionFirstSuggestions');
@@ -7901,6 +7940,36 @@ mojo.internal.Union(
       },
     });
 
+// Union: ConversationStatus
+mojo.internal.Union(
+    mojo.internal.bindings.glic.mojom.ConversationStatusSpec, 'glic.mojom.ConversationStatus', {
+      'arg_idle': {
+        'ordinal': 0,
+        'type': mojo.internal.bindings.mojo_base.mojom.EmptySpec,
+        'nullable': false,
+      },
+      'arg_responding': {
+        'ordinal': 1,
+        'type': mojo.internal.bindings.mojo_base.mojom.EmptySpec,
+        'nullable': false,
+      },
+      'arg_needs_attention': {
+        'ordinal': 2,
+        'type': mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec,
+        'nullable': false,
+      },
+      'arg_response_ready': {
+        'ordinal': 3,
+        'type': mojo.internal.bindings.mojo_base.mojom.EmptySpec,
+        'nullable': false,
+      },
+      'arg_error': {
+        'ordinal': 4,
+        'type': mojo.internal.bindings.mojo_base.mojom.EmptySpec,
+        'nullable': false,
+      },
+    });
+
 // Struct: GeminiEnterpriseSettings
 mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.GeminiEnterpriseSettingsSpec, 'glic.mojom.GeminiEnterpriseSettings', [
@@ -8601,6 +8670,13 @@ mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.LocalActuationTabSpec, 'glic.mojom.LocalActuationTab', [
       mojo.internal.StructField('arg_is_adjacent', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_tab_id', 4, 0, mojo.internal.Int32, 0, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+// Struct: ConversationNeedsAttention
+mojo.internal.Struct(
+    mojo.internal.bindings.glic.mojom.ConversationNeedsAttentionSpec, 'glic.mojom.ConversationNeedsAttention', [
+      mojo.internal.StructField('arg_reason', 0, 0, mojo.internal.bindings.glic.mojom.ConversationAttentionReasonSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
 mojo.internal.Struct(
@@ -9606,6 +9682,12 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_error_reason', 0, 0, mojo.internal.bindings.glic.mojom.RegisterConversationErrorReasonSpec, null, true, 0, undefined),
     ],
     [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.glic.mojom.WebClientHandler_UpdateConversationStatus_ParamsSpec, 'glic.mojom.WebClientHandler_UpdateConversationStatus_Params', [
+      mojo.internal.StructField('arg_status', 0, 0, mojo.internal.bindings.glic.mojom.ConversationStatusSpec, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.WebClientHandler_SetOnboardingCompleted_ParamsSpec, 'glic.mojom.WebClientHandler_SetOnboardingCompleted_Params', [
