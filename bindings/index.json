@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T18:25:15.389287Z",
-  "version": "161.0.8204.0",
+  "generated_at": "2026-12-07T23:30:24.937280Z",
+  "version": "161.0.8207.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -4524,167 +4524,6 @@
       }
     },
     {
-      "name": "PreloadPage",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_webui.mojom.js",
-      "methods": [
-        "SetProfileReadyState",
-        "OnGuestNavigationStarted",
-        "OnGuestNavigated",
-        "OnGuestMainPageLoaded",
-        "OnGuestProcessGone",
-        "WebClientStateChanged"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "Page",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_webui.mojom.js",
-      "methods": [
-        "IntentToShow",
-        "WaitForLoad",
-        "SetProfileReadyState",
-        "UpdatePageState",
-        "ClientReadyStateChanged",
-        "ShowPendingProviderChange",
-        "ShowProviderSwitchNotice",
-        "HideProviderSwitchNotice",
-        "Zoom"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kWebPayments",
-          "feature:kWebAppInstallation",
-          "feature:kInstallElement",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
-      "name": "GlicPreloadHandler",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_webui.mojom.js",
-      "methods": [
-        "PrepareForClient"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: glic.mojom.GlicPreloadHandlerFactory.CreatePreloadHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
-      "name": "GlicPreloadHandlerFactory",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_webui.mojom.js",
-      "methods": [
-        "CreatePreloadHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
-      "name": "PageHandlerFactory",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_webui.mojom.js",
-      "methods": [
-        "CreatePageHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
-      "name": "PageHandler",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_webui.mojom.js",
-      "methods": [
-        "PrepareForClient",
-        "WebviewCommitted",
-        "OpenLinkInPopup",
-        "OpenLinkInNewTab",
-        "OnZoomLevelChange",
-        "ShouldAllowGeolocationPermissionRequest",
-        "ClosePanel",
-        "OpenHelpCenterTopicAndClosePanel",
-        "OpenProfilePickerAndClosePanel",
-        "OpenDisabledByAdminLinkAndClosePanel",
-        "SignInAndClosePanel",
-        "RelaunchForProviderChange",
-        "AcknowledgeProviderSwitchNotice",
-        "ResizeWidget",
-        "OnWebUiStateChanged",
-        "NotifyClientLoadError",
-        "OnClientLoadFailed"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: glic.mojom.PageHandlerFactory.CreatePageHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
       "name": "ExplainFulfillment",
       "module": "glic.selection",
       "file": "chrome_browser_glic_selection_explain_fulfillment.mojom.js",
@@ -8240,9 +8079,6 @@
       "module": "browser.context_hub.mojom",
       "file": "chrome_browser_ui_webui_context_hub_context_hub.mojom.js",
       "methods": [
-        "OnAutoTodosChanged",
-        "OnFirstPartyAutoTodosGenerationStateChanged",
-        "OnThirdPartyAutoTodosGenerationStateChanged",
         "OnMemoryBankEntryAdded",
         "OnMemoryBankEntryUpdated",
         "OnMemoryBankEntriesDeleted",
@@ -8301,12 +8137,6 @@
       "module": "browser.context_hub.mojom",
       "file": "chrome_browser_ui_webui_context_hub_context_hub.mojom.js",
       "methods": [
-        "GenerateFirstPartyAutoTodos",
-        "GetAutoTodos",
-        "UpdateAutoTodo",
-        "GenerateTabBasedTodos",
-        "ClearFirstPartyAutoTodos",
-        "ClearThirdPartyAutoTodos",
         "SetTodoFeedback",
         "DeleteTodoFeedback",
         "ClearTodoFeedbacks",
@@ -9252,7 +9082,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kApiGlicPrivateTabSharing"
+        ]
       }
     },
     {
@@ -9270,7 +9103,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kApiGlicPrivateTabSharing"
+        ]
       }
     },
     {
@@ -9290,7 +9126,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kApiGlicPrivateTabSharing"
+        ]
       }
     },
     {
@@ -9308,7 +9147,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kApiGlicPrivateTabSharing"
+        ]
       }
     },
     {
@@ -27479,13 +27321,13 @@
       ],
       "metadata": {
         "usage": {
-          "associated": [
-            "Source: Associated Interface (RFH/Navigation)"
-          ],
-          "direct": []
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
         },
         "scope": "context",
-        "category": "associated"
+        "category": "internal"
       }
     },
     {
@@ -50373,7 +50215,9 @@
       "name": "DedicatedWorkerHost",
       "module": "blink.mojom",
       "file": "third_party_blink_public_mojom_worker_dedicated_worker_host.mojom.js",
-      "methods": [],
+      "methods": [
+        "SetPermissionsPolicyHeader"
+      ],
       "metadata": {
         "usage": {
           "associated": [],
@@ -52853,13 +52697,7 @@
       "filename": "chrome_browser_glic_host_glic_webui.mojom.js",
       "source": "chrome/browser/glic/host/glic_webui.mojom",
       "module": "glic.mojom",
-      "imports": [
-        "chrome/browser/glic/host/glic.mojom",
-        "chrome/common/glic_enums.mojom",
-        "mojo/public/mojom/base/time.mojom",
-        "ui/gfx/geometry/mojom/geometry.mojom",
-        "url/mojom/url.mojom"
-      ]
+      "imports": []
     },
     {
       "filename": "chrome_browser_glic_selection_explain_fulfillment.mojom.js",
@@ -67617,7 +67455,9 @@
       "filename": "third_party_blink_public_mojom_worker_dedicated_worker_host.mojom.js",
       "source": "third_party/blink/public/mojom/worker/dedicated_worker_host.mojom",
       "module": "blink.mojom",
-      "imports": []
+      "imports": [
+        "services/network/public/mojom/permissions_policy/permissions_policy.mojom"
+      ]
     },
     {
       "filename": "third_party_blink_public_mojom_worker_dedicated_worker_host_factory.mojom.js",
@@ -67702,7 +67542,6 @@
         "third_party/blink/public/mojom/renderer_preference_watcher.mojom",
         "third_party/blink/public/mojom/frame/policy_container.mojom",
         "third_party/blink/public/mojom/frame/reporting_observer.mojom",
-        "third_party/blink/public/mojom/fingerprinting_protection/noise_token.mojom",
         "third_party/blink/public/mojom/renderer_preferences.mojom",
         "third_party/blink/public/mojom/service_worker/controller_service_worker.mojom",
         "third_party/blink/public/mojom/service_worker/service_worker_container.mojom",
