@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -790,12 +790,13 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_has_linear_gradient_ring', 4, 1, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_prevent_overflow', 4, 2, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_icon', 8, 0, mojo.internal.bindings.toolbar_ui_api.mojom.IconHandleSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_text', 16, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_tooltip', 24, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_accessibility_name', 32, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_accessibility_description', 40, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_hovered_icon', 16, 0, mojo.internal.bindings.toolbar_ui_api.mojom.IconHandleSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_text', 24, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_tooltip', 32, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_accessibility_name', 40, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_accessibility_description', 48, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
     ],
-    [[0, 56]]);
+    [[0, 64]]);
 
 // Struct: OverflowButtonControlState
 mojo.internal.Struct(

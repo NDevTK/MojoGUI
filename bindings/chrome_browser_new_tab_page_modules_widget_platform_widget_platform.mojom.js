@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -145,6 +145,8 @@ if (mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerSpec.$.structSpe
 mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler.$interfaceName = 'ntp.widget_platform.mojom.PageHandler';
 mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_ParamsSpec = mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_ParamsSpec.$.structSpec && mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_ParamsSpec.$ = {};
+mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec = mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec.$.structSpec && mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec.$ = {};
 mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec = mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec.$.structSpec && mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec.$ = {};
 mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetPosition_ParamsSpec = mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetPosition_ParamsSpec || { $: {} };
@@ -332,14 +334,17 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerRemote = class {
   updateWidgetPlatformState() {
     return this.$.updateWidgetPlatformState();
   }
+  recordOnboardingImpression() {
+    return this.$.recordOnboardingImpression();
+  }
   setWidgetSize(arg_module_id, arg_new_size) {
     return this.$.setWidgetSize(arg_module_id, arg_new_size);
   }
   setWidgetPosition(arg_module_id, arg_insert_before_module_id) {
     return this.$.setWidgetPosition(arg_module_id, arg_insert_before_module_id);
   }
-  setActiveWidgetPreset(arg_preset_id) {
-    return this.$.setActiveWidgetPreset(arg_preset_id);
+  setActiveWidgetPreset(arg_preset_id, arg_previewing) {
+    return this.$.setActiveWidgetPreset(arg_preset_id, arg_previewing);
   }
   setFocusModeEnabled(arg_enabled) {
     return this.$.setFocusModeEnabled(arg_enabled);
@@ -359,6 +364,7 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerRemoteCallHandler = 
       { explicit: null },
       { explicit: null },
       { explicit: null },
+      { explicit: null },
     ]);
   }
 
@@ -371,9 +377,18 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerRemoteCallHandler = 
       false);
   }
 
-  setWidgetSize(arg_module_id, arg_new_size) {
+  recordOnboardingImpression() {
     return this.proxy.sendMessage(
       this.ordinals[1],  // ordinal
+      mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec,
+      null,
+      [],
+      false);
+  }
+
+  setWidgetSize(arg_module_id, arg_new_size) {
+    return this.proxy.sendMessage(
+      this.ordinals[2],  // ordinal
       mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec,
       null,
       [arg_module_id, arg_new_size],
@@ -382,25 +397,25 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerRemoteCallHandler = 
 
   setWidgetPosition(arg_module_id, arg_insert_before_module_id) {
     return this.proxy.sendMessage(
-      this.ordinals[2],  // ordinal
+      this.ordinals[3],  // ordinal
       mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetPosition_ParamsSpec,
       null,
       [arg_module_id, arg_insert_before_module_id],
       false);
   }
 
-  setActiveWidgetPreset(arg_preset_id) {
+  setActiveWidgetPreset(arg_preset_id, arg_previewing) {
     return this.proxy.sendMessage(
-      this.ordinals[3],  // ordinal
+      this.ordinals[4],  // ordinal
       mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetActiveWidgetPreset_ParamsSpec,
       null,
-      [arg_preset_id],
+      [arg_preset_id, arg_previewing],
       false);
   }
 
   setFocusModeEnabled(arg_enabled) {
     return this.proxy.sendMessage(
-      this.ordinals[4],  // ordinal
+      this.ordinals[5],  // ordinal
       mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetFocusModeEnabled_ParamsSpec,
       null,
       [arg_enabled],
@@ -409,7 +424,7 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerRemoteCallHandler = 
 
   updateFocusModeEnabled() {
     return this.proxy.sendMessage(
-      this.ordinals[5],  // ordinal
+      this.ordinals[6],  // ordinal
       mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateFocusModeEnabled_ParamsSpec,
       null,
       [],
@@ -434,6 +449,7 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('ntp.widget_platform.mojom.PageHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -492,33 +508,40 @@ mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerReceiver = class {
         }
         case 1: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.recordOnboardingImpression');
+          const result = this.impl.recordOnboardingImpression();
+          break;
+        }
+        case 2: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetSize_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setWidgetSize');
           const result = this.impl.setWidgetSize(params.arg_module_id, params.arg_new_size);
           break;
         }
-        case 2: {
+        case 3: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetWidgetPosition_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setWidgetPosition');
           const result = this.impl.setWidgetPosition(params.arg_module_id, params.arg_insert_before_module_id);
           break;
         }
-        case 3: {
+        case 4: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetActiveWidgetPreset_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setActiveWidgetPreset');
-          const result = this.impl.setActiveWidgetPreset(params.arg_preset_id);
+          const result = this.impl.setActiveWidgetPreset(params.arg_preset_id, params.arg_previewing);
           break;
         }
-        case 4: {
+        case 5: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetFocusModeEnabled_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setFocusModeEnabled');
           const result = this.impl.setFocusModeEnabled(params.arg_enabled);
           break;
         }
-        case 5: {
+        case 6: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateFocusModeEnabled_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.updateFocusModeEnabled');
@@ -720,8 +743,9 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_active_preset_id', 0, 0, mojo.internal.String, null, true, 0, undefined),
       mojo.internal.StructField('arg_presets', 8, 0, mojo.internal.Array(mojo.internal.String, false), null, false, 0, undefined),
       mojo.internal.StructField('arg_layout', 16, 0, mojo.internal.Array(mojo.internal.bindings.ntp.widget_platform.mojom.WidgetLayoutItemSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_previewing', 24, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
-    [[0, 32]]);
+    [[0, 40]]);
 mojo.internal.Struct(
     mojo.internal.bindings.ntp.widget_platform.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec, 'ntp.widget_platform.mojom.PageHandlerFactory_CreatePageHandler_Params', [
       mojo.internal.StructField('arg_page', 0, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.ntp.widget_platform.mojom.PageRemote), null, false, 0, undefined),
@@ -731,6 +755,11 @@ mojo.internal.Struct(
 
 mojo.internal.Struct(
     mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_ParamsSpec, 'ntp.widget_platform.mojom.PageHandler_UpdateWidgetPlatformState_Params', [
+    ],
+    [[0, 8]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_ParamsSpec, 'ntp.widget_platform.mojom.PageHandler_RecordOnboardingImpression_Params', [
     ],
     [[0, 8]]);
 
@@ -751,8 +780,9 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetActiveWidgetPreset_ParamsSpec, 'ntp.widget_platform.mojom.PageHandler_SetActiveWidgetPreset_Params', [
       mojo.internal.StructField('arg_preset_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_previewing', 8, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
-    [[0, 16]]);
+    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.ntp.widget_platform.mojom.PageHandler_SetFocusModeEnabled_ParamsSpec, 'ntp.widget_platform.mojom.PageHandler_SetFocusModeEnabled_Params', [

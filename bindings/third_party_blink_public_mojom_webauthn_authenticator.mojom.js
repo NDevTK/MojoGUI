@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -245,6 +245,8 @@ mojo.internal.bindings.url.mojom = mojo.internal.bindings.url.mojom || {};
 mojo.internal.bindings.url.mojom.UrlSpec = mojo.internal.bindings.url.mojom.UrlSpec || { $: mojo.internal.OpaqueStruct.$ };
 
 mojo.internal.bindings.blink.mojom.kPublicKeyCredentialDescriptorListMaxSize = 64;
+
+mojo.internal.bindings.blink.mojom.kMaxLargeBlobWriteSize = 2048;
 
 // Enum: AuthenticatorStatus
 mojo.internal.bindings.blink.mojom.AuthenticatorStatus = {

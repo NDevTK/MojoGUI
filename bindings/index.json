@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T23:30:24.937280Z",
-  "version": "161.0.8207.0",
+  "generated_at": "2026-12-08T21:40:09.285416Z",
+  "version": "161.0.8209.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -3700,6 +3700,9 @@
         "GetRelevantContext",
         "SetForcedEmbeddedPageHost",
         "GetForcedEmbeddedPageHost",
+        "SetForcedEmbeddedPageParams",
+        "ResetForcedEmbeddedPageParams",
+        "GetForcedEmbeddedPageParams",
         "GetEligibilityState",
         "GetSessionAndUserDataState"
       ],
@@ -5275,6 +5278,7 @@
       "file": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
       "methods": [
         "UpdateWidgetPlatformState",
+        "RecordOnboardingImpression",
         "SetWidgetSize",
         "SetWidgetPosition",
         "SetActiveWidgetPreset",
@@ -5657,7 +5661,11 @@
       "file": "chrome_browser_ui_webui_agents_flyout_agents_flyout.mojom.js",
       "methods": [
         "GetAgents",
-        "ShowUI"
+        "ShowUI",
+        "NewConversation",
+        "ChatAboutTab",
+        "OpenConversation",
+        "OpenShortcut"
       ],
       "metadata": {
         "usage": {
@@ -20689,7 +20697,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "permission:MIDI",
           "permission:MIDI_SYSEX",
           "feature:kApiGlicPrivateTabSharing"
         ]
@@ -24557,6 +24564,7 @@
         "OnLhsChipClicked",
         "OnLhsChipPointerEntered",
         "OnLhsChipPointerExited",
+        "OnLhsChipFocusChanged",
         "OnLhsChipExpandAnimationEnded",
         "OnLhsChipCollapseAnimationEnded",
         "OnLhsChipDrag",
@@ -28394,6 +28402,7 @@
         "StoreSyntheticResponseEntry",
         "GetSyntheticResponseEntry",
         "GetSyntheticResponseStorageKeys",
+        "GetAllSyntheticResponseEntries",
         "DeleteSyntheticResponseEntries",
         "GetPurgingResourceIdsForTest",
         "GetPurgingResourceIdsForLiveVersionForTest",
@@ -29707,7 +29716,6 @@
         "BeginNavigation",
         "SubresourceResponseStarted",
         "ResourceLoadComplete",
-        "DidChangeName",
         "UpdateState",
         "OpenURL",
         "DidStopLoading"
@@ -33126,6 +33134,7 @@
         "scope": "context",
         "category": "direct",
         "gates": [
+          "feature:kMidiPermissionsPolicyBadMessage",
           "permission:MIDI",
           "permission:MIDI_SYSEX"
         ]
@@ -33148,6 +33157,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kMidiPermissionsPolicyBadMessage",
           "permission:MIDI",
           "permission:MIDI_SYSEX"
         ]
@@ -34237,7 +34247,8 @@
         "OnAudioOutputSinkChangingDisabled",
         "OnRemotePlaybackMetadataChange",
         "OnVideoVisibilityChanged",
-        "OnVideoFrameAvailabilityChanged"
+        "OnVideoFrameAvailabilityChanged",
+        "OnHasHardwareSecureVideoChanged"
       ],
       "metadata": {
         "usage": {
@@ -35610,7 +35621,8 @@
         "BeginFileRead",
         "BeginFileWrite",
         "StartAudioInjector",
-        "SetAudioInjectorSampleInfo"
+        "SetAudioInjectorSampleInfo",
+        "SetAudioCaptureEnabled"
       ],
       "metadata": {
         "usage": {
@@ -38803,6 +38815,7 @@
       "methods": [
         "RequestNotifications",
         "OnNetworkChanged",
+        "OnConnectionCostChanged",
         "BindNetworkInterfaceChangeListener"
       ],
       "metadata": {
@@ -40434,6 +40447,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kMidiPermissionsPolicyBadMessage",
           "permission:MIDI",
           "permission:MIDI_SYSEX",
           "feature:kGlicActorUi",
@@ -44617,10 +44631,7 @@
           ]
         },
         "scope": "context",
-        "category": "direct",
-        "gates": [
-          "permission:MIDI_SYSEX"
-        ]
+        "category": "direct"
       }
     },
     {
@@ -44723,6 +44734,9 @@
         },
         "scope": "context",
         "category": "direct",
+        "gates": [
+          "feature:kPermissionsPolicyForSharedWorkers"
+        ],
         "scrambled": false
       }
     },
@@ -45582,7 +45596,6 @@
         "Truncate",
         "TruncateSync",
         "CreateSnapshotFile",
-        "GetPlatformPath",
         "RegisterBlob"
       ],
       "metadata": {
@@ -45787,6 +45800,7 @@
         "DidLoadResourceFromMemoryCache",
         "DidChangeFrameOwnerProperties",
         "DidChangeOpener",
+        "DidChangeName",
         "DidChangeFramePolicy",
         "DidChangeIframeAttributes",
         "CapturePaintPreviewOfSubframe",
@@ -46705,7 +46719,8 @@
         "MoveRangeSelectionExtent",
         "ScrollFocusedEditableNodeIntoView",
         "WaitForPageScaleAnimationForTesting",
-        "MoveCaret"
+        "MoveCaret",
+        "StopMiddleClickAutoscroll"
       ],
       "metadata": {
         "usage": {
@@ -46993,9 +47008,6 @@
         },
         "scope": "context",
         "category": "direct",
-        "gates": [
-          "permission:MIDI_SYSEX"
-        ],
         "scrambled": false
       }
     },
@@ -48432,6 +48444,9 @@
         },
         "scope": "context",
         "category": "direct",
+        "gates": [
+          "feature:kPermissionsPolicyForSharedWorkers"
+        ],
         "scrambled": false
       }
     },
@@ -48499,7 +48514,6 @@
         "scope": "context",
         "category": "direct",
         "gates": [
-          "permission:MIDI",
           "permission:MIDI_SYSEX"
         ],
         "scrambled": false
@@ -49463,7 +49477,7 @@
         "scope": "context",
         "category": "direct",
         "gates": [
-          "permission:MIDI"
+          "feature:kMidiPermissionsPolicyBadMessage"
         ],
         "scrambled": false
       }
@@ -58721,7 +58735,6 @@
       "module": "content.mojom",
       "imports": [
         "mojo/public/mojom/base/unguessable_token.mojom",
-        "third_party/blink/public/mojom/fingerprinting_protection/noise_token.mojom",
         "third_party/blink/public/mojom/tokens/tokens.mojom"
       ]
     },
@@ -65047,12 +65060,6 @@
         "third_party/blink/public/mojom/blob/serialized_blob.mojom",
         "third_party/blink/public/mojom/blob/blob.mojom"
       ]
-    },
-    {
-      "filename": "third_party_blink_public_mojom_fingerprinting_protection_noise_token.mojom.js",
-      "source": "third_party/blink/public/mojom/fingerprinting_protection/noise_token.mojom",
-      "module": "blink.mojom",
-      "imports": []
     },
     {
       "filename": "third_party_blink_public_mojom_font_access_font_access.mojom.js",

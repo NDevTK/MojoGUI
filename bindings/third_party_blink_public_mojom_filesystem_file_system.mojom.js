@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -209,10 +209,6 @@ mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ParamsSp
 if (mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ResponseParamsSpec = mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ResponseParamsSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FileSystemManager_CreateSnapshotFile_ResponseParamsSpec.$ = {};
-mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec = mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec || { $: {} };
-if (mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec.$ = {};
-mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec = mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec || { $: {} };
-if (mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec = mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ResponseParamsSpec = mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ResponseParamsSpec || { $: {} };
@@ -652,9 +648,6 @@ mojo.internal.bindings.blink.mojom.FileSystemManagerRemote = class {
   createSnapshotFile(arg_file_path) {
     return this.$.createSnapshotFile(arg_file_path);
   }
-  getPlatformPath(arg_file_path) {
-    return this.$.getPlatformPath(arg_file_path);
-  }
   registerBlob(arg_content_type, arg_url, arg_length, arg_expected_modification_time) {
     return this.$.registerBlob(arg_content_type, arg_url, arg_length, arg_expected_modification_time);
   }
@@ -664,7 +657,6 @@ mojo.internal.bindings.blink.mojom.FileSystemManagerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('blink.mojom.FileSystemManager', [
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -819,18 +811,9 @@ mojo.internal.bindings.blink.mojom.FileSystemManagerRemoteCallHandler = class {
       false);
   }
 
-  getPlatformPath(arg_file_path) {
-    return this.proxy.sendMessage(
-      this.ordinals[15],  // ordinal
-      mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec,
-      mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec,
-      [arg_file_path],
-      false);
-  }
-
   registerBlob(arg_content_type, arg_url, arg_length, arg_expected_modification_time) {
     return this.proxy.sendMessage(
-      this.ordinals[16],  // ordinal
+      this.ordinals[15],  // ordinal
       mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec,
       mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ResponseParamsSpec,
       [arg_content_type, arg_url, arg_length, arg_expected_modification_time],
@@ -855,7 +838,6 @@ mojo.internal.bindings.blink.mojom.FileSystemManagerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('blink.mojom.FileSystemManager', [
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1159,24 +1141,6 @@ mojo.internal.bindings.blink.mojom.FileSystemManagerReceiver = class {
         }
         case 15: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
-          const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec.$.structSpec);
-          console.log('[GeneratedReceiver] Calling impl.getPlatformPath');
-          const result = this.impl.getPlatformPath(params.arg_file_path);
-          const expectsResponse = header.expectsResponse || (header.flags & 1);
-          if (expectsResponse) {
-            Promise.resolve(result).then(response => {
-              const val = (response && typeof response === 'object' && 'arg_platform_path' in response) ? response['arg_platform_path'] : response;
-              const resp_obj = { 'arg_platform_path': val };
-              const message = new mojo.internal.Message(
-                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
-                header.ordinal, header.requestId, mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec.$.structSpec, resp_obj);
-              this.router_.send(message);
-            }).catch(e => console.error('[GeneratedReceiver] getPlatformPath FAILED:', e));
-          }
-          break;
-        }
-        case 16: {
-          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.registerBlob');
           const result = this.impl.registerBlob(params.arg_content_type, params.arg_url, params.arg_length, params.arg_expected_modification_time);
@@ -1442,18 +1406,6 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_error_code', 16, 0, mojo.internal.bindings.mojo_base.mojom.FileErrorSpec, null, false, 0, undefined),
     ],
     [[0, 32]]);
-
-mojo.internal.Struct(
-    mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ParamsSpec, 'blink.mojom.FileSystemManager_GetPlatformPath_Params', [
-      mojo.internal.StructField('arg_file_path', 0, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-    ],
-    [[0, 16]]);
-
-mojo.internal.Struct(
-    mojo.internal.bindings.blink.mojom.FileSystemManager_GetPlatformPath_ResponseParamsSpec, 'blink.mojom.FileSystemManager_GetPlatformPath_ResponseParams', [
-      mojo.internal.StructField('arg_platform_path', 0, 0, mojo.internal.bindings.mojo_base.mojom.FilePathSpec, null, false, 0, undefined),
-    ],
-    [[0, 16]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.FileSystemManager_RegisterBlob_ParamsSpec, 'blink.mojom.FileSystemManager_RegisterBlob_Params', [

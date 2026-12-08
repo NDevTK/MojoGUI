@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -375,11 +375,10 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_size_bytes', 32, 0, mojo.internal.Uint64, 0, false, 0, undefined),
       mojo.internal.StructField('arg_resource_key', 40, 0, mojo.internal.String, null, true, 0, undefined),
       mojo.internal.StructField('arg_icon_url', 48, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_thumbnail_url', 56, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_video_duration_sec_$flag', 64, 0, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_video_duration_sec_$value', originalFieldName: 'arg_video_duration_sec' }),
-      mojo.internal.StructField('arg_video_duration_sec_$value', 72, 0, mojo.internal.Double, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_video_duration_sec_$flag', originalFieldName: 'arg_video_duration_sec' }),
+      mojo.internal.StructField('arg_video_duration_sec_$flag', 56, 0, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_video_duration_sec_$value', originalFieldName: 'arg_video_duration_sec' }),
+      mojo.internal.StructField('arg_video_duration_sec_$value', 64, 0, mojo.internal.Double, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_video_duration_sec_$flag', originalFieldName: 'arg_video_duration_sec' }),
     ],
-    [[0, 88]]);
+    [[0, 80]]);
 mojo.internal.Struct(
     mojo.internal.bindings.drive_picker_host.mojom.DrivePickerResultHandler_OnSelection_ParamsSpec, 'drive_picker_host.mojom.DrivePickerResultHandler_OnSelection_Params', [
       mojo.internal.StructField('arg_files', 0, 0, mojo.internal.Array(mojo.internal.bindings.drive_picker_host.mojom.DriveFileSpec, false), null, false, 0, undefined),

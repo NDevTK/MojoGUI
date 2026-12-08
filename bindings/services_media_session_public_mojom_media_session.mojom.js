@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -1408,6 +1408,7 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_ignore_for_active_session', 4, 7, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_meets_visibility_threshold', 5, 0, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_can_enter_browser_initiated_autopip', 5, 1, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_has_hardware_secure_video', 5, 2, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_playback_state', 8, 0, mojo.internal.bindings.media_session.mojom.MediaPlaybackStateSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_picture_in_picture_state', 12, 0, mojo.internal.bindings.media_session.mojom.MediaPictureInPictureStateSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_deprecated_audio_video_state', 16, 0, mojo.internal.bindings.media_session.mojom.MediaAudioVideoStateSpec, null, false, 0, undefined),

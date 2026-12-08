@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -129,6 +129,7 @@ mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom 
 mojo.internal.bindings.network.mojom.ConnectionTypeSpec = mojo.internal.bindings.network.mojom.ConnectionTypeSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.network.mojom.ConnectionSubtypeSpec = mojo.internal.bindings.network.mojom.ConnectionSubtypeSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.network.mojom.IPAddressChangeTypeSpec = mojo.internal.bindings.network.mojom.IPAddressChangeTypeSpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.network.mojom.ConnectionCostSpec = mojo.internal.bindings.network.mojom.ConnectionCostSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.network.mojom.NetworkChangeManagerClient = mojo.internal.bindings.network.mojom.NetworkChangeManagerClient || {};
 mojo.internal.bindings.network.mojom.NetworkChangeManagerClientSpec = mojo.internal.bindings.network.mojom.NetworkChangeManagerClientSpec || { $ : {} };
 if (mojo.internal.bindings.network.mojom.NetworkChangeManagerClientSpec.$.structSpec && mojo.internal.bindings.network.mojom.NetworkChangeManagerClientSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.network.mojom.NetworkChangeManagerClientSpec.$ = {};
@@ -145,6 +146,8 @@ mojo.internal.bindings.network.mojom.NetworkChangeManager_RequestNotifications_P
 if (mojo.internal.bindings.network.mojom.NetworkChangeManager_RequestNotifications_ParamsSpec.$.structSpec && mojo.internal.bindings.network.mojom.NetworkChangeManager_RequestNotifications_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.network.mojom.NetworkChangeManager_RequestNotifications_ParamsSpec.$ = {};
 mojo.internal.bindings.network.mojom.NetworkChangeManager_OnNetworkChanged_ParamsSpec = mojo.internal.bindings.network.mojom.NetworkChangeManager_OnNetworkChanged_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.network.mojom.NetworkChangeManager_OnNetworkChanged_ParamsSpec.$.structSpec && mojo.internal.bindings.network.mojom.NetworkChangeManager_OnNetworkChanged_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.network.mojom.NetworkChangeManager_OnNetworkChanged_ParamsSpec.$ = {};
+mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec = mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec.$.structSpec && mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec.$ = {};
 mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec = mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec.$.structSpec && mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec.$ = {};
 
@@ -213,6 +216,13 @@ mojo.internal.bindings.network.mojom.IPAddressChangeType = {
   IP_ADDRESS_CHANGE_NORMAL: 1,
   IP_ADDRESS_CHANGE_IPV6_TEMPADDR: 2,
   IP_ADDRESS_CHANGE_LAST: 2,
+};
+
+// Enum: ConnectionCost
+mojo.internal.bindings.network.mojom.ConnectionCost = {
+  kUnknown: 0,
+  kUnmetered: 1,
+  kMetered: 2,
 };
 
 // Interface: NetworkChangeManagerClient
@@ -407,6 +417,9 @@ mojo.internal.bindings.network.mojom.NetworkChangeManagerRemote = class {
   onNetworkChanged(arg_dns_changed, arg_ip_address_change_type, arg_connection_type_changed, arg_new_connection_type, arg_connection_subtype_changed, arg_new_connection_subtype) {
     return this.$.onNetworkChanged(arg_dns_changed, arg_ip_address_change_type, arg_connection_type_changed, arg_new_connection_type, arg_connection_subtype_changed, arg_new_connection_subtype);
   }
+  onConnectionCostChanged(arg_new_connection_cost) {
+    return this.$.onConnectionCostChanged(arg_new_connection_cost);
+  }
   bindNetworkInterfaceChangeListener(arg_notifier) {
     return this.$.bindNetworkInterfaceChangeListener(arg_notifier);
   }
@@ -416,6 +429,7 @@ mojo.internal.bindings.network.mojom.NetworkChangeManagerRemoteCallHandler = cla
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('network.mojom.NetworkChangeManager', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -440,9 +454,18 @@ mojo.internal.bindings.network.mojom.NetworkChangeManagerRemoteCallHandler = cla
       false);
   }
 
-  bindNetworkInterfaceChangeListener(arg_notifier) {
+  onConnectionCostChanged(arg_new_connection_cost) {
     return this.proxy.sendMessage(
       this.ordinals[2],  // ordinal
+      mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec,
+      null,
+      [arg_new_connection_cost],
+      false);
+  }
+
+  bindNetworkInterfaceChangeListener(arg_notifier) {
+    return this.proxy.sendMessage(
+      this.ordinals[3],  // ordinal
       mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec,
       null,
       [arg_notifier],
@@ -467,6 +490,7 @@ mojo.internal.bindings.network.mojom.NetworkChangeManagerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('network.mojom.NetworkChangeManager', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -529,6 +553,13 @@ mojo.internal.bindings.network.mojom.NetworkChangeManagerReceiver = class {
         }
         case 2: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.onConnectionCostChanged');
+          const result = this.impl.onConnectionCostChanged(params.arg_new_connection_cost);
+          break;
+        }
+        case 3: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.bindNetworkInterfaceChangeListener');
           const result = this.impl.bindNetworkInterfaceChangeListener(params.arg_notifier);
@@ -577,6 +608,12 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_new_connection_subtype', 12, 0, mojo.internal.bindings.network.mojom.ConnectionSubtypeSpec, null, false, 0, undefined),
     ],
     [[0, 24]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.network.mojom.NetworkChangeManager_OnConnectionCostChanged_ParamsSpec, 'network.mojom.NetworkChangeManager_OnConnectionCostChanged_Params', [
+      mojo.internal.StructField('arg_new_connection_cost', 0, 0, mojo.internal.bindings.network.mojom.ConnectionCostSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_ParamsSpec, 'network.mojom.NetworkChangeManager_BindNetworkInterfaceChangeListener_Params', [

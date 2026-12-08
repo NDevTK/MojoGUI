@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -149,6 +149,14 @@ mojo.internal.bindings.agents_flyout.mojom.PageHandler_GetAgents_ResponseParamsS
 if (mojo.internal.bindings.agents_flyout.mojom.PageHandler_GetAgents_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.agents_flyout.mojom.PageHandler_GetAgents_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.agents_flyout.mojom.PageHandler_GetAgents_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.agents_flyout.mojom.PageHandler_ShowUI_ParamsSpec = mojo.internal.bindings.agents_flyout.mojom.PageHandler_ShowUI_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.agents_flyout.mojom.PageHandler_ShowUI_ParamsSpec.$.structSpec && mojo.internal.bindings.agents_flyout.mojom.PageHandler_ShowUI_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.agents_flyout.mojom.PageHandler_ShowUI_ParamsSpec.$ = {};
+mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec = mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec.$.structSpec && mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec.$ = {};
+mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec = mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec.$.structSpec && mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec.$ = {};
+mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec = mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec.$.structSpec && mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec.$ = {};
+mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec = mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec.$.structSpec && mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec.$ = {};
 
 // External type stubs (from imports)
 mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
@@ -334,12 +342,28 @@ mojo.internal.bindings.agents_flyout.mojom.PageHandlerRemote = class {
   showUI() {
     return this.$.showUI();
   }
+  newConversation(arg_extension_id) {
+    return this.$.newConversation(arg_extension_id);
+  }
+  chatAboutTab(arg_extension_id) {
+    return this.$.chatAboutTab(arg_extension_id);
+  }
+  openConversation(arg_extension_id, arg_conversation_id) {
+    return this.$.openConversation(arg_extension_id, arg_conversation_id);
+  }
+  openShortcut(arg_extension_id, arg_shortcut_id) {
+    return this.$.openShortcut(arg_extension_id, arg_shortcut_id);
+  }
 };
 
 mojo.internal.bindings.agents_flyout.mojom.PageHandlerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('agents_flyout.mojom.PageHandler', [
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
     ]);
@@ -363,6 +387,42 @@ mojo.internal.bindings.agents_flyout.mojom.PageHandlerRemoteCallHandler = class 
       false);
   }
 
+  newConversation(arg_extension_id) {
+    return this.proxy.sendMessage(
+      this.ordinals[2],  // ordinal
+      mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec,
+      null,
+      [arg_extension_id],
+      false);
+  }
+
+  chatAboutTab(arg_extension_id) {
+    return this.proxy.sendMessage(
+      this.ordinals[3],  // ordinal
+      mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec,
+      null,
+      [arg_extension_id],
+      false);
+  }
+
+  openConversation(arg_extension_id, arg_conversation_id) {
+    return this.proxy.sendMessage(
+      this.ordinals[4],  // ordinal
+      mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec,
+      null,
+      [arg_extension_id, arg_conversation_id],
+      false);
+  }
+
+  openShortcut(arg_extension_id, arg_shortcut_id) {
+    return this.proxy.sendMessage(
+      this.ordinals[5],  // ordinal
+      mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec,
+      null,
+      [arg_extension_id, arg_shortcut_id],
+      false);
+  }
+
 };
 
 mojo.internal.bindings.agents_flyout.mojom.PageHandler.getRemote = function() {
@@ -381,6 +441,10 @@ mojo.internal.bindings.agents_flyout.mojom.PageHandlerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('agents_flyout.mojom.PageHandler', [
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
     ]);
@@ -451,6 +515,34 @@ mojo.internal.bindings.agents_flyout.mojom.PageHandlerReceiver = class {
           const result = this.impl.showUI();
           break;
         }
+        case 2: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.newConversation');
+          const result = this.impl.newConversation(params.arg_extension_id);
+          break;
+        }
+        case 3: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.chatAboutTab');
+          const result = this.impl.chatAboutTab(params.arg_extension_id);
+          break;
+        }
+        case 4: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.openConversation');
+          const result = this.impl.openConversation(params.arg_extension_id, params.arg_conversation_id);
+          break;
+        }
+        case 5: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.openShortcut');
+          const result = this.impl.openShortcut(params.arg_extension_id, params.arg_shortcut_id);
+          break;
+        }
       }
       } catch (err) {
         console.error('[GeneratedReceiver] Error processing message:', err);
@@ -470,19 +562,21 @@ mojo.internal.bindings.agents_flyout.mojom.PageHandlerRequest = mojo.internal.bi
 // Struct: Conversation
 mojo.internal.Struct(
     mojo.internal.bindings.agents_flyout.mojom.ConversationSpec, 'agents_flyout.mojom.Conversation', [
-      mojo.internal.StructField('arg_date', 0, 0, mojo.internal.bindings.mojo_base.mojom.JSTimeSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_title', 8, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_subtitle', 16, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_status', 24, 0, mojo.internal.bindings.agents_flyout.mojom.ConversationStatusSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_last_activity_time', 8, 0, mojo.internal.bindings.mojo_base.mojom.JSTimeSpec, null, true, 0, undefined),
+      mojo.internal.StructField('arg_title', 16, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_subtitle', 24, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_status', 32, 0, mojo.internal.bindings.agents_flyout.mojom.ConversationStatusSpec, null, false, 0, undefined),
     ],
-    [[0, 40]]);
+    [[0, 48]]);
 
 // Struct: Shortcut
 mojo.internal.Struct(
     mojo.internal.bindings.agents_flyout.mojom.ShortcutSpec, 'agents_flyout.mojom.Shortcut', [
-      mojo.internal.StructField('arg_title', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_title', 8, 0, mojo.internal.String, null, false, 0, undefined),
     ],
-    [[0, 16]]);
+    [[0, 24]]);
 
 // Struct: Agent
 mojo.internal.Struct(
@@ -513,4 +607,30 @@ mojo.internal.Struct(
     mojo.internal.bindings.agents_flyout.mojom.PageHandler_ShowUI_ParamsSpec, 'agents_flyout.mojom.PageHandler_ShowUI_Params', [
     ],
     [[0, 8]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.agents_flyout.mojom.PageHandler_NewConversation_ParamsSpec, 'agents_flyout.mojom.PageHandler_NewConversation_Params', [
+      mojo.internal.StructField('arg_extension_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.agents_flyout.mojom.PageHandler_ChatAboutTab_ParamsSpec, 'agents_flyout.mojom.PageHandler_ChatAboutTab_Params', [
+      mojo.internal.StructField('arg_extension_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenConversation_ParamsSpec, 'agents_flyout.mojom.PageHandler_OpenConversation_Params', [
+      mojo.internal.StructField('arg_extension_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_conversation_id', 8, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.agents_flyout.mojom.PageHandler_OpenShortcut_ParamsSpec, 'agents_flyout.mojom.PageHandler_OpenShortcut_Params', [
+      mojo.internal.StructField('arg_extension_id', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_shortcut_id', 8, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
 

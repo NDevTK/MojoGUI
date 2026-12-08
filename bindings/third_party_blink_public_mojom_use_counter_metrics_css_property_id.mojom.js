@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -161,6 +161,7 @@ mojo.internal.bindings.blink.mojom.CSSSampleId = {
   kInternalForcedBorderColor: 0,
   kInternalForcedColor: 0,
   kInternalForcedOutlineColor: 0,
+  kInternalForcedVisitedBackgroundColor: 0,
   kInternalForcedVisitedColor: 0,
   kInternalOverflowBlock: 0,
   kInternalOverflowInline: 0,

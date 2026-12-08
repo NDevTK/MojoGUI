@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -235,6 +235,7 @@ mojo.internal.bindings.network.mojom.PermissionsPolicyFeature = {
   kPublicKeyCredentialsRemoteClientDataJson: 149,
   kUnboundedElement: 150,
   kSemanticEmbedder: 151,
+  kCrossOriginStorage: 152,
 };
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)

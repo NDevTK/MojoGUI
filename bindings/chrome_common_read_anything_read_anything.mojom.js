@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -330,7 +330,7 @@ mojo.internal.bindings.read_anything.mojom = mojo.internal.bindings.read_anythin
 mojo.internal.bindings.read_anything.mojom.LineSpacingSpec = mojo.internal.bindings.read_anything.mojom.LineSpacingSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything = mojo.internal.bindings.read_anything || {};
 mojo.internal.bindings.read_anything.mojom = mojo.internal.bindings.read_anything.mojom || {};
-mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec = mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec = mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything = mojo.internal.bindings.read_anything || {};
 mojo.internal.bindings.read_anything.mojom = mojo.internal.bindings.read_anything.mojom || {};
 mojo.internal.bindings.read_anything.mojom.VoicePackInstallationStateSpec = mojo.internal.bindings.read_anything.mojom.VoicePackInstallationStateSpec || { $: mojo.internal.OpaqueStruct.$ };
@@ -1553,8 +1553,8 @@ mojo.internal.bindings.read_anything.mojom.UntrustedPageRemote = class {
   screenAIServiceReady() {
     return this.$.screenAIServiceReady();
   }
-  onReadingModeHidden(arg_tab_active, arg_presentation_state) {
-    return this.$.onReadingModeHidden(arg_tab_active, arg_presentation_state);
+  onReadingModeHidden(arg_tab_active, arg_web_ui_owner) {
+    return this.$.onReadingModeHidden(arg_tab_active, arg_web_ui_owner);
   }
   onTabWillDetach() {
     return this.$.onTabWillDetach();
@@ -1577,11 +1577,11 @@ mojo.internal.bindings.read_anything.mojom.UntrustedPageRemote = class {
   onMainFrameSameDocumentNavigation(arg_url) {
     return this.$.onMainFrameSameDocumentNavigation(arg_url);
   }
-  onReadingModeShown(arg_open_trigger, arg_presentation_state) {
-    return this.$.onReadingModeShown(arg_open_trigger, arg_presentation_state);
+  onReadingModeShown(arg_open_trigger, arg_web_ui_owner) {
+    return this.$.onReadingModeShown(arg_open_trigger, arg_web_ui_owner);
   }
-  onPresentationTransitioned(arg_open_trigger, arg_presentation_state) {
-    return this.$.onPresentationTransitioned(arg_open_trigger, arg_presentation_state);
+  onPresentationTransitioned(arg_open_trigger, arg_web_ui_owner) {
+    return this.$.onPresentationTransitioned(arg_open_trigger, arg_web_ui_owner);
   }
   onTranslationStateChanged(arg_is_translated) {
     return this.$.onTranslationStateChanged(arg_is_translated);
@@ -1700,12 +1700,12 @@ mojo.internal.bindings.read_anything.mojom.UntrustedPageRemoteCallHandler = clas
       false);
   }
 
-  onReadingModeHidden(arg_tab_active, arg_presentation_state) {
+  onReadingModeHidden(arg_tab_active, arg_web_ui_owner) {
     return this.proxy.sendMessage(
       this.ordinals[9],  // ordinal
       mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnReadingModeHidden_ParamsSpec,
       null,
-      [arg_tab_active, arg_presentation_state],
+      [arg_tab_active, arg_web_ui_owner],
       false);
   }
 
@@ -1772,21 +1772,21 @@ mojo.internal.bindings.read_anything.mojom.UntrustedPageRemoteCallHandler = clas
       false);
   }
 
-  onReadingModeShown(arg_open_trigger, arg_presentation_state) {
+  onReadingModeShown(arg_open_trigger, arg_web_ui_owner) {
     return this.proxy.sendMessage(
       this.ordinals[17],  // ordinal
       mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnReadingModeShown_ParamsSpec,
       null,
-      [arg_open_trigger, arg_presentation_state],
+      [arg_open_trigger, arg_web_ui_owner],
       false);
   }
 
-  onPresentationTransitioned(arg_open_trigger, arg_presentation_state) {
+  onPresentationTransitioned(arg_open_trigger, arg_web_ui_owner) {
     return this.proxy.sendMessage(
       this.ordinals[18],  // ordinal
       mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnPresentationTransitioned_ParamsSpec,
       null,
-      [arg_open_trigger, arg_presentation_state],
+      [arg_open_trigger, arg_web_ui_owner],
       false);
   }
 
@@ -1957,7 +1957,7 @@ mojo.internal.bindings.read_anything.mojom.UntrustedPageReceiver = class {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnReadingModeHidden_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onReadingModeHidden');
-          const result = this.impl.onReadingModeHidden(params.arg_tab_active, params.arg_presentation_state);
+          const result = this.impl.onReadingModeHidden(params.arg_tab_active, params.arg_web_ui_owner);
           break;
         }
         case 10: {
@@ -2013,14 +2013,14 @@ mojo.internal.bindings.read_anything.mojom.UntrustedPageReceiver = class {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnReadingModeShown_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onReadingModeShown');
-          const result = this.impl.onReadingModeShown(params.arg_open_trigger, params.arg_presentation_state);
+          const result = this.impl.onReadingModeShown(params.arg_open_trigger, params.arg_web_ui_owner);
           break;
         }
         case 18: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnPresentationTransitioned_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onPresentationTransitioned');
-          const result = this.impl.onPresentationTransitioned(params.arg_open_trigger, params.arg_presentation_state);
+          const result = this.impl.onPresentationTransitioned(params.arg_open_trigger, params.arg_web_ui_owner);
           break;
         }
         case 19: {
@@ -2431,7 +2431,7 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnReadingModeHidden_ParamsSpec, 'read_anything.mojom.UntrustedPage_OnReadingModeHidden_Params', [
       mojo.internal.StructField('arg_tab_active', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
-      mojo.internal.StructField('arg_presentation_state', 4, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_web_ui_owner', 4, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
 
@@ -2482,14 +2482,14 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnReadingModeShown_ParamsSpec, 'read_anything.mojom.UntrustedPage_OnReadingModeShown_Params', [
       mojo.internal.StructField('arg_open_trigger', 0, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingOpenTriggerSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_presentation_state', 4, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_web_ui_owner', 4, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.read_anything.mojom.UntrustedPage_OnPresentationTransitioned_ParamsSpec, 'read_anything.mojom.UntrustedPage_OnPresentationTransitioned_Params', [
       mojo.internal.StructField('arg_open_trigger', 0, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingOpenTriggerSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_presentation_state', 4, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_web_ui_owner', 4, 0, mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
 

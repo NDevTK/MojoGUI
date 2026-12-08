@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -150,8 +150,6 @@ mojo.internal.bindings.searchbox.mojom.SearchContextAttachmentSpec = mojo.intern
 if (mojo.internal.bindings.searchbox.mojom.SearchContextAttachmentSpec.$.structSpec && mojo.internal.bindings.searchbox.mojom.SearchContextAttachmentSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.searchbox.mojom.SearchContextAttachmentSpec.$ = {};
 mojo.internal.bindings.searchbox.mojom.UrlEmphasisSpec = mojo.internal.bindings.searchbox.mojom.UrlEmphasisSpec || { $: {} };
 if (mojo.internal.bindings.searchbox.mojom.UrlEmphasisSpec.$.structSpec && mojo.internal.bindings.searchbox.mojom.UrlEmphasisSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.searchbox.mojom.UrlEmphasisSpec.$ = {};
-mojo.internal.bindings.searchbox.mojom.ACMatchClassificationSpec = mojo.internal.bindings.searchbox.mojom.ACMatchClassificationSpec || { $: {} };
-if (mojo.internal.bindings.searchbox.mojom.ACMatchClassificationSpec.$.structSpec && mojo.internal.bindings.searchbox.mojom.ACMatchClassificationSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.searchbox.mojom.ACMatchClassificationSpec.$ = {};
 mojo.internal.bindings.searchbox.mojom.ActionSpec = mojo.internal.bindings.searchbox.mojom.ActionSpec || { $: {} };
 if (mojo.internal.bindings.searchbox.mojom.ActionSpec.$.structSpec && mojo.internal.bindings.searchbox.mojom.ActionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.searchbox.mojom.ActionSpec.$ = {};
 mojo.internal.bindings.searchbox.mojom.InputKeywordModelSpec = mojo.internal.bindings.searchbox.mojom.InputKeywordModelSpec || { $: {} };
@@ -2655,14 +2653,6 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_host_range', 16, 0, mojo.internal.bindings.gfx.mojom.RangeSpec, null, true, 0, undefined),
     ],
     [[0, 32]]);
-
-// Struct: ACMatchClassification
-mojo.internal.Struct(
-    mojo.internal.bindings.searchbox.mojom.ACMatchClassificationSpec, 'searchbox.mojom.ACMatchClassification', [
-      mojo.internal.StructField('arg_offset', 0, 0, mojo.internal.Uint32, 0, false, 0, undefined),
-      mojo.internal.StructField('arg_style', 4, 0, mojo.internal.Int32, 0, false, 0, undefined),
-    ],
-    [[0, 16]]);
 
 // Struct: Action
 mojo.internal.Struct(

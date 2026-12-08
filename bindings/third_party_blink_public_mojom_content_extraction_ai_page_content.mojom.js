@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -189,6 +189,8 @@ mojo.internal.bindings.blink.mojom.AIPageContentSelectOptionSpec = mojo.internal
 if (mojo.internal.bindings.blink.mojom.AIPageContentSelectOptionSpec.$.structSpec && mojo.internal.bindings.blink.mojom.AIPageContentSelectOptionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.AIPageContentSelectOptionSpec.$ = {};
 mojo.internal.bindings.blink.mojom.AIPageContentFormControlDataSpec = mojo.internal.bindings.blink.mojom.AIPageContentFormControlDataSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.AIPageContentFormControlDataSpec.$.structSpec && mojo.internal.bindings.blink.mojom.AIPageContentFormControlDataSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.AIPageContentFormControlDataSpec.$ = {};
+mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec = mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec || { $: {} };
+if (mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec.$.structSpec && mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec.$ = {};
 mojo.internal.bindings.blink.mojom.AIPageContentAttributesSpec = mojo.internal.bindings.blink.mojom.AIPageContentAttributesSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.AIPageContentAttributesSpec.$.structSpec && mojo.internal.bindings.blink.mojom.AIPageContentAttributesSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.AIPageContentAttributesSpec.$ = {};
 mojo.internal.bindings.blink.mojom.AIPageContentNodeSpec = mojo.internal.bindings.blink.mojom.AIPageContentNodeSpec || { $: {} };
@@ -805,6 +807,20 @@ mojo.internal.Struct(
     ],
     [[0, 56]]);
 
+// Struct: AIPageContentRangeData
+mojo.internal.Struct(
+    mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec, 'blink.mojom.AIPageContentRangeData', [
+      mojo.internal.StructField('arg_min_value_$flag', 0, 0, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_min_value_$value', originalFieldName: 'arg_min_value' }),
+      mojo.internal.StructField('arg_max_value_$flag', 0, 1, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_max_value_$value', originalFieldName: 'arg_max_value' }),
+      mojo.internal.StructField('arg_current_value_$flag', 0, 2, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_current_value_$value', originalFieldName: 'arg_current_value' }),
+      mojo.internal.StructField('arg_step_$flag', 0, 3, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_step_$value', originalFieldName: 'arg_step' }),
+      mojo.internal.StructField('arg_min_value_$value', 8, 0, mojo.internal.Double, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_min_value_$flag', originalFieldName: 'arg_min_value' }),
+      mojo.internal.StructField('arg_max_value_$value', 16, 0, mojo.internal.Double, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_max_value_$flag', originalFieldName: 'arg_max_value' }),
+      mojo.internal.StructField('arg_current_value_$value', 24, 0, mojo.internal.Double, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_current_value_$flag', originalFieldName: 'arg_current_value' }),
+      mojo.internal.StructField('arg_step_$value', 32, 0, mojo.internal.Double, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_step_$flag', originalFieldName: 'arg_step' }),
+    ],
+    [[0, 48]]);
+
 // Struct: AIPageContentAttributes
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.AIPageContentAttributesSpec, 'blink.mojom.AIPageContentAttributes', [
@@ -832,8 +848,9 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_label', 136, 0, mojo.internal.String, null, true, 0, undefined),
       mojo.internal.StructField('arg_aria_role', 144, 0, mojo.internal.bindings.ax.mojom.RoleSpec, null, true, 0, undefined),
       mojo.internal.StructField('arg_label_for_dom_node_id_$value', 148, 0, mojo.internal.Int32, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_label_for_dom_node_id_$flag', originalFieldName: 'arg_label_for_dom_node_id' }),
+      mojo.internal.StructField('arg_range_data', 152, 0, mojo.internal.bindings.blink.mojom.AIPageContentRangeDataSpec, null, true, 0, undefined),
     ],
-    [[0, 160]]);
+    [[0, 168]]);
 
 // Struct: AIPageContentNode
 mojo.internal.Struct(

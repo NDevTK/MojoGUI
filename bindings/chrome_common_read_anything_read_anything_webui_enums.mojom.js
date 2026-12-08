@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -126,19 +126,18 @@ mojo.internal.bindings.read_anything.mojom = mojo.internal.bindings.read_anythin
 mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
 mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom || {};
 
-mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec = mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationStateSpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec = mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwnerSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything.mojom.ColorsSpec = mojo.internal.bindings.read_anything.mojom.ColorsSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything.mojom.LetterSpacingSpec = mojo.internal.bindings.read_anything.mojom.LetterSpacingSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything.mojom.LineSpacingSpec = mojo.internal.bindings.read_anything.mojom.LineSpacingSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything.mojom.HighlightGranularitySpec = mojo.internal.bindings.read_anything.mojom.HighlightGranularitySpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.read_anything.mojom.LineFocusSpec = mojo.internal.bindings.read_anything.mojom.LineFocusSpec || { $: mojo.internal.Enum().$ };
 
-// Enum: ReadAnythingPresentationState
-mojo.internal.bindings.read_anything.mojom.ReadAnythingPresentationState = {
-  kUndefined: 0,
-  kInactive: 1,
-  kInSidePanel: 2,
-  kInImmersiveOverlay: 3,
+// Enum: ReadAnythingWebUiOwner
+mojo.internal.bindings.read_anything.mojom.ReadAnythingWebUiOwner = {
+  kController: 1,
+  kSidePanel: 2,
+  kImmersiveOverlay: 3,
 };
 
 // Enum: Colors

@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -381,6 +381,10 @@ mojo.internal.bindings.blink.mojom.WebInstallIssueReason = {
   kManifestMissingNameOrShortName: 2,
   kManifestMissingId: 3,
   kNoManifest: 4,
+  kManifestNetworkError: 5,
+  kManifestParsingError: 6,
+  kManifestInvalidContentType: 7,
+  kManifestRedirectNotAllowed: 8,
 };
 
 // Enum: WebMCPToolRejectionReason

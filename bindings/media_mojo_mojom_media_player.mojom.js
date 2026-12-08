@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -206,6 +206,8 @@ mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoVisibilityChanged_
 if (mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoVisibilityChanged_ParamsSpec.$.structSpec && mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoVisibilityChanged_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoVisibilityChanged_ParamsSpec.$ = {};
 mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec = mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec.$.structSpec && mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec.$ = {};
+mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec = mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec.$.structSpec && mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec.$ = {};
 mojo.internal.bindings.media.mojom.MediaPlayerHost = mojo.internal.bindings.media.mojom.MediaPlayerHost || {};
 mojo.internal.bindings.media.mojom.MediaPlayerHostSpec = mojo.internal.bindings.media.mojom.MediaPlayerHostSpec || { $ : {} };
 if (mojo.internal.bindings.media.mojom.MediaPlayerHostSpec.$.structSpec && mojo.internal.bindings.media.mojom.MediaPlayerHostSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.media.mojom.MediaPlayerHostSpec.$ = {};
@@ -915,12 +917,16 @@ mojo.internal.bindings.media.mojom.MediaPlayerObserverRemote = class {
   onVideoFrameAvailabilityChanged(arg_available) {
     return this.$.onVideoFrameAvailabilityChanged(arg_available);
   }
+  onHasHardwareSecureVideoChanged(arg_has_hardware_secure_video) {
+    return this.$.onHasHardwareSecureVideoChanged(arg_has_hardware_secure_video);
+  }
 };
 
 mojo.internal.bindings.media.mojom.MediaPlayerObserverRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('media.mojom.MediaPlayerObserver', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1064,6 +1070,15 @@ mojo.internal.bindings.media.mojom.MediaPlayerObserverRemoteCallHandler = class 
       false);
   }
 
+  onHasHardwareSecureVideoChanged(arg_has_hardware_secure_video) {
+    return this.proxy.sendMessage(
+      this.ordinals[14],  // ordinal
+      mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec,
+      null,
+      [arg_has_hardware_secure_video],
+      false);
+  }
+
 };
 
 mojo.internal.bindings.media.mojom.MediaPlayerObserver.getRemote = function() {
@@ -1082,6 +1097,7 @@ mojo.internal.bindings.media.mojom.MediaPlayerObserverReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('media.mojom.MediaPlayerObserver', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1235,6 +1251,13 @@ mojo.internal.bindings.media.mojom.MediaPlayerObserverReceiver = class {
           const params = decoder.decodeStructInline(mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onVideoFrameAvailabilityChanged');
           const result = this.impl.onVideoFrameAvailabilityChanged(params.arg_available);
+          break;
+        }
+        case 14: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.onHasHardwareSecureVideoChanged');
+          const result = this.impl.onHasHardwareSecureVideoChanged(params.arg_has_hardware_secure_video);
           break;
         }
       }
@@ -1577,6 +1600,12 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_ParamsSpec, 'media.mojom.MediaPlayerObserver_OnVideoFrameAvailabilityChanged_Params', [
       mojo.internal.StructField('arg_available', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_ParamsSpec, 'media.mojom.MediaPlayerObserver_OnHasHardwareSecureVideoChanged_Params', [
+      mojo.internal.StructField('arg_has_hardware_secure_video', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
     [[0, 16]]);
 

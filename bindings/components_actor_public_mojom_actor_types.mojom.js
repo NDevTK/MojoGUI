@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -226,6 +226,7 @@ mojo.internal.bindings.actor.mojom.ActionResultCode = {
   kHistoryFailedBeforeCommit: 804,
   kHistoryErrorPage: 805,
   kHistoryNavigationEntryChanged: 806,
+  kHistoryEntryNotShared: 807,
   kLoginNoCredentialsAvailable: 900,
   kLoginNotLoginPage: 901,
   kLoginCredentialsEnteredButAnotherActionNeeded: 902,
@@ -310,6 +311,7 @@ mojo.internal.bindings.actor.mojom.ActionResultCode = {
   kExecuteJsTimeout: 2301,
   kExecuteJsNavigated: 2302,
   kExecuteJsTargetNotMainFrame: 2303,
+  kExecuteJsDocumentTainted: 2304,
   kUndoCloseTabServiceUnavailable: 2400,
   kUndoCloseTabNoClosedEntries: 2401,
   kUndoCloseTabRestoreFailed: 2402,

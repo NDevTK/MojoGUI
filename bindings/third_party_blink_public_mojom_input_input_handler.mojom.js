@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -269,6 +269,8 @@ mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_WaitForPageScaleAnima
 if (mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_WaitForPageScaleAnimationForTesting_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_WaitForPageScaleAnimationForTesting_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_WaitForPageScaleAnimationForTesting_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_MoveCaret_ParamsSpec = mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_MoveCaret_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_MoveCaret_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_MoveCaret_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_MoveCaret_ParamsSpec.$ = {};
+mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec = mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.WidgetInputHandler = mojo.internal.bindings.blink.mojom.WidgetInputHandler || {};
 mojo.internal.bindings.blink.mojom.WidgetInputHandlerSpec = mojo.internal.bindings.blink.mojom.WidgetInputHandlerSpec || { $ : {} };
 if (mojo.internal.bindings.blink.mojom.WidgetInputHandlerSpec.$.structSpec && mojo.internal.bindings.blink.mojom.WidgetInputHandlerSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.WidgetInputHandlerSpec.$ = {};
@@ -893,12 +895,16 @@ mojo.internal.bindings.blink.mojom.FrameWidgetInputHandlerRemote = class {
   moveCaret(arg_point) {
     return this.$.moveCaret(arg_point);
   }
+  stopMiddleClickAutoscroll() {
+    return this.$.stopMiddleClickAutoscroll();
+  }
 };
 
 mojo.internal.bindings.blink.mojom.FrameWidgetInputHandlerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('blink.mojom.FrameWidgetInputHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1222,6 +1228,15 @@ mojo.internal.bindings.blink.mojom.FrameWidgetInputHandlerRemoteCallHandler = cl
       false);
   }
 
+  stopMiddleClickAutoscroll() {
+    return this.proxy.sendMessage(
+      this.ordinals[32],  // ordinal
+      mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec,
+      null,
+      [],
+      false);
+  }
+
 };
 
 mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler.getRemote = function() {
@@ -1240,6 +1255,7 @@ mojo.internal.bindings.blink.mojom.FrameWidgetInputHandlerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('blink.mojom.FrameWidgetInputHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1569,6 +1585,13 @@ mojo.internal.bindings.blink.mojom.FrameWidgetInputHandlerReceiver = class {
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_MoveCaret_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.moveCaret');
           const result = this.impl.moveCaret(params.arg_point);
+          break;
+        }
+        case 32: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.stopMiddleClickAutoscroll');
+          const result = this.impl.stopMiddleClickAutoscroll();
           break;
         }
       }
@@ -2604,6 +2627,11 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_point', 0, 0, mojo.internal.bindings.gfx.mojom.PointSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_ParamsSpec, 'blink.mojom.FrameWidgetInputHandler_StopMiddleClickAutoscroll_Params', [
+    ],
+    [[0, 8]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.WidgetInputHandler_SetFocus_ParamsSpec, 'blink.mojom.WidgetInputHandler_SetFocus_Params', [

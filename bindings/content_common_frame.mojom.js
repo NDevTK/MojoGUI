@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -218,8 +218,6 @@ mojo.internal.bindings.content.mojom.FrameHost_SubresourceResponseStarted_Params
 if (mojo.internal.bindings.content.mojom.FrameHost_SubresourceResponseStarted_ParamsSpec.$.structSpec && mojo.internal.bindings.content.mojom.FrameHost_SubresourceResponseStarted_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.content.mojom.FrameHost_SubresourceResponseStarted_ParamsSpec.$ = {};
 mojo.internal.bindings.content.mojom.FrameHost_ResourceLoadComplete_ParamsSpec = mojo.internal.bindings.content.mojom.FrameHost_ResourceLoadComplete_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.content.mojom.FrameHost_ResourceLoadComplete_ParamsSpec.$.structSpec && mojo.internal.bindings.content.mojom.FrameHost_ResourceLoadComplete_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.content.mojom.FrameHost_ResourceLoadComplete_ParamsSpec.$ = {};
-mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec = mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec || { $: {} };
-if (mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec.$.structSpec && mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec.$ = {};
 mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec = mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec.$.structSpec && mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec.$ = {};
 mojo.internal.bindings.content.mojom.FrameHost_OpenURL_ParamsSpec = mojo.internal.bindings.content.mojom.FrameHost_OpenURL_ParamsSpec || { $: {} };
@@ -1216,9 +1214,6 @@ mojo.internal.bindings.content.mojom.FrameHostRemote = class {
   resourceLoadComplete(arg_url_load_info) {
     return this.$.resourceLoadComplete(arg_url_load_info);
   }
-  didChangeName(arg_name, arg_unique_name) {
-    return this.$.didChangeName(arg_name, arg_unique_name);
-  }
   updateState(arg_state) {
     return this.$.updateState(arg_state);
   }
@@ -1234,7 +1229,6 @@ mojo.internal.bindings.content.mojom.FrameHostRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('content.mojom.FrameHost', [
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1311,18 +1305,9 @@ mojo.internal.bindings.content.mojom.FrameHostRemoteCallHandler = class {
       false);
   }
 
-  didChangeName(arg_name, arg_unique_name) {
-    return this.proxy.sendMessage(
-      this.ordinals[7],  // ordinal
-      mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec,
-      null,
-      [arg_name, arg_unique_name],
-      false);
-  }
-
   updateState(arg_state) {
     return this.proxy.sendMessage(
-      this.ordinals[8],  // ordinal
+      this.ordinals[7],  // ordinal
       mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec,
       null,
       [arg_state],
@@ -1331,7 +1316,7 @@ mojo.internal.bindings.content.mojom.FrameHostRemoteCallHandler = class {
 
   openURL(arg_params) {
     return this.proxy.sendMessage(
-      this.ordinals[9],  // ordinal
+      this.ordinals[8],  // ordinal
       mojo.internal.bindings.content.mojom.FrameHost_OpenURL_ParamsSpec,
       null,
       [arg_params],
@@ -1340,7 +1325,7 @@ mojo.internal.bindings.content.mojom.FrameHostRemoteCallHandler = class {
 
   didStopLoading() {
     return this.proxy.sendMessage(
-      this.ordinals[10],  // ordinal
+      this.ordinals[9],  // ordinal
       mojo.internal.bindings.content.mojom.FrameHost_DidStopLoading_ParamsSpec,
       null,
       [],
@@ -1365,7 +1350,6 @@ mojo.internal.bindings.content.mojom.FrameHostReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('content.mojom.FrameHost', [
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1480,26 +1464,19 @@ mojo.internal.bindings.content.mojom.FrameHostReceiver = class {
         }
         case 7: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
-          const params = decoder.decodeStructInline(mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec.$.structSpec);
-          console.log('[GeneratedReceiver] Calling impl.didChangeName');
-          const result = this.impl.didChangeName(params.arg_name, params.arg_unique_name);
-          break;
-        }
-        case 8: {
-          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.updateState');
           const result = this.impl.updateState(params.arg_state);
           break;
         }
-        case 9: {
+        case 8: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.content.mojom.FrameHost_OpenURL_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.openURL');
           const result = this.impl.openURL(params.arg_params);
           break;
         }
-        case 10: {
+        case 9: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.content.mojom.FrameHost_DidStopLoading_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didStopLoading');
@@ -1843,13 +1820,6 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_url_load_info', 0, 0, mojo.internal.bindings.blink.mojom.ResourceLoadInfoSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
-
-mojo.internal.Struct(
-    mojo.internal.bindings.content.mojom.FrameHost_DidChangeName_ParamsSpec, 'content.mojom.FrameHost_DidChangeName_Params', [
-      mojo.internal.StructField('arg_name', 0, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_unique_name', 8, 0, mojo.internal.String, null, false, 0, undefined),
-    ],
-    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.content.mojom.FrameHost_UpdateState_ParamsSpec, 'content.mojom.FrameHost_UpdateState_Params', [

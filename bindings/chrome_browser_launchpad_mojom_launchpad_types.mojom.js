@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -132,6 +132,8 @@ mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec = mojo.internal.bindi
 if (mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec.$ = {};
 mojo.internal.bindings.launchpad.mojom.ActionPayloadSpec = mojo.internal.bindings.launchpad.mojom.ActionPayloadSpec || { $: {} };
 if (mojo.internal.bindings.launchpad.mojom.ActionPayloadSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.ActionPayloadSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.ActionPayloadSpec.$ = {};
+mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec = mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec || { $: {} };
+if (mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec.$ = {};
 mojo.internal.bindings.launchpad.mojom.GmailReferenceSpec = mojo.internal.bindings.launchpad.mojom.GmailReferenceSpec || { $: {} };
 if (mojo.internal.bindings.launchpad.mojom.GmailReferenceSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.GmailReferenceSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.GmailReferenceSpec.$ = {};
 mojo.internal.bindings.launchpad.mojom.ChromeHistoryEntrySpec = mojo.internal.bindings.launchpad.mojom.ChromeHistoryEntrySpec || { $: {} };
@@ -144,6 +146,8 @@ mojo.internal.bindings.launchpad.mojom.BrowserTaskActionSpec = mojo.internal.bin
 if (mojo.internal.bindings.launchpad.mojom.BrowserTaskActionSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.BrowserTaskActionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.BrowserTaskActionSpec.$ = {};
 mojo.internal.bindings.launchpad.mojom.LaunchpadActionSpec = mojo.internal.bindings.launchpad.mojom.LaunchpadActionSpec || { $: {} };
 if (mojo.internal.bindings.launchpad.mojom.LaunchpadActionSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.LaunchpadActionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.LaunchpadActionSpec.$ = {};
+mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec = mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec || { $: {} };
+if (mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec.$ = {};
 mojo.internal.bindings.launchpad.mojom.LaunchpadTaskSpec = mojo.internal.bindings.launchpad.mojom.LaunchpadTaskSpec || { $: {} };
 if (mojo.internal.bindings.launchpad.mojom.LaunchpadTaskSpec.$.structSpec && mojo.internal.bindings.launchpad.mojom.LaunchpadTaskSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.launchpad.mojom.LaunchpadTaskSpec.$ = {};
 mojo.internal.bindings.launchpad.mojom.TasksGenerationMetadataSpec = mojo.internal.bindings.launchpad.mojom.TasksGenerationMetadataSpec || { $: {} };
@@ -156,6 +160,9 @@ mojo.internal.bindings.launchpad.mojom.ActionPayloadSpec = mojo.internal.binding
 mojo.internal.bindings.launchpad = mojo.internal.bindings.launchpad || {};
 mojo.internal.bindings.launchpad.mojom = mojo.internal.bindings.launchpad.mojom || {};
 mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec = mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec || { $: mojo.internal.OpaqueStruct.$ };
+mojo.internal.bindings.launchpad = mojo.internal.bindings.launchpad || {};
+mojo.internal.bindings.launchpad.mojom = mojo.internal.bindings.launchpad.mojom || {};
+mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec = mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec || { $: mojo.internal.OpaqueStruct.$ };
 mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
 mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom || {};
 mojo.internal.bindings.mojo_base.mojom.TimeSpec = mojo.internal.bindings.mojo_base.mojom.TimeSpec || { $: mojo.internal.OpaqueStruct.$ };
@@ -207,6 +214,21 @@ mojo.internal.Union(
       },
     });
 
+// Union: TaskDeadline
+mojo.internal.Union(
+    mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec, 'launchpad.mojom.TaskDeadline', {
+      'arg_date': {
+        'ordinal': 0,
+        'type': mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec,
+        'nullable': false,
+      },
+      'arg_time': {
+        'ordinal': 1,
+        'type': mojo.internal.bindings.mojo_base.mojom.TimeSpec,
+        'nullable': false,
+      },
+    });
+
 // Struct: GmailReference
 mojo.internal.Struct(
     mojo.internal.bindings.launchpad.mojom.GmailReferenceSpec, 'launchpad.mojom.GmailReference', [
@@ -254,6 +276,15 @@ mojo.internal.Struct(
     ],
     [[0, 32]]);
 
+// Struct: DeadlineDate
+mojo.internal.Struct(
+    mojo.internal.bindings.launchpad.mojom.DeadlineDateSpec, 'launchpad.mojom.DeadlineDate', [
+      mojo.internal.StructField('arg_year', 0, 0, mojo.internal.Int32, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_month', 4, 0, mojo.internal.Int32, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_day', 8, 0, mojo.internal.Int32, 0, false, 0, undefined),
+    ],
+    [[0, 24]]);
+
 // Struct: LaunchpadTask
 mojo.internal.Struct(
     mojo.internal.bindings.launchpad.mojom.LaunchpadTaskSpec, 'launchpad.mojom.LaunchpadTask', [
@@ -264,8 +295,9 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_score', 28, 0, mojo.internal.Float, 0, false, 0, undefined),
       mojo.internal.StructField('arg_source_references', 32, 0, mojo.internal.Array(mojo.internal.bindings.launchpad.mojom.SourceReferenceSpec, false), null, false, 0, undefined),
       mojo.internal.StructField('arg_actions', 40, 0, mojo.internal.Array(mojo.internal.bindings.launchpad.mojom.LaunchpadActionSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_deadline', 48, 0, mojo.internal.bindings.launchpad.mojom.TaskDeadlineSpec, null, true, 0, undefined),
     ],
-    [[0, 56]]);
+    [[0, 72]]);
 
 // Struct: TasksGenerationMetadata
 mojo.internal.Struct(

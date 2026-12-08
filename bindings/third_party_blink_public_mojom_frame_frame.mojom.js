@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -288,6 +288,8 @@ mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFrameOwnerProperties_
 if (mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFrameOwnerProperties_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFrameOwnerProperties_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFrameOwnerProperties_ParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeOpener_ParamsSpec = mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeOpener_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeOpener_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeOpener_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeOpener_ParamsSpec.$ = {};
+mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec = mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec = mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec.$ = {};
 mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeIframeAttributes_ParamsSpec = mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeIframeAttributes_ParamsSpec || { $: {} };
@@ -1317,6 +1319,9 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemote = class {
   didChangeOpener(arg_opener_frame) {
     return this.$.didChangeOpener(arg_opener_frame);
   }
+  didChangeName(arg_name, arg_unique_name) {
+    return this.$.didChangeName(arg_name, arg_unique_name);
+  }
   didChangeFramePolicy(arg_child_frame_token, arg_frame_policy) {
     return this.$.didChangeFramePolicy(arg_child_frame_token, arg_frame_policy);
   }
@@ -1401,6 +1406,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('blink.mojom.LocalFrameHost', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1960,9 +1966,18 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
       false);
   }
 
-  didChangeFramePolicy(arg_child_frame_token, arg_frame_policy) {
+  didChangeName(arg_name, arg_unique_name) {
     return this.proxy.sendMessage(
       this.ordinals[53],  // ordinal
+      mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec,
+      null,
+      [arg_name, arg_unique_name],
+      false);
+  }
+
+  didChangeFramePolicy(arg_child_frame_token, arg_frame_policy) {
+    return this.proxy.sendMessage(
+      this.ordinals[54],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec,
       null,
       [arg_child_frame_token, arg_frame_policy],
@@ -1971,7 +1986,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didChangeIframeAttributes(arg_child_frame_token, arg_attributes) {
     return this.proxy.sendMessage(
-      this.ordinals[54],  // ordinal
+      this.ordinals[55],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeIframeAttributes_ParamsSpec,
       null,
       [arg_child_frame_token, arg_attributes],
@@ -1980,7 +1995,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   capturePaintPreviewOfSubframe(arg_clip_rect, arg_guid) {
     return this.proxy.sendMessage(
-      this.ordinals[55],  // ordinal
+      this.ordinals[56],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_CapturePaintPreviewOfSubframe_ParamsSpec,
       null,
       [arg_clip_rect, arg_guid],
@@ -1989,7 +2004,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   setCloseListener(arg_listener) {
     return this.proxy.sendMessage(
-      this.ordinals[56],  // ordinal
+      this.ordinals[57],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_SetCloseListener_ParamsSpec,
       null,
       [arg_listener],
@@ -1998,7 +2013,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   detach() {
     return this.proxy.sendMessage(
-      this.ordinals[57],  // ordinal
+      this.ordinals[58],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_Detach_ParamsSpec,
       null,
       [],
@@ -2007,7 +2022,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   getKeepAliveHandleFactory(arg_factory) {
     return this.proxy.sendMessage(
-      this.ordinals[58],  // ordinal
+      this.ordinals[59],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_GetKeepAliveHandleFactory_ParamsSpec,
       null,
       [arg_factory],
@@ -2016,7 +2031,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didAddMessageToConsole(arg_log_level, arg_msg, arg_line_number, arg_source_id, arg_untrusted_stack_trace) {
     return this.proxy.sendMessage(
-      this.ordinals[59],  // ordinal
+      this.ordinals[60],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidAddMessageToConsole_ParamsSpec,
       null,
       [arg_log_level, arg_msg, arg_line_number, arg_source_id, arg_untrusted_stack_trace],
@@ -2025,7 +2040,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   frameSizeChanged(arg_size) {
     return this.proxy.sendMessage(
-      this.ordinals[60],  // ordinal
+      this.ordinals[61],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_FrameSizeChanged_ParamsSpec,
       null,
       [arg_size],
@@ -2034,7 +2049,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   frameBoundsInLocalRootChanged(arg_bounds) {
     return this.proxy.sendMessage(
-      this.ordinals[61],  // ordinal
+      this.ordinals[62],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_FrameBoundsInLocalRootChanged_ParamsSpec,
       null,
       [arg_bounds],
@@ -2043,7 +2058,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didInferColorScheme(arg_color_scheme) {
     return this.proxy.sendMessage(
-      this.ordinals[62],  // ordinal
+      this.ordinals[63],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidInferColorScheme_ParamsSpec,
       null,
       [arg_color_scheme],
@@ -2052,7 +2067,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didChangeSrcDoc(arg_child_frame_token, arg_srcdoc_value) {
     return this.proxy.sendMessage(
-      this.ordinals[63],  // ordinal
+      this.ordinals[64],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeSrcDoc_ParamsSpec,
       null,
       [arg_child_frame_token, arg_srcdoc_value],
@@ -2061,7 +2076,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   receivedDelegatedCapability(arg_delegated_capability) {
     return this.proxy.sendMessage(
-      this.ordinals[64],  // ordinal
+      this.ordinals[65],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_ReceivedDelegatedCapability_ParamsSpec,
       null,
       [arg_delegated_capability],
@@ -2070,7 +2085,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   sendLegacyTechEvent(arg_type, arg_code_location) {
     return this.proxy.sendMessage(
-      this.ordinals[65],  // ordinal
+      this.ordinals[66],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_SendLegacyTechEvent_ParamsSpec,
       null,
       [arg_type, arg_code_location],
@@ -2079,7 +2094,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   onViewTransitionOptInChanged(arg_view_transition_opt_in) {
     return this.proxy.sendMessage(
-      this.ordinals[66],  // ordinal
+      this.ordinals[67],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_OnViewTransitionOptInChanged_ParamsSpec,
       null,
       [arg_view_transition_opt_in],
@@ -2088,7 +2103,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   startDragging(arg_drag_data, arg_operations_allowed, arg_image, arg_cursor_offset_in_dip, arg_drag_obj_rect_in_dip, arg_event_info) {
     return this.proxy.sendMessage(
-      this.ordinals[67],  // ordinal
+      this.ordinals[68],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_StartDragging_ParamsSpec,
       null,
       [arg_drag_data, arg_operations_allowed, arg_image, arg_cursor_offset_in_dip, arg_drag_obj_rect_in_dip, arg_event_info],
@@ -2097,7 +2112,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   issueKeepAliveHandle(arg_receiver, arg_initiator_state_token) {
     return this.proxy.sendMessage(
-      this.ordinals[68],  // ordinal
+      this.ordinals[69],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_IssueKeepAliveHandle_ParamsSpec,
       null,
       [arg_receiver, arg_initiator_state_token],
@@ -2106,7 +2121,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   notifyStorageAccessed(arg_storageType, arg_blocked) {
     return this.proxy.sendMessage(
-      this.ordinals[69],  // ordinal
+      this.ordinals[70],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_NotifyStorageAccessed_ParamsSpec,
       null,
       [arg_storageType, arg_blocked],
@@ -2115,7 +2130,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   recordWindowProxyUsageMetrics(arg_target_frame_token, arg_access_type) {
     return this.proxy.sendMessage(
-      this.ordinals[70],  // ordinal
+      this.ordinals[71],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_RecordWindowProxyUsageMetrics_ParamsSpec,
       null,
       [arg_target_frame_token, arg_access_type],
@@ -2124,7 +2139,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   notifyDocumentInteractive() {
     return this.proxy.sendMessage(
-      this.ordinals[71],  // ordinal
+      this.ordinals[72],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_NotifyDocumentInteractive_ParamsSpec,
       null,
       [],
@@ -2133,7 +2148,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   initializeCrashReportContext(arg_length) {
     return this.proxy.sendMessage(
-      this.ordinals[72],  // ordinal
+      this.ordinals[73],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_InitializeCrashReportContext_ParamsSpec,
       mojo.internal.bindings.blink.mojom.LocalFrameHost_InitializeCrashReportContext_ResponseParamsSpec,
       [arg_length],
@@ -2142,7 +2157,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   requestUnboundedSurface(arg_host, arg_client, arg_bounds) {
     return this.proxy.sendMessage(
-      this.ordinals[73],  // ordinal
+      this.ordinals[74],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_RequestUnboundedSurface_ParamsSpec,
       null,
       [arg_host, arg_client, arg_bounds],
@@ -2151,7 +2166,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   suppressXSLTDeprecationBanner() {
     return this.proxy.sendMessage(
-      this.ordinals[74],  // ordinal
+      this.ordinals[75],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_SuppressXSLTDeprecationBanner_ParamsSpec,
       null,
       [],
@@ -2160,7 +2175,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didHaveFormEdit() {
     return this.proxy.sendMessage(
-      this.ordinals[75],  // ordinal
+      this.ordinals[76],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidHaveFormEdit_ParamsSpec,
       null,
       [],
@@ -2169,7 +2184,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didHaveUserEdit() {
     return this.proxy.sendMessage(
-      this.ordinals[76],  // ordinal
+      this.ordinals[77],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidHaveUserEdit_ParamsSpec,
       null,
       [],
@@ -2178,7 +2193,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didOpenDocumentInputStream(arg_url) {
     return this.proxy.sendMessage(
-      this.ordinals[77],  // ordinal
+      this.ordinals[78],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidOpenDocumentInputStream_ParamsSpec,
       null,
       [arg_url],
@@ -2187,7 +2202,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostRemoteCallHandler = class {
 
   didCommitDocumentReplacement() {
     return this.proxy.sendMessage(
-      this.ordinals[78],  // ordinal
+      this.ordinals[79],  // ordinal
       mojo.internal.bindings.blink.mojom.LocalFrameHost_DidCommitDocumentReplacement_ParamsSpec,
       null,
       [],
@@ -2212,6 +2227,7 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('blink.mojom.LocalFrameHost', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -2760,138 +2776,145 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostReceiver = class {
         }
         case 53: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.didChangeName');
+          const result = this.impl.didChangeName(params.arg_name, params.arg_unique_name);
+          break;
+        }
+        case 54: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didChangeFramePolicy');
           const result = this.impl.didChangeFramePolicy(params.arg_child_frame_token, params.arg_frame_policy);
           break;
         }
-        case 54: {
+        case 55: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeIframeAttributes_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didChangeIframeAttributes');
           const result = this.impl.didChangeIframeAttributes(params.arg_child_frame_token, params.arg_attributes);
           break;
         }
-        case 55: {
+        case 56: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_CapturePaintPreviewOfSubframe_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.capturePaintPreviewOfSubframe');
           const result = this.impl.capturePaintPreviewOfSubframe(params.arg_clip_rect, params.arg_guid);
           break;
         }
-        case 56: {
+        case 57: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_SetCloseListener_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setCloseListener');
           const result = this.impl.setCloseListener(params.arg_listener);
           break;
         }
-        case 57: {
+        case 58: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_Detach_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.detach');
           const result = this.impl.detach();
           break;
         }
-        case 58: {
+        case 59: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_GetKeepAliveHandleFactory_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getKeepAliveHandleFactory');
           const result = this.impl.getKeepAliveHandleFactory(params.arg_factory);
           break;
         }
-        case 59: {
+        case 60: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidAddMessageToConsole_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didAddMessageToConsole');
           const result = this.impl.didAddMessageToConsole(params.arg_log_level, params.arg_msg, params.arg_line_number, params.arg_source_id, params.arg_untrusted_stack_trace);
           break;
         }
-        case 60: {
+        case 61: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_FrameSizeChanged_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.frameSizeChanged');
           const result = this.impl.frameSizeChanged(params.arg_size);
           break;
         }
-        case 61: {
+        case 62: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_FrameBoundsInLocalRootChanged_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.frameBoundsInLocalRootChanged');
           const result = this.impl.frameBoundsInLocalRootChanged(params.arg_bounds);
           break;
         }
-        case 62: {
+        case 63: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidInferColorScheme_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didInferColorScheme');
           const result = this.impl.didInferColorScheme(params.arg_color_scheme);
           break;
         }
-        case 63: {
+        case 64: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeSrcDoc_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didChangeSrcDoc');
           const result = this.impl.didChangeSrcDoc(params.arg_child_frame_token, params.arg_srcdoc_value);
           break;
         }
-        case 64: {
+        case 65: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_ReceivedDelegatedCapability_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.receivedDelegatedCapability');
           const result = this.impl.receivedDelegatedCapability(params.arg_delegated_capability);
           break;
         }
-        case 65: {
+        case 66: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_SendLegacyTechEvent_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.sendLegacyTechEvent');
           const result = this.impl.sendLegacyTechEvent(params.arg_type, params.arg_code_location);
           break;
         }
-        case 66: {
+        case 67: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_OnViewTransitionOptInChanged_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onViewTransitionOptInChanged');
           const result = this.impl.onViewTransitionOptInChanged(params.arg_view_transition_opt_in);
           break;
         }
-        case 67: {
+        case 68: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_StartDragging_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.startDragging');
           const result = this.impl.startDragging(params.arg_drag_data, params.arg_operations_allowed, params.arg_image, params.arg_cursor_offset_in_dip, params.arg_drag_obj_rect_in_dip, params.arg_event_info);
           break;
         }
-        case 68: {
+        case 69: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_IssueKeepAliveHandle_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.issueKeepAliveHandle');
           const result = this.impl.issueKeepAliveHandle(params.arg_receiver, params.arg_initiator_state_token);
           break;
         }
-        case 69: {
+        case 70: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_NotifyStorageAccessed_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.notifyStorageAccessed');
           const result = this.impl.notifyStorageAccessed(params.arg_storageType, params.arg_blocked);
           break;
         }
-        case 70: {
+        case 71: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_RecordWindowProxyUsageMetrics_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.recordWindowProxyUsageMetrics');
           const result = this.impl.recordWindowProxyUsageMetrics(params.arg_target_frame_token, params.arg_access_type);
           break;
         }
-        case 71: {
+        case 72: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_NotifyDocumentInteractive_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.notifyDocumentInteractive');
           const result = this.impl.notifyDocumentInteractive();
           break;
         }
-        case 72: {
+        case 73: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_InitializeCrashReportContext_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.initializeCrashReportContext');
@@ -2909,42 +2932,42 @@ mojo.internal.bindings.blink.mojom.LocalFrameHostReceiver = class {
           }
           break;
         }
-        case 73: {
+        case 74: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_RequestUnboundedSurface_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.requestUnboundedSurface');
           const result = this.impl.requestUnboundedSurface(params.arg_host, params.arg_client, params.arg_bounds);
           break;
         }
-        case 74: {
+        case 75: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_SuppressXSLTDeprecationBanner_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.suppressXSLTDeprecationBanner');
           const result = this.impl.suppressXSLTDeprecationBanner();
           break;
         }
-        case 75: {
+        case 76: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidHaveFormEdit_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didHaveFormEdit');
           const result = this.impl.didHaveFormEdit();
           break;
         }
-        case 76: {
+        case 77: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidHaveUserEdit_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didHaveUserEdit');
           const result = this.impl.didHaveUserEdit();
           break;
         }
-        case 77: {
+        case 78: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidOpenDocumentInputStream_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didOpenDocumentInputStream');
           const result = this.impl.didOpenDocumentInputStream(params.arg_url);
           break;
         }
-        case 78: {
+        case 79: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.blink.mojom.LocalFrameHost_DidCommitDocumentReplacement_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.didCommitDocumentReplacement');
@@ -6008,6 +6031,13 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_opener_frame', 0, 0, mojo.internal.bindings.blink.mojom.LocalFrameTokenSpec, null, true, 0, undefined),
     ],
     [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeName_ParamsSpec, 'blink.mojom.LocalFrameHost_DidChangeName_Params', [
+      mojo.internal.StructField('arg_name', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_unique_name', 8, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.LocalFrameHost_DidChangeFramePolicy_ParamsSpec, 'blink.mojom.LocalFrameHost_DidChangeFramePolicy_Params', [

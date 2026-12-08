@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -126,6 +126,9 @@ mojo.internal.bindings.ttc_debug.mojom = mojo.internal.bindings.ttc_debug.mojom 
 mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
 mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom || {};
 
+mojo.internal.bindings.ttc_debug.mojom.HealthSpec = mojo.internal.bindings.ttc_debug.mojom.HealthSpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.ttc_debug.mojom.StageSpec = mojo.internal.bindings.ttc_debug.mojom.StageSpec || { $: {} };
+if (mojo.internal.bindings.ttc_debug.mojom.StageSpec.$.structSpec && mojo.internal.bindings.ttc_debug.mojom.StageSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ttc_debug.mojom.StageSpec.$ = {};
 mojo.internal.bindings.ttc_debug.mojom.SnapshotSpec = mojo.internal.bindings.ttc_debug.mojom.SnapshotSpec || { $: {} };
 if (mojo.internal.bindings.ttc_debug.mojom.SnapshotSpec.$.structSpec && mojo.internal.bindings.ttc_debug.mojom.SnapshotSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ttc_debug.mojom.SnapshotSpec.$ = {};
 mojo.internal.bindings.ttc_debug.mojom.TimelineEventSpec = mojo.internal.bindings.ttc_debug.mojom.TimelineEventSpec || { $: {} };
@@ -154,6 +157,14 @@ if (mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactorySpec.$.structSpec &
 mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactory.$interfaceName = 'ttc_debug.mojom.PageHandlerFactory';
 mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec = mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec.$.structSpec && mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec.$ = {};
+
+// Enum: Health
+mojo.internal.bindings.ttc_debug.mojom.Health = {
+  kIdle: 0,
+  kOk: 1,
+  kWarning: 2,
+  kError: 3,
+};
 
 // Interface: Page
 mojo.internal.bindings.ttc_debug.mojom.PagePendingReceiver = class {
@@ -604,16 +615,44 @@ mojo.internal.bindings.ttc_debug.mojom.PageHandlerFactoryRequest = mojo.internal
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)
 
+// Struct: Stage
+mojo.internal.Struct(
+    mojo.internal.bindings.ttc_debug.mojom.StageSpec, 'ttc_debug.mojom.Stage', [
+      mojo.internal.StructField('arg_name', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_health', 8, 0, mojo.internal.bindings.ttc_debug.mojom.HealthSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_detail', 16, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 32]]);
+
 // Struct: Snapshot
 mojo.internal.Struct(
     mojo.internal.bindings.ttc_debug.mojom.SnapshotSpec, 'ttc_debug.mojom.Snapshot', [
       mojo.internal.StructField('arg_has_session', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_ended', 0, 1, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_transport_connected', 0, 2, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_speaking', 0, 3, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_no_response_suspected', 0, 4, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_audio_cap_reached', 0, 5, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_frequent_events_truncated', 0, 6, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_events_truncated', 0, 7, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_open_errors', 4, 0, mojo.internal.Int32, 0, false, 0, undefined),
       mojo.internal.StructField('arg_now_ms', 8, 0, mojo.internal.Double, 0, false, 0, undefined),
       mojo.internal.StructField('arg_server_session_id', 16, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_chunks_sent', 24, 0, mojo.internal.Int64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_bytes_sent', 32, 0, mojo.internal.Int64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_frames_dropped', 40, 0, mojo.internal.Int64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_server_frames', 48, 0, mojo.internal.Int64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_audio_chunks_received', 56, 0, mojo.internal.Int64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_audio_chunks_played', 64, 0, mojo.internal.Int64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_no_response_detail', 72, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_last_error', 80, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_audio_bytes', 88, 0, mojo.internal.Uint64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_audio_cap_bytes', 96, 0, mojo.internal.Uint64, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_stages', 104, 0, mojo.internal.Array(mojo.internal.bindings.ttc_debug.mojom.StageSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_open_warnings', 112, 0, mojo.internal.Int32, 0, false, 0, undefined),
+      mojo.internal.StructField('arg_dropped_items', 120, 0, mojo.internal.Int64, 0, false, 0, undefined),
     ],
-    [[0, 32]]);
+    [[0, 136]]);
 
 // Struct: TimelineEvent
 mojo.internal.Struct(

@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -156,6 +156,8 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.SessionHandleDebugStateS
 if (mojo.internal.bindings.contextual_tasks_internals.mojom.SessionHandleDebugStateSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.SessionHandleDebugStateSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.SessionHandleDebugStateSpec.$ = {};
 mojo.internal.bindings.contextual_tasks_internals.mojom.WebContentsDebugStateSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.WebContentsDebugStateSpec || { $: {} };
 if (mojo.internal.bindings.contextual_tasks_internals.mojom.WebContentsDebugStateSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.WebContentsDebugStateSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.WebContentsDebugStateSpec.$ = {};
+mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec || { $: {} };
+if (mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec.$ = {};
 mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactory = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactory || {};
 mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactorySpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactorySpec || { $ : {} };
 if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactorySpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactorySpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactorySpec.$ = {};
@@ -176,6 +178,14 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
 if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ParamsSpec.$ = {};
 mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParamsSpec || { $: {} };
 if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec.$ = {};
+mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec.$ = {};
+mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec.$ = {};
+mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec.$.structSpec && mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec.$ = {};
 mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ResponseParamsSpec = mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ResponseParamsSpec || { $: {} };
@@ -379,6 +389,15 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
   getForcedEmbeddedPageHost() {
     return this.$.getForcedEmbeddedPageHost();
   }
+  setForcedEmbeddedPageParams(arg_params) {
+    return this.$.setForcedEmbeddedPageParams(arg_params);
+  }
+  resetForcedEmbeddedPageParams() {
+    return this.$.resetForcedEmbeddedPageParams();
+  }
+  getForcedEmbeddedPageParams() {
+    return this.$.getForcedEmbeddedPageParams();
+  }
   getEligibilityState() {
     return this.$.getEligibilityState();
   }
@@ -391,6 +410,9 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler', [
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -426,9 +448,36 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
       false);
   }
 
-  getEligibilityState() {
+  setForcedEmbeddedPageParams(arg_params) {
     return this.proxy.sendMessage(
       this.ordinals[3],  // ordinal
+      mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec,
+      null,
+      [arg_params],
+      false);
+  }
+
+  resetForcedEmbeddedPageParams() {
+    return this.proxy.sendMessage(
+      this.ordinals[4],  // ordinal
+      mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec,
+      null,
+      [],
+      false);
+  }
+
+  getForcedEmbeddedPageParams() {
+    return this.proxy.sendMessage(
+      this.ordinals[5],  // ordinal
+      mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec,
+      mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec,
+      [],
+      false);
+  }
+
+  getEligibilityState() {
+    return this.proxy.sendMessage(
+      this.ordinals[6],  // ordinal
       mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec,
       mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ResponseParamsSpec,
       [],
@@ -437,7 +486,7 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
 
   getSessionAndUserDataState() {
     return this.proxy.sendMessage(
-      this.ordinals[4],  // ordinal
+      this.ordinals[7],  // ordinal
       mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetSessionAndUserDataState_ParamsSpec,
       mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetSessionAndUserDataState_ResponseParamsSpec,
       [],
@@ -462,6 +511,9 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler', [
+      { explicit: null },
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -555,6 +607,38 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
         }
         case 3: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setForcedEmbeddedPageParams');
+          const result = this.impl.setForcedEmbeddedPageParams(params.arg_params);
+          break;
+        }
+        case 4: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.resetForcedEmbeddedPageParams');
+          const result = this.impl.resetForcedEmbeddedPageParams();
+          break;
+        }
+        case 5: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.getForcedEmbeddedPageParams');
+          const result = this.impl.getForcedEmbeddedPageParams();
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const val = (response && typeof response === 'object' && 'arg_params' in response) ? response['arg_params'] : response;
+              const resp_obj = { 'arg_params': val };
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] getForcedEmbeddedPageParams FAILED:', e));
+          }
+          break;
+        }
+        case 6: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetEligibilityState_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getEligibilityState');
           const result = this.impl.getEligibilityState();
@@ -571,7 +655,7 @@ mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternals
           }
           break;
         }
-        case 4: {
+        case 7: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetSessionAndUserDataState_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getSessionAndUserDataState');
@@ -956,6 +1040,14 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_session_handle_state', 40, 0, mojo.internal.bindings.contextual_tasks_internals.mojom.SessionHandleDebugStateSpec, null, true, 0, undefined),
     ],
     [[0, 56]]);
+
+// Struct: QueryParam
+mojo.internal.Struct(
+    mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec, 'contextual_tasks_internals.mojom.QueryParam', [
+      mojo.internal.StructField('arg_key', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_value', 8, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
 mojo.internal.Struct(
     mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactory_CreatePageHandler_ParamsSpec, 'contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandlerFactory_CreatePageHandler_Params', [
       mojo.internal.StructField('arg_page', 0, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageRemote), null, false, 0, undefined),
@@ -989,6 +1081,28 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParamsSpec, 'contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageHost_ResponseParams', [
       mojo.internal.StructField('arg_host', 0, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_ParamsSpec, 'contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_SetForcedEmbeddedPageParams_Params', [
+      mojo.internal.StructField('arg_params', 0, 0, mojo.internal.Array(mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec, false), null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_ParamsSpec, 'contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_ResetForcedEmbeddedPageParams_Params', [
+    ],
+    [[0, 8]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ParamsSpec, 'contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_Params', [
+    ],
+    [[0, 8]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParamsSpec, 'contextual_tasks_internals.mojom.ContextualTasksInternalsPageHandler_GetForcedEmbeddedPageParams_ResponseParams', [
+      mojo.internal.StructField('arg_params', 0, 0, mojo.internal.Array(mojo.internal.bindings.contextual_tasks_internals.mojom.QueryParamSpec, false), null, false, 0, undefined),
     ],
     [[0, 16]]);
 

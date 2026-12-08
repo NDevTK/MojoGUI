@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '161.0.8207.0';
+        const versionStr = window.mojoVersion || '161.0.8209.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -298,6 +298,8 @@ mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSamp
 if (mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ParamsSpec.$.structSpec && mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ParamsSpec.$ = {};
 mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParamsSpec = mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParamsSpec || { $: {} };
 if (mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec = mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec.$.structSpec && mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec.$ = {};
 mojo.internal.bindings.remoting.mojom.VideoCapturer = mojo.internal.bindings.remoting.mojom.VideoCapturer || {};
 mojo.internal.bindings.remoting.mojom.VideoCapturerSpec = mojo.internal.bindings.remoting.mojom.VideoCapturerSpec || { $ : {} };
 if (mojo.internal.bindings.remoting.mojom.VideoCapturerSpec.$.structSpec && mojo.internal.bindings.remoting.mojom.VideoCapturerSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.remoting.mojom.VideoCapturerSpec.$ = {};
@@ -1840,12 +1842,16 @@ mojo.internal.bindings.remoting.mojom.DesktopSessionControlRemote = class {
   setAudioInjectorSampleInfo(arg_info) {
     return this.$.setAudioInjectorSampleInfo(arg_info);
   }
+  setAudioCaptureEnabled(arg_enabled) {
+    return this.$.setAudioCaptureEnabled(arg_enabled);
+  }
 };
 
 mojo.internal.bindings.remoting.mojom.DesktopSessionControlRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('remoting.mojom.DesktopSessionControl', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -2009,6 +2015,15 @@ mojo.internal.bindings.remoting.mojom.DesktopSessionControlRemoteCallHandler = c
       false);
   }
 
+  setAudioCaptureEnabled(arg_enabled) {
+    return this.proxy.sendMessage(
+      this.ordinals[16],  // ordinal
+      mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec,
+      null,
+      [arg_enabled],
+      false);
+  }
+
 };
 
 mojo.internal.bindings.remoting.mojom.DesktopSessionControl.getRemote = function() {
@@ -2027,6 +2042,7 @@ mojo.internal.bindings.remoting.mojom.DesktopSessionControlReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('remoting.mojom.DesktopSessionControl', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -2240,6 +2256,13 @@ mojo.internal.bindings.remoting.mojom.DesktopSessionControlReceiver = class {
               this.router_.send(message);
             }).catch(e => console.error('[GeneratedReceiver] setAudioInjectorSampleInfo FAILED:', e));
           }
+          break;
+        }
+        case 16: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setAudioCaptureEnabled');
+          const result = this.impl.setAudioCaptureEnabled(params.arg_enabled);
           break;
         }
       }
@@ -3909,6 +3932,12 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParamsSpec, 'remoting.mojom.DesktopSessionControl_SetAudioInjectorSampleInfo_ResponseParams', [
       mojo.internal.StructField('arg_success', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_ParamsSpec, 'remoting.mojom.DesktopSessionControl_SetAudioCaptureEnabled_Params', [
+      mojo.internal.StructField('arg_enabled', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
     [[0, 16]]);
 
