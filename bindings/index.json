@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T21:40:09.285416Z",
-  "version": "161.0.8209.0",
+  "generated_at": "2026-12-10T00:28:53.884777Z",
+  "version": "161.0.8211.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -4104,7 +4104,6 @@
         "CreateAiOverlayTools",
         "CreateTab",
         "ActivateTabWithUrl",
-        "OpenLinkInPopup",
         "OpenGlicSettingsPage",
         "OpenPasswordManagerSettingsPage",
         "OpenContactInfoSettingsPage",
@@ -5282,6 +5281,7 @@
         "SetWidgetSize",
         "SetWidgetPosition",
         "SetActiveWidgetPreset",
+        "UpdatePresetDetails",
         "SetFocusModeEnabled",
         "UpdateFocusModeEnabled"
       ],
@@ -5310,6 +5310,7 @@
       "file": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
       "methods": [
         "SetWidgetPlatformState",
+        "SetWidgetPresetDetails",
         "SetFocusModeEnabled"
       ],
       "metadata": {
@@ -8325,6 +8326,73 @@
       "file": "chrome_browser_ui_webui_customize_buttons_customize_buttons.mojom.js",
       "methods": [
         "SetCustomizeChromeSidePanelVisibility"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
+      "name": "CustomizeToolbarHandlerFactory",
+      "module": "side_panel.customize_chrome.mojom",
+      "file": "chrome_browser_ui_webui_customize_toolbar_customize_toolbar.mojom.js",
+      "methods": [
+        "CreateCustomizeToolbarHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: WebUI Binder (Restricted)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kCustomizeChromeWallpaperSearch",
+          "feature:kOptimizationGuideModelExecution"
+        ]
+      }
+    },
+    {
+      "name": "CustomizeToolbarHandler",
+      "module": "side_panel.customize_chrome.mojom",
+      "file": "chrome_browser_ui_webui_customize_toolbar_customize_toolbar.mojom.js",
+      "methods": [
+        "ListActions",
+        "ListCategories",
+        "PinAction",
+        "GetIsCustomized",
+        "ResetToDefault"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: side_panel.customize_chrome.mojom.CustomizeToolbarHandlerFactory.CreateCustomizeToolbarHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kCustomizeChromeWallpaperSearch",
+          "feature:kOptimizationGuideModelExecution"
+        ]
+      }
+    },
+    {
+      "name": "CustomizeToolbarClient",
+      "module": "side_panel.customize_chrome.mojom",
+      "file": "chrome_browser_ui_webui_customize_toolbar_customize_toolbar.mojom.js",
+      "methods": [
+        "SetActionPinned",
+        "NotifyActionsUpdated"
       ],
       "metadata": {
         "usage": {
@@ -11934,73 +12002,6 @@
       }
     },
     {
-      "name": "CustomizeToolbarHandlerFactory",
-      "module": "side_panel.customize_chrome.mojom",
-      "file": "chrome_browser_ui_webui_side_panel_customize_chrome_customize_toolbar_customize_toolbar.mojom.js",
-      "methods": [
-        "CreateCustomizeToolbarHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kCustomizeChromeWallpaperSearch",
-          "feature:kOptimizationGuideModelExecution"
-        ]
-      }
-    },
-    {
-      "name": "CustomizeToolbarHandler",
-      "module": "side_panel.customize_chrome.mojom",
-      "file": "chrome_browser_ui_webui_side_panel_customize_chrome_customize_toolbar_customize_toolbar.mojom.js",
-      "methods": [
-        "ListActions",
-        "ListCategories",
-        "PinAction",
-        "GetIsCustomized",
-        "ResetToDefault"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: side_panel.customize_chrome.mojom.CustomizeToolbarHandlerFactory.CreateCustomizeToolbarHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kCustomizeChromeWallpaperSearch",
-          "feature:kOptimizationGuideModelExecution"
-        ]
-      }
-    },
-    {
-      "name": "CustomizeToolbarClient",
-      "module": "side_panel.customize_chrome.mojom",
-      "file": "chrome_browser_ui_webui_side_panel_customize_chrome_customize_toolbar_customize_toolbar.mojom.js",
-      "methods": [
-        "SetActionPinned",
-        "NotifyActionsUpdated"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
       "name": "WallpaperSearchHandlerFactory",
       "module": "side_panel.customize_chrome.mojom",
       "file": "chrome_browser_ui_webui_side_panel_customize_chrome_wallpaper_search_wallpaper_search.mojom.js",
@@ -14280,7 +14281,6 @@
         "OnCollapseSelection",
         "OnDistillationStatus",
         "OnDistillationStateChanged",
-        "ScrollToTargetNode",
         "CloseUI",
         "TogglePinState",
         "SendPinStateRequest",
@@ -15213,7 +15213,8 @@
         "category": "internal",
         "gates": [
           "feature:kSubApps",
-          "feature:kPaymentLinkDetection"
+          "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring"
         ]
       }
     },
@@ -23230,7 +23231,6 @@
         "category": "internal",
         "gates": [
           "feature:kWebLockScreenApi",
-          "feature:kLazyBrowserInterfaceBroker",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -23746,6 +23746,8 @@
         "gates": [
           "feature:kXuControls",
           "feature:kWebViewMemoryProfilingClient",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -24527,7 +24529,7 @@
       "methods": [
         "OnToolbarStateChanged",
         "OnFocusRequested",
-        "ShowSplitTabsContextMenu"
+        "ShowSplitTabsActionMenu"
       ],
       "metadata": {
         "usage": {
@@ -27294,51 +27296,6 @@
       }
     },
     {
-      "name": "RecordReplayAgent",
-      "module": "record_replay.mojom",
-      "file": "components_record_replay_core_common_record_replay.mojom.js",
-      "methods": [
-        "StartRecording",
-        "StopRecording",
-        "GetElementSelector",
-        "GetMatchingElements",
-        "DoClick",
-        "DoPaste",
-        "DoSelect",
-        "GetValuesOfMatchingElements"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "RecordReplayDriver",
-      "module": "record_replay.mojom",
-      "file": "components_record_replay_core_common_record_replay.mojom.js",
-      "methods": [
-        "OnClick",
-        "OnSelectChanged",
-        "OnTextChange"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
       "name": "AlertBridge",
       "module": "remote_cocoa.mojom",
       "file": "components_remote_cocoa_common_alert.mojom.js",
@@ -28606,8 +28563,8 @@
         "scope": "context",
         "category": "direct",
         "gates": [
-          "feature:kSubApps",
           "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring",
           "feature:kWebViewMemoryProfilingClient",
           "feature:kWebPayments"
         ]
@@ -29863,6 +29820,7 @@
         "UpdateConsumers",
         "SetOverrideLimit",
         "ClearOverrideLimit",
+        "ReclaimMemory",
         "EnableDiagnosticsReporting"
       ],
       "metadata": {
@@ -31881,7 +31839,8 @@
         "AppWindowReady",
         "OpenChannelToExtension",
         "OpenChannelToNativeApp",
-        "OpenChannelToTab"
+        "OpenChannelToTab",
+        "OpenChannelToDriver"
       ],
       "metadata": {
         "usage": {
@@ -31985,9 +31944,11 @@
             "extensions.mojom.LocalFrameHost.OpenChannelToExtension",
             "extensions.mojom.LocalFrameHost.OpenChannelToNativeApp",
             "extensions.mojom.LocalFrameHost.OpenChannelToTab",
+            "extensions.mojom.LocalFrameHost.OpenChannelToDriver",
             "extensions.mojom.ServiceWorkerHost.OpenChannelToExtension",
             "extensions.mojom.ServiceWorkerHost.OpenChannelToNativeApp",
-            "extensions.mojom.ServiceWorkerHost.OpenChannelToTab"
+            "extensions.mojom.ServiceWorkerHost.OpenChannelToTab",
+            "extensions.mojom.ServiceWorkerHost.OpenChannelToDriver"
           ],
           "direct": []
         },
@@ -32091,7 +32052,8 @@
         "RequestWorker",
         "OpenChannelToExtension",
         "OpenChannelToNativeApp",
-        "OpenChannelToTab"
+        "OpenChannelToTab",
+        "OpenChannelToDriver"
       ],
       "metadata": {
         "usage": {
@@ -36577,7 +36539,8 @@
         "category": "internal",
         "gates": [
           "feature:kFontAccess",
-          "feature:kEnforceGamepadPermissionsPolicy"
+          "feature:kEnforceGamepadPermissionsPolicy",
+          "feature:kLazyBrowserInterfaceBroker"
         ]
       }
     },
@@ -37975,24 +37938,6 @@
       "file": "services_metrics_public_mojom_ukm_interface.mojom.js",
       "methods": [
         "Submit"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "UkmRecorderClientInterface",
-      "module": "ukm.mojom",
-      "file": "services_metrics_public_mojom_ukm_interface.mojom.js",
-      "methods": [
-        "SetParameters"
       ],
       "metadata": {
         "usage": {
@@ -41115,6 +41060,7 @@
         "category": "internal",
         "gates": [
           "feature:kIndigo",
+          "feature:kLazyBrowserInterfaceBroker",
           "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
@@ -44501,9 +44447,6 @@
         },
         "scope": "context",
         "category": "associated",
-        "gates": [
-          "feature:kLazyBrowserInterfaceBroker"
-        ],
         "scrambled": false
       }
     },
@@ -44526,9 +44469,6 @@
         },
         "scope": "context",
         "category": "internal",
-        "gates": [
-          "feature:kLazyBrowserInterfaceBroker"
-        ],
         "scrambled": false
       }
     },
@@ -45193,7 +45133,8 @@
         "category": "direct",
         "gates": [
           "feature:kSubApps",
-          "feature:kPaymentLinkDetection"
+          "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring"
         ],
         "scrambled": false
       }
@@ -45858,6 +45799,28 @@
       }
     },
     {
+      "name": "InjectedScriptHost",
+      "module": "blink.mojom",
+      "file": "third_party_blink_public_mojom_frame_frame.mojom.js",
+      "methods": [
+        "DidExecuteUnbundledScriptFromInjectedScript"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: BrowserInterfaceBroker (Global Broker)"
+          ]
+        },
+        "scope": "context",
+        "category": "direct",
+        "gates": [
+          "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring"
+        ]
+      }
+    },
+    {
       "name": "LocalFrame",
       "module": "blink.mojom",
       "file": "third_party_blink_public_mojom_frame_frame.mojom.js",
@@ -46256,7 +46219,8 @@
         "category": "direct",
         "gates": [
           "feature:kFontAccess",
-          "feature:kEnforceGamepadPermissionsPolicy"
+          "feature:kEnforceGamepadPermissionsPolicy",
+          "feature:kLazyBrowserInterfaceBroker"
         ],
         "scrambled": false
       }
@@ -48699,7 +48663,8 @@
         "category": "direct",
         "gates": [
           "feature:kSubApps",
-          "feature:kPaymentLinkDetection"
+          "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring"
         ]
       }
     },
@@ -49625,7 +49590,8 @@
         "category": "direct",
         "gates": [
           "feature:kSubApps",
-          "feature:kPaymentLinkDetection"
+          "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring"
         ],
         "scrambled": false
       }
@@ -51092,6 +51058,7 @@
         "gates": [
           "feature:kSubApps",
           "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
           "feature:kNtpLaunchpadWidget",
@@ -51117,7 +51084,8 @@
         "category": "direct",
         "gates": [
           "feature:kSubApps",
-          "feature:kPaymentLinkDetection"
+          "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring"
         ]
       }
     },
@@ -51142,6 +51110,7 @@
         "gates": [
           "feature:kSubApps",
           "feature:kPaymentLinkDetection",
+          "feature:kExtensionDynamicScriptMonitoring",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
           "feature:kNtpLaunchpadWidget",
@@ -51255,7 +51224,6 @@
         "OpenClearBrowsingDataDialog",
         "RemoveBookmark",
         "SetLastSelectedTab",
-        "ShowSidePanelUI",
         "RequestAccountInfo",
         "TurnOnHistorySync",
         "RecordSigninPendingOffered",
@@ -52927,7 +52895,9 @@
       "filename": "chrome_browser_new_tab_page_modules_widget_platform_widget_platform.mojom.js",
       "source": "chrome/browser/new_tab_page/modules/widget_platform/widget_platform.mojom",
       "module": "ntp.widget_platform.mojom",
-      "imports": []
+      "imports": [
+        "url/mojom/url.mojom"
+      ]
     },
     {
       "filename": "chrome_browser_pwc_pwc.mojom.js",
@@ -53314,6 +53284,14 @@
       "module": "customize_buttons.mojom",
       "imports": [
         "chrome/browser/ui/webui/side_panel/customize_chrome/customize_chrome.mojom"
+      ]
+    },
+    {
+      "filename": "chrome_browser_ui_webui_customize_toolbar_customize_toolbar.mojom.js",
+      "source": "chrome/browser/ui/webui/customize_toolbar/customize_toolbar.mojom",
+      "module": "side_panel.customize_chrome.mojom",
+      "imports": [
+        "url/mojom/url.mojom"
       ]
     },
     {
@@ -53795,14 +53773,6 @@
         "components/ntp_tiles/tile_type.mojom",
         "mojo/public/mojom/base/token.mojom",
         "skia/public/mojom/skcolor.mojom",
-        "url/mojom/url.mojom"
-      ]
-    },
-    {
-      "filename": "chrome_browser_ui_webui_side_panel_customize_chrome_customize_toolbar_customize_toolbar.mojom.js",
-      "source": "chrome/browser/ui/webui/side_panel/customize_chrome/customize_toolbar/customize_toolbar.mojom",
-      "module": "side_panel.customize_chrome.mojom",
-      "imports": [
         "url/mojom/url.mojom"
       ]
     },
@@ -57561,12 +57531,6 @@
       "imports": []
     },
     {
-      "filename": "components_record_replay_core_common_record_replay.mojom.js",
-      "source": "components/record_replay/core/common/record_replay.mojom",
-      "module": "record_replay.mojom",
-      "imports": []
-    },
-    {
       "filename": "components_remote_cocoa_common_alert.mojom.js",
       "source": "components/remote_cocoa/common/alert.mojom",
       "module": "remote_cocoa.mojom",
@@ -58440,7 +58404,8 @@
       "module": "content.mojom",
       "imports": [
         "components/origin_matcher/origin_matcher.mojom",
-        "mojo/public/mojom/base/values.mojom"
+        "mojo/public/mojom/base/values.mojom",
+        "third_party/blink/public/mojom/tokens/tokens.mojom"
       ]
     },
     {
@@ -67471,6 +67436,7 @@
       "source": "third_party/blink/public/mojom/worker/dedicated_worker_host_factory.mojom",
       "module": "blink.mojom",
       "imports": [
+        "mojo/public/mojom/base/unguessable_token.mojom",
         "services/network/public/mojom/cross_origin_embedder_policy.mojom",
         "services/network/public/mojom/fetch_api.mojom",
         "services/network/public/mojom/permissions_policy/permissions_policy.mojom",
