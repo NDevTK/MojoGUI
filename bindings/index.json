@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T00:28:53.884777Z",
-  "version": "161.0.8211.0",
+  "generated_at": "2026-12-11T03:00:32.271123Z",
+  "version": "161.0.8213.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -5495,7 +5495,9 @@
       "module": "ttc_debug.mojom",
       "file": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
       "methods": [
-        "RequestState"
+        "RequestState",
+        "GetAudio",
+        "ExportSession"
       ],
       "metadata": {
         "usage": {
@@ -9685,6 +9687,7 @@
         "UninstallApp",
         "UpdateDevProxyInstalledApp",
         "UpdateManifestInstalledApp",
+        "ApplyPendingUpdate",
         "SelectLocalWebBundle",
         "StageDroppedLocalWebBundle",
         "InstallStagedLocalWebBundle",
@@ -9715,7 +9718,8 @@
       "methods": [
         "OnAppInstalled",
         "OnAppUpdated",
-        "OnAppUninstalled"
+        "OnAppUninstalled",
+        "OnUpdateApplyFailed"
       ],
       "metadata": {
         "usage": {
@@ -10851,7 +10855,8 @@
       "module": "omnibox_popup.mojom",
       "file": "chrome_browser_ui_webui_omnibox_popup_mojom_omnibox_popup.mojom.js",
       "methods": [
-        "CreatePageHandler"
+        "CreatePageHandler",
+        "ConnectWindowSessionClient"
       ],
       "metadata": {
         "usage": {
@@ -10866,6 +10871,24 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
+      }
+    },
+    {
+      "name": "WindowSessionClient",
+      "module": "omnibox_popup.mojom",
+      "file": "chrome_browser_ui_webui_omnibox_popup_mojom_omnibox_popup.mojom.js",
+      "methods": [
+        "BindWindowSession"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
       }
     },
     {
@@ -10926,7 +10949,7 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+            "Internal Interface: omnibox_popup.mojom.WindowSessionClient.BindWindowSession"
           ]
         },
         "scope": "context",
@@ -10945,7 +10968,8 @@
       "module": "omnibox_popup_aim.mojom",
       "file": "chrome_browser_ui_webui_omnibox_popup_mojom_omnibox_popup_aim.mojom.js",
       "methods": [
-        "CreatePageHandler"
+        "CreatePageHandler",
+        "ConnectWindowSessionClient"
       ],
       "metadata": {
         "usage": {
@@ -10960,6 +10984,24 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
+      }
+    },
+    {
+      "name": "WindowSessionClient",
+      "module": "omnibox_popup_aim.mojom",
+      "file": "chrome_browser_ui_webui_omnibox_popup_mojom_omnibox_popup_aim.mojom.js",
+      "methods": [
+        "BindWindowSession"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
       }
     },
     {
@@ -11001,7 +11043,7 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+            "Internal Interface: omnibox_popup_aim.mojom.WindowSessionClient.BindWindowSession"
           ]
         },
         "scope": "context",
@@ -26563,7 +26605,8 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+            "Internal Interface: omnibox_popup.mojom.WindowSessionClient.BindWindowSession",
+            "Internal Interface: omnibox_popup_aim.mojom.WindowSessionClient.BindWindowSession"
           ]
         },
         "scope": "context",
@@ -35286,7 +35329,8 @@
         "FuzzArgsResp",
         "FuzzArgsSyncResp",
         "FuzzNullableValueArrays",
-        "FuzzAssociated"
+        "FuzzAssociated",
+        "FuzzUnverified"
       ],
       "metadata": {
         "usage": {
@@ -39061,6 +39105,24 @@
       }
     },
     {
+      "name": "DevToolsResponseRecordSink",
+      "module": "network.mojom",
+      "file": "services_network_public_mojom_network_service.mojom.js",
+      "methods": [
+        "OnResponseRecord"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
       "name": "NetworkService",
       "module": "network.mojom",
       "file": "services_network_public_mojom_network_service.mojom.js",
@@ -39075,6 +39137,8 @@
         "SetUpHttpAuth",
         "ConfigureHttpAuthPrefs",
         "SetRawHeadersAccess",
+        "SetDevToolsResponseRecordsEnabled",
+        "SetDevToolsResponseRecordSink",
         "SetMaxConnectionsPerProxyChain",
         "GetNetworkChangeManager",
         "GetNetworkQualityEstimatorManager",
@@ -52936,7 +53000,9 @@
       "filename": "chrome_browser_ttc_debug_ttc_debug.mojom.js",
       "source": "chrome/browser/ttc/debug/ttc_debug.mojom",
       "module": "ttc_debug.mojom",
-      "imports": []
+      "imports": [
+        "mojo/public/mojom/base/big_buffer.mojom"
+      ]
     },
     {
       "filename": "chrome_browser_ui_views_drive_picker_host_drive_picker_result_handler.mojom.js",
@@ -53644,6 +53710,7 @@
       "imports": [
         "components/omnibox/browser/searchbox.mojom",
         "ui/gfx/geometry/mojom/geometry.mojom",
+        "ui/webui/resources/cr_components/composebox/composebox.mojom",
         "url/mojom/url.mojom"
       ]
     },
@@ -61956,6 +62023,7 @@
         "sandbox/policy/mojom/context.mojom",
         "sandbox/policy/mojom/sandbox.mojom",
         "services/network/public/mojom/client_security_state.mojom",
+        "services/network/public/mojom/devtools_observer.mojom",
         "services/network/public/mojom/host_resolver.mojom",
         "services/network/public/mojom/http_raw_headers.mojom",
         "services/network/public/mojom/http_response_headers.mojom",
@@ -63555,6 +63623,7 @@
         "cc/mojom/layer_selection_bound.mojom",
         "cc/mojom/layer_tree_debug_state.mojom",
         "cc/mojom/ui_resource_id.mojom",
+        "mojo/public/mojom/base/time.mojom",
         "services/viz/public/mojom/compositing/animation.mojom",
         "services/viz/public/mojom/compositing/begin_frame_args.mojom",
         "services/viz/public/mojom/compositing/frame_interval_inputs.mojom",
@@ -64207,8 +64276,9 @@
       "module": "blink.mojom",
       "imports": [
         "mojo/public/mojom/base/string16.mojom",
-        "ui/gfx/geometry/mojom/geometry.mojom",
-        "third_party/blink/public/mojom/link_to_text/link_to_text.mojom"
+        "third_party/blink/public/mojom/dom/dom_node_id.mojom",
+        "third_party/blink/public/mojom/link_to_text/link_to_text.mojom",
+        "ui/gfx/geometry/mojom/geometry.mojom"
       ]
     },
     {
@@ -64667,7 +64737,7 @@
       "imports": [
         "mojo/public/mojom/base/big_buffer.mojom",
         "mojo/public/mojom/base/read_only_buffer.mojom",
-        "mojo/public/mojom/base/unguessable_token.mojom",
+        "third_party/blink/public/mojom/tokens/tokens.mojom",
         "ui/gfx/geometry/mojom/geometry.mojom",
         "url/mojom/url.mojom"
       ]
@@ -66744,7 +66814,6 @@
       "imports": [
         "mojo/public/mojom/base/string16.mojom",
         "mojo/public/mojom/base/time.mojom",
-        "mojo/public/mojom/base/unguessable_token.mojom",
         "services/network/public/mojom/url_loader_factory.mojom",
         "services/service_manager/public/mojom/interface_provider.mojom",
         "third_party/blink/public/mojom/devtools/console_message.mojom",
@@ -67436,7 +67505,6 @@
       "source": "third_party/blink/public/mojom/worker/dedicated_worker_host_factory.mojom",
       "module": "blink.mojom",
       "imports": [
-        "mojo/public/mojom/base/unguessable_token.mojom",
         "services/network/public/mojom/cross_origin_embedder_policy.mojom",
         "services/network/public/mojom/fetch_api.mojom",
         "services/network/public/mojom/permissions_policy/permissions_policy.mojom",
@@ -67507,7 +67575,6 @@
       "source": "third_party/blink/public/mojom/worker/shared_worker_factory.mojom",
       "module": "blink.mojom",
       "imports": [
-        "mojo/public/mojom/base/unguessable_token.mojom",
         "services/network/public/mojom/storage_access_api.mojom",
         "third_party/blink/public/mojom/user_agent/user_agent_metadata.mojom",
         "third_party/blink/public/mojom/browser_interface_broker.mojom",
