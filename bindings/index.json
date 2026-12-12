@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T03:00:32.271123Z",
-  "version": "161.0.8213.0",
+  "generated_at": "2026-12-12T03:03:34.147186Z",
+  "version": "161.0.8215.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -4394,65 +4394,6 @@
       }
     },
     {
-      "name": "InternalsPageHandler",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_internals.mojom.js",
-      "methods": [
-        "GetInternalsDataPayload",
-        "SetGuestUrlPresets",
-        "TriggerInvokeFromInternalsAction",
-        "GetOpenTabs",
-        "SetWebContinuityOriginatingHostUrlPreset",
-        "SetShowErrorAllowed",
-        "ShowExperimentalOptIn",
-        "RevokeExperimentalTriggeringConsent",
-        "RevokeGlicConsent",
-        "RevokeActuationConsent",
-        "SetHotkeyGlobalScopeMigratedV2",
-        "SetUiLocaleOverride",
-        "SetGuestUrlQueryParams"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: glic.mojom.InternalsPageHandlerFactory.CreateInternalsPageHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kCustomizeChromeWallpaperSearch",
-          "feature:kOptimizationGuideModelExecution",
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
-      "name": "InternalsPageHandlerFactory",
-      "module": "glic.mojom",
-      "file": "chrome_browser_glic_host_glic_internals.mojom.js",
-      "methods": [
-        "CreateInternalsPageHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kPolicyPageMojoMigration",
-          "feature:kCustomizeChromeWallpaperSearch",
-          "feature:kOptimizationGuideModelExecution",
-          "feature:kApiGlicPrivateTabSharing"
-        ]
-      }
-    },
-    {
       "name": "GlicOverlayPage",
       "module": "glic.mojom",
       "file": "chrome_browser_glic_host_glic_overlay.mojom.js",
@@ -4488,7 +4429,9 @@
         "OnClosePanelClicked",
         "OnShowErrorClicked",
         "OnRelaunchClicked",
-        "OnProviderSwitchNoticeContinueClicked"
+        "OnProviderSwitchNoticeContinueClicked",
+        "OnAssistantChoiceAcceptClicked",
+        "OnAssistantChoiceDeclineClicked"
       ],
       "metadata": {
         "usage": {
@@ -4521,6 +4464,65 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kApiGlicPrivateTabSharing"
+        ]
+      }
+    },
+    {
+      "name": "InternalsPageHandler",
+      "module": "glic.mojom",
+      "file": "chrome_browser_glic_internals_glic_internals.mojom.js",
+      "methods": [
+        "GetInternalsDataPayload",
+        "SetGuestUrlPresets",
+        "TriggerInvokeFromInternalsAction",
+        "GetOpenTabs",
+        "SetWebContinuityOriginatingHostUrlPreset",
+        "SetShowErrorAllowed",
+        "ShowExperimentalOptIn",
+        "RevokeExperimentalTriggeringConsent",
+        "RevokeGlicConsent",
+        "RevokeActuationConsent",
+        "SetHotkeyGlobalScopeMigratedV2",
+        "SetUiLocaleOverride",
+        "SetGuestUrlQueryParams"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: glic.mojom.InternalsPageHandlerFactory.CreateInternalsPageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kCustomizeChromeWallpaperSearch",
+          "feature:kOptimizationGuideModelExecution",
+          "feature:kApiGlicPrivateTabSharing"
+        ]
+      }
+    },
+    {
+      "name": "InternalsPageHandlerFactory",
+      "module": "glic.mojom",
+      "file": "chrome_browser_glic_internals_glic_internals.mojom.js",
+      "methods": [
+        "CreateInternalsPageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: WebUI Binder (Restricted)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kPolicyPageMojoMigration",
+          "feature:kCustomizeChromeWallpaperSearch",
+          "feature:kOptimizationGuideModelExecution",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -4774,7 +4776,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -4787,7 +4790,10 @@
         "GenerateTasks",
         "UpdateTaskStatus",
         "RunTask",
-        "OpenUrlsInTabGroup"
+        "OpenUrlsInTabGroup",
+        "SetTaskFeedback",
+        "DeleteTaskFeedback",
+        "GetTaskFeedbacks"
       ],
       "metadata": {
         "usage": {
@@ -4803,7 +4809,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -4813,7 +4820,8 @@
       "file": "chrome_browser_launchpad_mojom_launchpad.mojom.js",
       "methods": [
         "OnTasksChanged",
-        "OnTasksGenerationStateChanged"
+        "OnTasksGenerationStateChanged",
+        "OnTaskFeedbacksChanged"
       ],
       "metadata": {
         "usage": {
@@ -4832,7 +4840,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -4963,7 +4972,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -4984,7 +4994,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -5110,8 +5121,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -5134,7 +5147,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -5159,8 +5173,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -5183,7 +5199,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -5211,8 +5228,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5241,7 +5260,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -5264,8 +5284,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5283,7 +5305,8 @@
         "SetActiveWidgetPreset",
         "UpdatePresetDetails",
         "SetFocusModeEnabled",
-        "UpdateFocusModeEnabled"
+        "UpdateFocusModeEnabled",
+        "SetBrowseWidgetsDismissed"
       ],
       "metadata": {
         "usage": {
@@ -5297,8 +5320,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5328,8 +5353,10 @@
           "feature:kInstallElement",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5497,6 +5524,7 @@
       "methods": [
         "RequestState",
         "GetAudio",
+        "GetAudioSegments",
         "ExportSession"
       ],
       "metadata": {
@@ -8056,6 +8084,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -8080,6 +8110,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -8114,6 +8146,8 @@
           "feature:kInstallElement",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -8138,6 +8172,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -8217,6 +8253,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -8287,8 +8325,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kNtpFooter",
           "feature:kAgents"
         ]
@@ -8315,8 +8355,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kNtpFooter",
           "feature:kAgents"
         ]
@@ -8425,8 +8467,7 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kActorTaskUi"
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -8457,8 +8498,7 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kActorTaskUi"
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -8487,8 +8527,7 @@
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay",
-          "feature:kActorTaskUi"
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -10099,8 +10138,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -10148,8 +10189,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -10172,7 +10215,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -10195,6 +10239,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
@@ -10245,6 +10291,8 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
@@ -10279,6 +10327,8 @@
           "feature:kInstallElement",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
@@ -10619,7 +10669,9 @@
         "ShowOverflowMenu",
         "SetIsComposebox",
         "OnDismissMostVisited",
-        "OnLensSearchClicked"
+        "OnLensSearchClicked",
+        "GetOtherEligibleProfilesForSwitch",
+        "SwitchToProfile"
       ],
       "metadata": {
         "usage": {
@@ -10646,7 +10698,8 @@
         "OpenComposebox",
         "OnContextUploadCancelled",
         "FocusInput",
-        "OnDemoted"
+        "OnDemoted",
+        "UpdateOtherEligibleProfilesForSwitch"
       ],
       "metadata": {
         "usage": {
@@ -11712,7 +11765,8 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -11735,7 +11789,8 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -11758,7 +11813,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -11781,7 +11837,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -11804,7 +11861,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11851,7 +11909,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11880,7 +11939,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11906,7 +11966,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11932,7 +11993,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -11957,8 +12019,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -11993,7 +12057,8 @@
         "UpdateAttachedTabState",
         "UpdateNtpManagedByName",
         "SetFooterVisible",
-        "UpdateFooterSettings"
+        "UpdateFooterSettings",
+        "CloseSidePanel"
       ],
       "metadata": {
         "usage": {
@@ -12007,8 +12072,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -12038,8 +12105,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -12136,7 +12205,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -12173,7 +12243,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -12204,9 +12275,58 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
+        ]
+      }
+    },
+    {
+      "name": "PageHandlerFactory",
+      "module": "tabs_from_other_devices.mojom",
+      "file": "chrome_browser_ui_webui_side_panel_tabs_from_other_devices_tabs_from_other_devices.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
+      }
+    },
+    {
+      "name": "PageHandler",
+      "module": "tabs_from_other_devices.mojom",
+      "file": "chrome_browser_ui_webui_side_panel_tabs_from_other_devices_tabs_from_other_devices.mojom.js",
+      "methods": [
+        "GetSendTabToSelfState"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: tabs_from_other_devices.mojom.PageHandlerFactory.CreatePageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -12679,6 +12799,7 @@
           "feature:kPolicyPageMojoMigration",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -12709,6 +12830,7 @@
           "feature:kPolicyPageMojoMigration",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -13108,7 +13230,6 @@
         "GetWhatsNewModules",
         "GetWhatsNewEditions",
         "GetNtpPromos",
-        "GetNtpPromoPreferences",
         "ClearNewBadgeData",
         "ClearWhatsNewData",
         "ClearWhatsNewModuleData",
@@ -13384,7 +13505,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -13410,7 +13532,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -13441,7 +13564,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -13466,7 +13590,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -13499,7 +13624,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -13536,7 +13662,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -15447,7 +15574,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -21660,7 +21788,7 @@
         "category": "internal",
         "gates": [
           "feature:kPolicyPageMojoMigration",
-          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -24249,7 +24377,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -24279,7 +24408,8 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24303,7 +24433,8 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24373,7 +24504,8 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24414,7 +24546,8 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24436,7 +24569,8 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24503,7 +24637,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24530,7 +24665,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24560,7 +24696,8 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24644,7 +24781,8 @@
         "gates": [
           "feature:kPolicyPageMojoMigration",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24987,8 +25125,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -25021,8 +25159,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -26485,10 +26623,11 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26559,10 +26698,11 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26615,10 +26755,11 @@
           "feature:kWebPayments",
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
-          "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26947,7 +27088,11 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
+        ]
       }
     },
     {
@@ -28944,7 +29089,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -28971,7 +29117,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -31186,9 +31333,7 @@
         "category": "internal",
         "gates": [
           "feature:kMojoServices",
-          "feature:kXuControls",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kXuControls"
         ]
       }
     },
@@ -38920,6 +39065,7 @@
         "CreateSocketFactory",
         "CreateURLLoaderFactory",
         "ResetURLLoaderFactories",
+        "CancelKeepaliveRequests",
         "GetViaObliviousHttp",
         "GetCookieManager",
         "GetRestrictedCookieManager",
@@ -40895,9 +41041,7 @@
         "scope": "process",
         "category": "direct",
         "gates": [
-          "feature:kFontDataServiceForCSSLocalFonts",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kFontDataServiceForCSSLocalFonts"
         ]
       }
     },
@@ -41597,9 +41741,7 @@
         "category": "internal",
         "gates": [
           "feature:kMojoServices",
-          "feature:kXuControls",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kXuControls"
         ]
       }
     },
@@ -50225,11 +50367,13 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ],
         "scrambled": false
       }
@@ -50960,6 +51104,7 @@
         "gates": [
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -50995,6 +51140,7 @@
         "gates": [
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -51125,7 +51271,8 @@
           "feature:kExtensionDynamicScriptMonitoring",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -51177,7 +51324,8 @@
           "feature:kExtensionDynamicScriptMonitoring",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -51293,6 +51441,7 @@
         "RecordSigninPendingOffered",
         "GetInitialIdentityState",
         "NavigateToUrl",
+        "OpenHistoryEntry",
         "OpenCriticalActionConversation",
         "GetSyncedDevicesForFiltering",
         "GetTimePeriodOptions",
@@ -51491,8 +51640,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -51530,8 +51681,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -51555,8 +51708,10 @@
         "gates": [
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -51603,7 +51758,8 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -51626,7 +51782,8 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
-          "feature:kActorTaskUi"
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -51649,7 +51806,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -51678,7 +51836,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
-          "feature:kNtpLaunchpadWidget"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformLaunchpadParam"
         ]
       }
     },
@@ -52717,17 +52876,6 @@
       ]
     },
     {
-      "filename": "chrome_browser_glic_host_glic_internals.mojom.js",
-      "source": "chrome/browser/glic/host/glic_internals.mojom",
-      "module": "glic.mojom",
-      "imports": [
-        "chrome/browser/glic/host/glic_provider_feature.mojom",
-        "chrome/common/glic_enums.mojom",
-        "mojo/public/mojom/base/time.mojom",
-        "url/mojom/url.mojom"
-      ]
-    },
-    {
       "filename": "chrome_browser_glic_host_glic_overlay.mojom.js",
       "source": "chrome/browser/glic/host/glic_overlay.mojom",
       "module": "glic.mojom",
@@ -52744,6 +52892,17 @@
       "source": "chrome/browser/glic/host/glic_webui.mojom",
       "module": "glic.mojom",
       "imports": []
+    },
+    {
+      "filename": "chrome_browser_glic_internals_glic_internals.mojom.js",
+      "source": "chrome/browser/glic/internals/glic_internals.mojom",
+      "module": "glic.mojom",
+      "imports": [
+        "chrome/browser/glic/host/glic_provider_feature.mojom",
+        "chrome/common/glic_enums.mojom",
+        "mojo/public/mojom/base/time.mojom",
+        "url/mojom/url.mojom"
+      ]
     },
     {
       "filename": "chrome_browser_glic_selection_explain_fulfillment.mojom.js",
@@ -53664,7 +53823,8 @@
         "components/omnibox/composebox/composebox_query.mojom",
         "mojo/public/mojom/base/unguessable_token.mojom",
         "ui/base/mojom/menu_source_type.mojom",
-        "ui/gfx/geometry/mojom/geometry.mojom"
+        "ui/gfx/geometry/mojom/geometry.mojom",
+        "url/mojom/url.mojom"
       ]
     },
     {
@@ -53859,6 +54019,14 @@
       "module": "reading_list.mojom",
       "imports": [
         "ui/base/mojom/window_open_disposition.mojom",
+        "url/mojom/url.mojom"
+      ]
+    },
+    {
+      "filename": "chrome_browser_ui_webui_side_panel_tabs_from_other_devices_tabs_from_other_devices.mojom.js",
+      "source": "chrome/browser/ui/webui/side_panel/tabs_from_other_devices/tabs_from_other_devices.mojom",
+      "module": "tabs_from_other_devices.mojom",
+      "imports": [
         "url/mojom/url.mojom"
       ]
     },
@@ -67155,7 +67323,8 @@
       "module": "blink.mojom",
       "imports": [
         "mojo/public/mojom/base/time.mojom",
-        "mojo/public/mojom/base/values.mojom"
+        "mojo/public/mojom/base/values.mojom",
+        "third_party/blink/public/mojom/timing/performance_navigation_timing.mojom"
       ]
     },
     {
