@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T01:29:36.938043Z",
-  "version": "161.0.8216.0",
+  "generated_at": "2026-12-15T07:13:40.800104Z",
+  "version": "161.0.8218.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -3703,6 +3703,8 @@
         "SetForcedEmbeddedPageParams",
         "ResetForcedEmbeddedPageParams",
         "GetForcedEmbeddedPageParams",
+        "SetDebugUiBordersEnabled",
+        "GetDebugUiBordersEnabled",
         "GetEligibilityState",
         "GetSessionAndUserDataState"
       ],
@@ -5124,8 +5126,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -5177,8 +5178,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -5234,7 +5234,6 @@
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5291,7 +5290,6 @@
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5328,7 +5326,6 @@
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5362,97 +5359,6 @@
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "PageHandlerFactory",
-      "module": "ntp.recently_closed.mojom",
-      "file": "chrome_browser_new_tab_page_modules_widget_platform_widgets_recently_closed_recently_closed.mojom.js",
-      "methods": [
-        "CreatePageHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kNtpNextFeatures",
-          "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformTabResumptionParam",
-          "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "PageHandler",
-      "module": "ntp.recently_closed.mojom",
-      "file": "chrome_browser_new_tab_page_modules_widget_platform_widgets_recently_closed_recently_closed.mojom.js",
-      "methods": [
-        "UpdateRecentlyClosedEntries"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: ntp.recently_closed.mojom.PageHandlerFactory.CreatePageHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kNtpNextFeatures",
-          "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformTabResumptionParam",
-          "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "Page",
-      "module": "ntp.recently_closed.mojom",
-      "file": "chrome_browser_new_tab_page_modules_widget_platform_widgets_recently_closed_recently_closed.mojom.js",
-      "methods": [
-        "SetRecentlyClosedEntries"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kWebPayments",
-          "feature:kWebAppInstallation",
-          "feature:kInstallElement",
-          "feature:kNtpNextFeatures",
-          "feature:kNtpMostRelevantTabResumptionModule",
-          "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformTabResumptionParam",
-          "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -10238,8 +10144,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -10290,8 +10195,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -11846,6 +11750,72 @@
       }
     },
     {
+      "name": "AgentsHandlerFactory",
+      "module": "settings_agents.mojom",
+      "file": "chrome_browser_ui_webui_settings_agents_mojom_agents.mojom.js",
+      "methods": [
+        "CreateAgentsHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kNtpFooter",
+          "feature:kAgents",
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
+      }
+    },
+    {
+      "name": "AgentsHandler",
+      "module": "settings_agents.mojom",
+      "file": "chrome_browser_ui_webui_settings_agents_mojom_agents.mojom.js",
+      "methods": [
+        "GetAgents"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: settings_agents.mojom.AgentsHandlerFactory.CreateAgentsHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kNtpFooter",
+          "feature:kAgents",
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
+      }
+    },
+    {
+      "name": "AgentsPage",
+      "module": "settings_agents.mojom",
+      "file": "chrome_browser_ui_webui_settings_agents_mojom_agents.mojom.js",
+      "methods": [
+        "OnAgentsChanged"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
       "name": "SettingsSearchHandlerFactory",
       "module": "settings_search.mojom",
       "file": "chrome_browser_ui_webui_settings_search_mojom_settings_search.mojom.js",
@@ -12121,8 +12091,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -12175,8 +12144,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -12209,8 +12177,7 @@
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
-          "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam"
+          "feature:kNtpWidgetPlatformCalendarParam"
         ]
       }
     },
@@ -16315,7 +16282,7 @@
       "module": "chromecast.metrics.mojom",
       "file": "chromecast_common_mojom_metrics_helper.mojom.js",
       "methods": [
-        "RecordApplicationEvent"
+        "RecordRendererFeatureUse"
       ],
       "metadata": {
         "usage": {
@@ -24533,10 +24500,10 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter",
           "feature:kAgents",
           "feature:kActorTaskUi",
-          "feature:kTabsFromOtherDevicesSidePanel"
+          "feature:kTabsFromOtherDevicesSidePanel",
+          "feature:kNtpFooter"
         ]
       }
     },
@@ -24604,7 +24571,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter",
           "feature:kAgents",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
@@ -24864,6 +24830,7 @@
         "OnAppMenuFocusChanged",
         "ExecuteExtensionAction",
         "ShowExtensionContextMenu",
+        "UpdateExtensionHoverCard",
         "AdjustOmniboxTextForCopy",
         "OnPerformanceInterventionButtonClicked",
         "OnMediaButtonClicked",
@@ -26725,10 +26692,11 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpCalendarModule",
+          "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26799,10 +26767,11 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpCalendarModule",
+          "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -26855,10 +26824,11 @@
           "feature:kWebPayments",
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
-          "feature:kNtpCalendarModule",
+          "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -34875,7 +34845,7 @@
       }
     },
     {
-      "name": "MediaFoundationRendererObserver",
+      "name": "ExternalAudioRendererObserver",
       "module": "media.mojom",
       "file": "media_mojo_mojom_renderer_extensions.mojom.js",
       "methods": [],
@@ -34883,7 +34853,7 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Internal Interface: media.mojom.MediaFoundationRendererNotifier.MediaFoundationRendererCreated"
+            "Internal Interface: media.mojom.ExternalAudioRendererNotifier.ExternalAudioRendererCreated"
           ]
         },
         "scope": "context",
@@ -34891,11 +34861,11 @@
       }
     },
     {
-      "name": "MediaFoundationRendererNotifier",
+      "name": "ExternalAudioRendererNotifier",
       "module": "media.mojom",
       "file": "media_mojo_mojom_renderer_extensions.mojom.js",
       "methods": [
-        "MediaFoundationRendererCreated"
+        "ExternalAudioRendererCreated"
       ],
       "metadata": {
         "usage": {
@@ -50474,7 +50444,6 @@
           "feature:kNtpWidgetPlatformTabResumptionParam",
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
-          "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kNtpTabGroupsModule",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -51206,8 +51175,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
-          "feature:kNtpRecentlyClosedWidgetParam",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -51241,8 +51211,9 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatform",
-          "feature:kNtpRecentlyClosedWidgetParam",
+          "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -51832,10 +51803,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kNtpRecentlyClosedWidgetParam"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -53225,14 +53193,6 @@
       ]
     },
     {
-      "filename": "chrome_browser_new_tab_page_modules_widget_platform_widgets_recently_closed_recently_closed.mojom.js",
-      "source": "chrome/browser/new_tab_page/modules/widget_platform/widgets/recently_closed/recently_closed.mojom",
-      "module": "ntp.recently_closed.mojom",
-      "imports": [
-        "url/mojom/url.mojom"
-      ]
-    },
-    {
       "filename": "chrome_browser_pwc_pwc.mojom.js",
       "source": "chrome/browser/pwc/pwc.mojom",
       "module": "pwc.mojom",
@@ -54063,6 +54023,14 @@
       "module": "segmentation_internals.mojom",
       "imports": [
         "mojo/public/mojom/base/time.mojom"
+      ]
+    },
+    {
+      "filename": "chrome_browser_ui_webui_settings_agents_mojom_agents.mojom.js",
+      "source": "chrome/browser/ui/webui/settings/agents/mojom/agents.mojom",
+      "module": "settings_agents.mojom",
+      "imports": [
+        "url/mojom/url.mojom"
       ]
     },
     {
