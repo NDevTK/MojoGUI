@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T07:13:40.800104Z",
-  "version": "161.0.8218.0",
+  "generated_at": "2026-12-16T04:39:28.401213Z",
+  "version": "161.0.8219.4",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -14376,7 +14376,8 @@
       "file": "chrome_common_password_manager_remote_actor_credential_sharing.mojom.js",
       "methods": [
         "RequestAgentAuthentication",
-        "SaveAgentPassword"
+        "SaveAgentPassword",
+        "RequestAgentManualAuthentication"
       ],
       "metadata": {
         "usage": {
@@ -14501,6 +14502,7 @@
         "OnFontSizeChange",
         "OnLinksEnabledChanged",
         "OnTranslationRequested",
+        "CanManuallyTranslate",
         "OnSendFeedback",
         "OnImagesEnabledChanged",
         "OnColorChange",
@@ -15227,7 +15229,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -15665,6 +15670,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -22679,7 +22685,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -23470,6 +23479,7 @@
         "category": "internal",
         "gates": [
           "feature:kWebLockScreenApi",
+          "feature:kTextDetector",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -23983,6 +23993,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kXuControls",
           "feature:kWebViewMemoryProfilingClient",
           "feature:kGlicActorUi",
@@ -24201,7 +24212,6 @@
         "CaretMovedInFormField",
         "TextFieldValueChanged",
         "DidEndTextFieldEditing",
-        "TextFieldDidScroll",
         "SelectControlSelectionChanged",
         "SelectFieldOptionsDidChange",
         "FocusOnFormField",
@@ -25807,79 +25817,6 @@
       }
     },
     {
-      "name": "PageHandlerFactory",
-      "module": "history_clusters_internals.mojom",
-      "file": "components_history_clusters_history_clusters_internals_webui_history_clusters_internals.mojom.js",
-      "methods": [
-        "CreatePageHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kPolicyPageMojoMigration",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "PageHandler",
-      "module": "history_clusters_internals.mojom",
-      "file": "components_history_clusters_history_clusters_internals_webui_history_clusters_internals.mojom.js",
-      "methods": [
-        "GetContextClustersJson",
-        "PrintKeywordBagStateToLogMessages"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: history_clusters_internals.mojom.PageHandlerFactory.CreatePageHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kPolicyPageMojoMigration",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "Page",
-      "module": "history_clusters_internals.mojom",
-      "file": "components_history_clusters_history_clusters_internals_webui_history_clusters_internals.mojom.js",
-      "methods": [
-        "OnLogMessageAdded"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kWebPayments",
-          "feature:kWebAppInstallation",
-          "feature:kInstallElement",
-          "feature:kPolicyPageMojoMigration",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
       "name": "RenderInputRouterDelegate",
       "module": "input.mojom",
       "file": "components_input_render_input_router.mojom.js",
@@ -27060,7 +26997,8 @@
         "scope": "context",
         "category": "direct",
         "gates": [
-          "feature:kWebLockScreenApi"
+          "feature:kWebLockScreenApi",
+          "feature:kTextDetector"
         ]
       }
     },
@@ -28760,7 +28698,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kPolicyPageMojoMigration"
+        ]
       }
     },
     {
@@ -29749,6 +29690,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kWebViewMemoryProfilingClient",
           "feature:kWebPayments"
         ]
@@ -29780,6 +29722,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kWebViewMemoryProfilingClient",
           "feature:kWebPayments"
         ]
@@ -30149,7 +30092,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kPermissionsPolicyForDedicatedWorkers"
+        ]
       }
     },
     {
@@ -32732,6 +32678,9 @@
         },
         "scope": "context",
         "category": "direct",
+        "gates": [
+          "feature:kPermissionsPolicyForDedicatedWorkers"
+        ],
         "scrambled": false
       }
     },
@@ -34318,7 +34267,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -37893,7 +37845,11 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kComputePressure",
+          "feature:kCrossOriginStorage"
+        ]
       }
     },
     {
@@ -39021,7 +38977,6 @@
       "methods": [
         "RequestNotifications",
         "OnNetworkChanged",
-        "OnConnectionCostChanged",
         "BindNetworkInterfaceChangeListener"
       ],
       "metadata": {
@@ -41197,7 +41152,12 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kComputePressure",
+          "feature:kCrossOriginStorage",
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41217,7 +41177,10 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41253,7 +41216,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41340,6 +41306,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kIndigo",
           "feature:kLazyBrowserInterfaceBroker",
           "feature:kPolicyPageMojoMigration",
@@ -41425,7 +41392,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41445,7 +41415,10 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41463,7 +41436,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41482,7 +41458,10 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41502,7 +41481,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -41522,7 +41504,10 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -42938,7 +42923,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -42957,7 +42945,10 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -44153,6 +44144,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kPermissionsPolicyForDedicatedWorkers",
           "feature:kLazyBrowserInterfaceBroker",
           "feature:kNtpFooter",
           "feature:kAgents",
@@ -44850,7 +44842,10 @@
           ]
         },
         "scope": "context",
-        "category": "direct"
+        "category": "direct",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -44869,6 +44864,9 @@
         },
         "scope": "context",
         "category": "direct",
+        "gates": [
+          "feature:kPermissionsPolicyForDedicatedWorkers"
+        ],
         "scrambled": false
       }
     },
@@ -49891,9 +49889,6 @@
         },
         "scope": "context",
         "category": "direct",
-        "gates": [
-          "feature:kComputePressure"
-        ],
         "scrambled": false
       }
     },
@@ -53890,7 +53885,6 @@
       "module": "omnibox_everywhere.mojom",
       "imports": [
         "components/omnibox/browser/searchbox.mojom",
-        "components/omnibox/composebox/composebox_query.mojom",
         "mojo/public/mojom/base/unguessable_token.mojom",
         "ui/base/mojom/menu_source_type.mojom",
         "ui/gfx/geometry/mojom/geometry.mojom",
@@ -57238,12 +57232,6 @@
       ]
     },
     {
-      "filename": "components_history_clusters_history_clusters_internals_webui_history_clusters_internals.mojom.js",
-      "source": "components/history_clusters/history_clusters_internals/webui/history_clusters_internals.mojom",
-      "module": "history_clusters_internals.mojom",
-      "imports": []
-    },
-    {
       "filename": "components_history_clusters_public_mojom_history_cluster_types.mojom.js",
       "source": "components/history_clusters/public/mojom/history_cluster_types.mojom",
       "module": "history_clusters.mojom",
@@ -57549,9 +57537,7 @@
       "filename": "components_omnibox_browser_fusebox_action.mojom.js",
       "source": "components/omnibox/browser/fusebox_action.mojom",
       "module": "fusebox_action.mojom",
-      "imports": [
-        "components/omnibox/composebox/composebox_query.mojom"
-      ]
+      "imports": []
     },
     {
       "filename": "components_omnibox_browser_omnibox.mojom.js",
