@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T19:46:27.710794Z",
-  "version": "162.0.8221.0",
+  "generated_at": "2026-12-17T16:11:35.719818Z",
+  "version": "162.0.8222.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -5067,6 +5067,8 @@
       "file": "chrome_browser_new_tab_page_modules_chrome_shortcuts_chrome_shortcuts.mojom.js",
       "methods": [
         "GetShortcuts",
+        "SetEnabledShortcuts",
+        "ResetShortcuts",
         "OpenShortcut"
       ],
       "metadata": {
@@ -5393,7 +5395,8 @@
       "module": "ntp.recently_closed.mojom",
       "file": "chrome_browser_new_tab_page_modules_widget_platform_widgets_recently_closed_recently_closed.mojom.js",
       "methods": [
-        "UpdateRecentlyClosedEntries"
+        "UpdateRecentlyClosedEntries",
+        "RestoreEntry"
       ],
       "metadata": {
         "usage": {
@@ -8540,7 +8543,14 @@
         "ListCategories",
         "PinAction",
         "GetIsCustomized",
-        "ResetToDefault"
+        "ResetToDefault",
+        "GetAgentSettings",
+        "GetIsAgentsCustomized",
+        "ResetAgentSettingsToDefault",
+        "SetAgentEntryPointPosition",
+        "SetAgentLeftClickAction",
+        "SetAgentHoverBehavior",
+        "SetAgentHoverDelay"
       ],
       "metadata": {
         "usage": {
@@ -8563,7 +8573,8 @@
       "file": "chrome_browser_ui_webui_customize_toolbar_customize_toolbar.mojom.js",
       "methods": [
         "SetActionPinned",
-        "NotifyActionsUpdated"
+        "NotifyActionsUpdated",
+        "SetAgentSettings"
       ],
       "metadata": {
         "usage": {
@@ -12325,9 +12336,7 @@
         "RemoveEntry",
         "ShowContextMenuForURL",
         "UpdateCurrentPageActionButtonState",
-        "ShowUI",
-        "CloseUI",
-        "GetWindowData"
+        "ShowUI"
       ],
       "metadata": {
         "usage": {
@@ -13841,12 +13850,48 @@
       }
     },
     {
+      "name": "ChromePermissionClient",
+      "module": "agents.mojom",
+      "file": "chrome_common_agents_permissions_mojom_chrome_permission.mojom.js",
+      "methods": [
+        "OnPreferredSizeChanged",
+        "OnDecision"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
+      "name": "ChromePermissionPrompt",
+      "module": "agents.mojom",
+      "file": "chrome_common_agents_permissions_mojom_chrome_permission.mojom.js",
+      "methods": [
+        "UpdateRequest"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: agents.mojom.ChromePermissionHost.CreatePrompt"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
       "name": "ChromePermissionHost",
       "module": "agents.mojom",
       "file": "chrome_common_agents_permissions_mojom_chrome_permission.mojom.js",
       "methods": [
-        "CreatePrompt",
-        "DestroyPrompt"
+        "CreatePrompt"
       ],
       "metadata": {
         "usage": {
@@ -14215,10 +14260,9 @@
       "methods": [
         "FocusApp",
         "ReopenApp",
-        "FilesOpened",
+        "FilesAndUrlsOpened",
         "ProfileSelectedFromMenu",
         "OpenAppSettings",
-        "UrlsOpened",
         "OpenAppWithOverrideUrl",
         "EnableAccessibilitySupport",
         "ApplicationWillTerminate",
@@ -41810,6 +41854,24 @@
       }
     },
     {
+      "name": "TraceJsonExporter",
+      "module": "tracing.mojom",
+      "file": "services_tracing_public_mojom_trace_json_exporter.mojom.js",
+      "methods": [
+        "ExportJson"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
       "name": "TracedProcess",
       "module": "tracing.mojom",
       "file": "services_tracing_public_mojom_traced_process.mojom.js",
@@ -53335,6 +53397,14 @@
       ]
     },
     {
+      "filename": "chrome_browser_ui_webui_actor_task_shared_actor_task.mojom.js",
+      "source": "chrome/browser/ui/webui/actor_task/shared/actor_task.mojom",
+      "module": "actor_task.mojom",
+      "imports": [
+        "mojo/public/mojom/base/time.mojom"
+      ]
+    },
+    {
       "filename": "chrome_browser_ui_webui_actor_task_side_panel_actor_task_side_panel.mojom.js",
       "source": "chrome/browser/ui/webui/actor_task/side_panel/actor_task_side_panel.mojom",
       "module": "actor_task_side_panel.mojom",
@@ -53677,6 +53747,7 @@
       "source": "chrome/browser/ui/webui/customize_toolbar/customize_toolbar.mojom",
       "module": "side_panel.customize_chrome.mojom",
       "imports": [
+        "mojo/public/mojom/base/time.mojom",
         "url/mojom/url.mojom"
       ]
     },
@@ -54393,7 +54464,9 @@
       "source": "chrome/common/agents/permissions/mojom/chrome_permission.mojom",
       "module": "agents.mojom",
       "imports": [
-        "mojo/public/mojom/base/unguessable_token.mojom"
+        "mojo/public/mojom/base/unguessable_token.mojom",
+        "ui/gfx/geometry/mojom/geometry.mojom",
+        "url/mojom/origin.mojom"
       ]
     },
     {
@@ -63349,6 +63422,15 @@
       "module": "tracing.mojom",
       "imports": [
         "mojo/public/mojom/base/file.mojom"
+      ]
+    },
+    {
+      "filename": "services_tracing_public_mojom_trace_json_exporter.mojom.js",
+      "source": "services/tracing/public/mojom/trace_json_exporter.mojom",
+      "module": "tracing.mojom",
+      "imports": [
+        "sandbox/policy/mojom/context.mojom",
+        "sandbox/policy/mojom/sandbox.mojom"
       ]
     },
     {
