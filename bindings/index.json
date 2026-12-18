@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T16:11:35.719818Z",
-  "version": "162.0.8222.0",
+  "generated_at": "2026-12-18T16:02:12.462685Z",
+  "version": "162.0.8224.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -3363,7 +3363,9 @@
       "name": "BrowserActuatorInternalsPage",
       "module": "browser_actuator_internals.mojom",
       "file": "chrome_browser_browser_actuator_internals_browser_actuator_internals.mojom.js",
-      "methods": [],
+      "methods": [
+        "OnTaskIngressStatusChanged"
+      ],
       "metadata": {
         "usage": {
           "associated": [],
@@ -3383,7 +3385,10 @@
         "GetSessionHistory",
         "ExportSessionHistory",
         "ShowActorTaskUi",
-        "HideActorTaskUi"
+        "HideActorTaskUi",
+        "GetTaskIngressState",
+        "StartTaskIngress",
+        "CancelTaskIngress"
       ],
       "metadata": {
         "usage": {
@@ -4058,6 +4063,7 @@
         "CreateSkillsHandler",
         "CreateZeroStateSuggestionsHandler",
         "CreateAiOverlayTools",
+        "WakeTransportSession",
         "CreateTab",
         "ActivateTabWithUrl",
         "OpenGlicSettingsPage",
@@ -4121,7 +4127,6 @@
         "GetOsMicrophonePermissionStatus",
         "GetZeroStateSuggestionsForFocusedTab",
         "MaybeRefreshUserStatus",
-        "IsDebuggerAttached",
         "SubscribeToPageMetadata",
         "SwitchConversation",
         "RegisterConversation",
@@ -5752,6 +5757,65 @@
       }
     },
     {
+      "name": "TaskListHandlerFactory",
+      "module": "actor_task.mojom",
+      "file": "chrome_browser_ui_webui_actor_task_shared_actor_task.mojom.js",
+      "methods": [
+        "CreateTaskListHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
+      "name": "TaskListHandler",
+      "module": "actor_task.mojom",
+      "file": "chrome_browser_ui_webui_actor_task_shared_actor_task.mojom.js",
+      "methods": [
+        "Stop",
+        "Pause",
+        "TakeOver",
+        "Resume"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: actor_task.mojom.TaskListHandlerFactory.CreateTaskListHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
+      "name": "TaskListClient",
+      "module": "actor_task.mojom",
+      "file": "chrome_browser_ui_webui_actor_task_shared_actor_task.mojom.js",
+      "methods": [
+        "OnTasksSnapshot",
+        "OnTaskUpdated",
+        "OnTaskRemoved"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
       "name": "PageHandlerFactory",
       "module": "actor_task_side_panel.mojom",
       "file": "chrome_browser_ui_webui_actor_task_side_panel_actor_task_side_panel.mojom.js",
@@ -5801,6 +5865,87 @@
     },
     {
       "name": "PageHandlerFactory",
+      "module": "agent_permission_prompt.mojom",
+      "file": "chrome_browser_ui_webui_agent_permission_prompt_agent_permission_prompt.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpFooter",
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
+        ]
+      }
+    },
+    {
+      "name": "PageHandler",
+      "module": "agent_permission_prompt.mojom",
+      "file": "chrome_browser_ui_webui_agent_permission_prompt_agent_permission_prompt.mojom.js",
+      "methods": [
+        "GetState",
+        "Approve",
+        "Deny",
+        "SetPreferredSize"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: agent_permission_prompt.mojom.PageHandlerFactory.CreatePageHandler"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpFooter",
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
+        ]
+      }
+    },
+    {
+      "name": "Page",
+      "module": "agent_permission_prompt.mojom",
+      "file": "chrome_browser_ui_webui_agent_permission_prompt_agent_permission_prompt.mojom.js",
+      "methods": [
+        "OnPromptStateChanged"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpFooter",
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
+        ]
+      }
+    },
+    {
+      "name": "PageHandlerFactory",
       "module": "agents_flyout.mojom",
       "file": "chrome_browser_ui_webui_agents_flyout_agents_flyout.mojom.js",
       "methods": [
@@ -5820,6 +5965,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi"
         ]
       }
@@ -5850,6 +5996,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi"
         ]
       }
@@ -8313,10 +8460,6 @@
       "module": "browser.context_hub.mojom",
       "file": "chrome_browser_ui_webui_context_hub_context_hub.mojom.js",
       "methods": [
-        "SetTodoFeedback",
-        "DeleteTodoFeedback",
-        "ClearTodoFeedbacks",
-        "GetTodoFeedbacks",
         "GetSaveToMemoryBankContext",
         "GetAllMemoryBankEntries",
         "SearchMemoryBankEntries",
@@ -8460,7 +8603,8 @@
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -8490,7 +8634,8 @@
           "feature:kNtpCalendarModule",
           "feature:kNtpWidgetPlatformCalendarParam",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -8549,8 +8694,11 @@
         "ResetAgentSettingsToDefault",
         "SetAgentEntryPointPosition",
         "SetAgentLeftClickAction",
+        "SetAgentSidePanelPosition",
         "SetAgentHoverBehavior",
-        "SetAgentHoverDelay"
+        "SetAgentHoverDelay",
+        "SetAgentTabIndicatorStyle",
+        "SetAgentFlyoutContent"
       ],
       "metadata": {
         "usage": {
@@ -9018,7 +9166,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -10200,7 +10349,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -10230,7 +10380,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -10881,6 +11032,7 @@
           "feature:kWebPayments",
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
+          "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ],
@@ -10906,6 +11058,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ],
@@ -10929,6 +11082,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ],
@@ -11420,7 +11574,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11442,7 +11597,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11470,7 +11626,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11499,7 +11656,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11523,7 +11681,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11547,7 +11706,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11572,7 +11732,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11594,7 +11755,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -11908,6 +12070,7 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -11932,6 +12095,7 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -11974,6 +12138,7 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -11998,6 +12163,7 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -12054,7 +12220,6 @@
         "RemoveBookmarks",
         "SetSortOrder",
         "SetViewType",
-        "ShowContextMenu",
         "ShowUI",
         "GetAllBookmarks"
       ],
@@ -12994,7 +13159,8 @@
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -13018,7 +13184,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -13051,7 +13218,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -13082,7 +13250,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -13489,7 +13658,8 @@
         "IsGraphRecording",
         "RequestExistingContextsDetails",
         "RequestAvailableExecutionProvidersDetails",
-        "ForceOrtEnvironmentCreationForIntrospection"
+        "ForceOrtEnvironmentCreationForIntrospection",
+        "RequestOrtLibraryDetails"
       ],
       "metadata": {
         "usage": {
@@ -13643,6 +13813,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -13670,6 +13841,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -13702,6 +13874,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -13728,6 +13901,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -13762,6 +13936,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -13800,6 +13975,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -15955,6 +16131,24 @@
       "methods": [
         "PostRequest",
         "DownloadToStream"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal"
+      }
+    },
+    {
+      "name": "ElevatedTracingService",
+      "module": "elevated_tracing_service.mojom",
+      "file": "chrome_windows_services_elevated_tracing_service_public_mojom_elevated_tracing_service.mojom.js",
+      "methods": [
+        "BindTracedProcess"
       ],
       "metadata": {
         "usage": {
@@ -24131,7 +24325,6 @@
           "feature:kWebPayments",
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
-          "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -24155,7 +24348,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -24172,13 +24364,12 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Source: WebUI Binder (Restricted)"
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
           ]
         },
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -24591,7 +24782,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kAgents",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24616,9 +24806,9 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
-          "feature:kTabsFromOtherDevicesSidePanel",
-          "feature:kNtpFooter"
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -24687,6 +24877,7 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24729,6 +24920,7 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24752,6 +24944,7 @@
         "category": "internal",
         "gates": [
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24818,8 +25011,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24846,8 +25039,8 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24877,8 +25070,8 @@
           "feature:kInstallElement",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -24928,7 +25121,6 @@
         "OnLhsChipClicked",
         "OnLhsChipPointerEntered",
         "OnLhsChipPointerExited",
-        "OnLhsChipFocusChanged",
         "OnLhsChipExpandAnimationEnded",
         "OnLhsChipCollapseAnimationEnded",
         "OnLhsChipDrag",
@@ -24964,7 +25156,6 @@
         "category": "internal",
         "gates": [
           "feature:kPolicyPageMojoMigration",
-          "feature:kAgents",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -26669,7 +26860,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -26694,7 +26886,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -26721,7 +26914,8 @@
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
           "feature:kNtpFooter",
-          "feature:kAgents"
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement"
         ]
       }
     },
@@ -41882,7 +42076,8 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Source: RenderProcessHost (Process)"
+            "Source: RenderProcessHost (Process)",
+            "elevated_tracing_service.mojom.ElevatedTracingService.BindTracedProcess"
           ]
         },
         "scope": "process",
@@ -43184,7 +43379,8 @@
         "SetClient",
         "GetExistingContextsDetails",
         "GetAvailableExecutionProvidersDetails",
-        "ForceOrtEnvironmentCreationForIntrospection"
+        "ForceOrtEnvironmentCreationForIntrospection",
+        "GetOrtLibraryDetails"
       ],
       "metadata": {
         "usage": {
@@ -44279,6 +44475,7 @@
           "feature:kLazyBrowserInterfaceBroker",
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kAiOverlayDialog"
         ],
         "scrambled": false
@@ -44807,28 +45004,9 @@
       }
     },
     {
-      "name": "ScriptToolHost",
-      "module": "blink.mojom",
-      "file": "third_party_blink_public_mojom_content_extraction_script_tools.mojom.js",
-      "methods": [
-        "PauseExecution"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: BrowserInterfaceBroker (Global Broker)"
-          ]
-        },
-        "scope": "context",
-        "category": "direct",
-        "scrambled": false
-      }
-    },
-    {
       "name": "ModelContextHost",
       "module": "blink.mojom",
-      "file": "third_party_blink_public_mojom_content_extraction_script_tools.mojom.js",
+      "file": "third_party_blink_public_mojom_content_extraction_model_context.mojom.js",
       "methods": [
         "BindModelContext",
         "RegisterScriptTool",
@@ -44848,14 +45026,13 @@
           "direct": []
         },
         "scope": "context",
-        "category": "associated",
-        "scrambled": false
+        "category": "associated"
       }
     },
     {
       "name": "ModelContext",
       "module": "blink.mojom",
-      "file": "third_party_blink_public_mojom_content_extraction_script_tools.mojom.js",
+      "file": "third_party_blink_public_mojom_content_extraction_model_context.mojom.js",
       "methods": [
         "NotifyToolChange",
         "ExecuteScriptTool",
@@ -44870,7 +45047,25 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
+        "category": "internal"
+      }
+    },
+    {
+      "name": "ScriptToolHost",
+      "module": "blink.mojom",
+      "file": "third_party_blink_public_mojom_content_extraction_script_tools.mojom.js",
+      "methods": [
+        "PauseExecution"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: BrowserInterfaceBroker (Global Broker)"
+          ]
+        },
+        "scope": "context",
+        "category": "direct",
         "scrambled": false
       }
     },
@@ -51962,6 +52157,7 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -51986,6 +52182,7 @@
         "gates": [
           "feature:kNtpFooter",
           "feature:kAgents",
+          "feature:kAgentsPermissionElement",
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
@@ -52982,7 +53179,9 @@
       "source": "chrome/browser/browser_actuator/internals/browser_actuator_internals.mojom",
       "module": "browser_actuator_internals.mojom",
       "imports": [
-        "mojo/public/mojom/base/time.mojom"
+        "mojo/public/mojom/base/empty.mojom",
+        "mojo/public/mojom/base/time.mojom",
+        "url/mojom/url.mojom"
       ]
     },
     {
@@ -53409,6 +53608,14 @@
       "source": "chrome/browser/ui/webui/actor_task/side_panel/actor_task_side_panel.mojom",
       "module": "actor_task_side_panel.mojom",
       "imports": []
+    },
+    {
+      "filename": "chrome_browser_ui_webui_agent_permission_prompt_agent_permission_prompt.mojom.js",
+      "source": "chrome/browser/ui/webui/agent_permission_prompt/agent_permission_prompt.mojom",
+      "module": "agent_permission_prompt.mojom",
+      "imports": [
+        "ui/gfx/geometry/mojom/geometry.mojom"
+      ]
     },
     {
       "filename": "chrome_browser_ui_webui_agents_flyout_agents_flyout.mojom.js",
@@ -54217,8 +54424,7 @@
       "source": "chrome/browser/ui/webui/side_panel/bookmarks/bookmarks.mojom",
       "module": "side_panel.mojom",
       "imports": [
-        "ui/base/mojom/window_open_disposition.mojom",
-        "ui/gfx/geometry/mojom/geometry.mojom"
+        "ui/base/mojom/window_open_disposition.mojom"
       ]
     },
     {
@@ -54656,8 +54862,7 @@
         "ui/accessibility/ax_features.mojom",
         "ui/accessibility/mojom/ax_event.mojom",
         "ui/accessibility/mojom/ax_tree_id.mojom",
-        "ui/accessibility/mojom/ax_tree_update.mojom",
-        "mojo/public/mojom/base/values.mojom"
+        "ui/accessibility/mojom/ax_tree_update.mojom"
       ]
     },
     {
@@ -55036,6 +55241,14 @@
       "module": "updater.mojom",
       "imports": [
         "url/mojom/url.mojom"
+      ]
+    },
+    {
+      "filename": "chrome_windows_services_elevated_tracing_service_public_mojom_elevated_tracing_service.mojom.js",
+      "source": "chrome/windows_services/elevated_tracing_service/public/mojom/elevated_tracing_service.mojom",
+      "module": "elevated_tracing_service.mojom",
+      "imports": [
+        "services/tracing/public/mojom/traced_process.mojom"
       ]
     },
     {
@@ -59053,6 +59266,7 @@
       "source": "content/common/web_contents_ns_view_bridge.mojom",
       "module": "remote_cocoa.mojom",
       "imports": [
+        "components/remote_cocoa/common/file_path_with_access_grant.mojom",
         "content/public/common/drop_data.mojom",
         "mojo/public/mojom/base/file_path.mojom",
         "third_party/blink/public/mojom/tokens/tokens.mojom",
@@ -64472,7 +64686,9 @@
       "filename": "services_webnn_public_mojom_webnn_service_introspection.mojom.js",
       "source": "services/webnn/public/mojom/webnn_service_introspection.mojom",
       "module": "webnn.mojom",
-      "imports": []
+      "imports": [
+        "mojo/public/mojom/base/file_path.mojom"
+      ]
     },
     {
       "filename": "services_webnn_public_mojom_webnn_tensor.mojom.js",
@@ -65020,6 +65236,16 @@
       "module": "blink.mojom",
       "imports": [
         "third_party/blink/public/mojom/tokens/tokens.mojom"
+      ]
+    },
+    {
+      "filename": "third_party_blink_public_mojom_content_extraction_model_context.mojom.js",
+      "source": "third_party/blink/public/mojom/content_extraction/model_context.mojom",
+      "module": "blink.mojom",
+      "imports": [
+        "third_party/blink/public/mojom/content_extraction/script_tools.mojom",
+        "third_party/blink/public/mojom/tokens/tokens.mojom",
+        "url/mojom/origin.mojom"
       ]
     },
     {
