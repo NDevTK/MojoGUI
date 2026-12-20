@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8226.0';
+        const versionStr = window.mojoVersion || '162.0.8228.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {

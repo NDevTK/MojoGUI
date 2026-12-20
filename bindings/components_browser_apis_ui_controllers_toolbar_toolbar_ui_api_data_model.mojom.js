@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8226.0';
+        const versionStr = window.mojoVersion || '162.0.8228.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -918,7 +918,7 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.toolbar_ui_api.mojom.PinnedToolbarActionStateSpec, 'toolbar_ui_api.mojom.PinnedToolbarActionState', [
       mojo.internal.StructField('arg_action', 0, 0, mojo.internal.bindings.toolbar_ui_api.mojom.PinnedToolbarActionSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_highlighted', 4, 0, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_is_active', 4, 0, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_enabled', 4, 1, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_reorderable', 4, 2, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_activated', 4, 3, mojo.internal.Bool, false, false, 0, undefined),
