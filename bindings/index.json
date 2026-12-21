@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T15:30:51.787226Z",
-  "version": "162.0.8228.0",
+  "generated_at": "2026-12-21T19:38:51.078425Z",
+  "version": "162.0.8230.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -31077,48 +31077,6 @@
       }
     },
     {
-      "name": "TtsEventObserver",
-      "module": "tts_mac.mojom",
-      "file": "content_services_tts_mac_public_mojom_tts_mac.mojom.js",
-      "methods": [
-        "OnStarted",
-        "OnWordBoundary",
-        "OnFinished",
-        "OnError"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "TtsService",
-      "module": "tts_mac.mojom",
-      "file": "content_services_tts_mac_public_mojom_tts_mac.mojom.js",
-      "methods": [
-        "Speak",
-        "Stop",
-        "Pause",
-        "Resume"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
       "name": "MemoryCoordinatorTest",
       "module": "content.mojom",
       "file": "content_shell_common_memory_coordinator_memory_coordinator_test.mojom.js",
@@ -59500,15 +59458,6 @@
       "module": "resource_broker.mojom",
       "imports": [
         "mojo/public/mojom/base/unguessable_token.mojom",
-        "sandbox/policy/mojom/sandbox.mojom"
-      ]
-    },
-    {
-      "filename": "content_services_tts_mac_public_mojom_tts_mac.mojom.js",
-      "source": "content/services/tts_mac/public/mojom/tts_mac.mojom",
-      "module": "tts_mac.mojom",
-      "imports": [
-        "sandbox/policy/mojom/context.mojom",
         "sandbox/policy/mojom/sandbox.mojom"
       ]
     },
