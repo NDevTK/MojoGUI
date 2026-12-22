@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -171,10 +171,6 @@ mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateSelectionRequest
 if (mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateSelectionRequest_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateSelectionRequest_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateSelectionRequest_ParamsSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LensPageHandler_IssueMathSelectionRequest_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPageHandler_IssueMathSelectionRequest_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.LensPageHandler_IssueMathSelectionRequest_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPageHandler_IssueMathSelectionRequest_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPageHandler_IssueMathSelectionRequest_ParamsSpec.$ = {};
-mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec || { $: {} };
-if (mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec.$ = {};
-mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec || { $: {} };
-if (mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LensPageHandler_CopyImage_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPageHandler_CopyImage_ParamsSpec || { $: {} };
@@ -221,8 +217,6 @@ mojo.internal.bindings.lens.mojom.LensPage_SetPostRegionSelection_ParamsSpec = m
 if (mojo.internal.bindings.lens.mojom.LensPage_SetPostRegionSelection_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPage_SetPostRegionSelection_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPage_SetPostRegionSelection_ParamsSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LensPage_SetTextSelection_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPage_SetTextSelection_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.LensPage_SetTextSelection_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPage_SetTextSelection_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPage_SetTextSelection_ParamsSpec.$ = {};
-mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec || { $: {} };
-if (mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LensPage_ClearTextSelection_ParamsSpec = mojo.internal.bindings.lens.mojom.LensPage_ClearTextSelection_ParamsSpec || { $: {} };
@@ -486,20 +480,14 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemote = class {
   issueLensObjectRequest(arg_region, arg_is_mask_click) {
     return this.$.issueLensObjectRequest(arg_region, arg_is_mask_click);
   }
-  issueTextSelectionRequest(arg_query, arg_selection_start_index, arg_selection_end_index, arg_is_translate) {
-    return this.$.issueTextSelectionRequest(arg_query, arg_selection_start_index, arg_selection_end_index, arg_is_translate);
+  issueTextSelectionRequest(arg_query, arg_selection_start_index, arg_selection_end_index) {
+    return this.$.issueTextSelectionRequest(arg_query, arg_selection_start_index, arg_selection_end_index);
   }
   issueTranslateSelectionRequest(arg_query, arg_content_language, arg_selection_start_index, arg_selection_end_index) {
     return this.$.issueTranslateSelectionRequest(arg_query, arg_content_language, arg_selection_start_index, arg_selection_end_index);
   }
   issueMathSelectionRequest(arg_query, arg_formula, arg_selection_start_index, arg_selection_end_index) {
     return this.$.issueMathSelectionRequest(arg_query, arg_formula, arg_selection_start_index, arg_selection_end_index);
-  }
-  issueTranslateFullPageRequest(arg_source_language, arg_target_language) {
-    return this.$.issueTranslateFullPageRequest(arg_source_language, arg_target_language);
-  }
-  issueEndTranslateModeRequest() {
-    return this.$.issueEndTranslateModeRequest();
   }
   copyText(arg_text) {
     return this.$.copyText(arg_text);
@@ -534,8 +522,6 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('lens.mojom.LensPageHandler', [
-      { explicit: null },
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -661,12 +647,12 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
       false);
   }
 
-  issueTextSelectionRequest(arg_query, arg_selection_start_index, arg_selection_end_index, arg_is_translate) {
+  issueTextSelectionRequest(arg_query, arg_selection_start_index, arg_selection_end_index) {
     return this.proxy.sendMessage(
       this.ordinals[11],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTextSelectionRequest_ParamsSpec,
       null,
-      [arg_query, arg_selection_start_index, arg_selection_end_index, arg_is_translate],
+      [arg_query, arg_selection_start_index, arg_selection_end_index],
       false);
   }
 
@@ -688,27 +674,9 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
       false);
   }
 
-  issueTranslateFullPageRequest(arg_source_language, arg_target_language) {
-    return this.proxy.sendMessage(
-      this.ordinals[14],  // ordinal
-      mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec,
-      null,
-      [arg_source_language, arg_target_language],
-      false);
-  }
-
-  issueEndTranslateModeRequest() {
-    return this.proxy.sendMessage(
-      this.ordinals[15],  // ordinal
-      mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec,
-      null,
-      [],
-      false);
-  }
-
   copyText(arg_text) {
     return this.proxy.sendMessage(
-      this.ordinals[16],  // ordinal
+      this.ordinals[14],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec,
       null,
       [arg_text],
@@ -717,7 +685,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   copyImage(arg_region) {
     return this.proxy.sendMessage(
-      this.ordinals[17],  // ordinal
+      this.ordinals[15],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_CopyImage_ParamsSpec,
       null,
       [arg_region],
@@ -726,7 +694,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   closePreselectionBubble() {
     return this.proxy.sendMessage(
-      this.ordinals[18],  // ordinal
+      this.ordinals[16],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_ClosePreselectionBubble_ParamsSpec,
       null,
       [],
@@ -735,7 +703,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   recordUkmAndTaskCompletionForLensOverlayInteraction(arg_user_action) {
     return this.proxy.sendMessage(
-      this.ordinals[19],  // ordinal
+      this.ordinals[17],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_RecordUkmAndTaskCompletionForLensOverlayInteraction_ParamsSpec,
       null,
       [arg_user_action],
@@ -744,7 +712,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   recordLensOverlaySemanticEvent(arg_event) {
     return this.proxy.sendMessage(
-      this.ordinals[20],  // ordinal
+      this.ordinals[18],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_RecordLensOverlaySemanticEvent_ParamsSpec,
       null,
       [arg_event],
@@ -753,7 +721,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   fetchSupportedLanguages() {
     return this.proxy.sendMessage(
-      this.ordinals[21],  // ordinal
+      this.ordinals[19],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_FetchSupportedLanguages_ParamsSpec,
       mojo.internal.bindings.lens.mojom.LensPageHandler_FetchSupportedLanguages_ResponseParamsSpec,
       [],
@@ -762,7 +730,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   finishReshowOverlay() {
     return this.proxy.sendMessage(
-      this.ordinals[22],  // ordinal
+      this.ordinals[20],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_FinishReshowOverlay_ParamsSpec,
       null,
       [],
@@ -771,7 +739,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   acceptPrivacyNotice() {
     return this.proxy.sendMessage(
-      this.ordinals[23],  // ordinal
+      this.ordinals[21],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_AcceptPrivacyNotice_ParamsSpec,
       null,
       [],
@@ -780,7 +748,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerRemoteCallHandler = class {
 
   dismissPrivacyNotice() {
     return this.proxy.sendMessage(
-      this.ordinals[24],  // ordinal
+      this.ordinals[22],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPageHandler_DismissPrivacyNotice_ParamsSpec,
       null,
       [],
@@ -805,8 +773,6 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('lens.mojom.LensPageHandler', [
-      { explicit: null },
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -965,7 +931,7 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerReceiver = class {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTextSelectionRequest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.issueTextSelectionRequest');
-          const result = this.impl.issueTextSelectionRequest(params.arg_query, params.arg_selection_start_index, params.arg_selection_end_index, params.arg_is_translate);
+          const result = this.impl.issueTextSelectionRequest(params.arg_query, params.arg_selection_start_index, params.arg_selection_end_index);
           break;
         }
         case 12: {
@@ -984,54 +950,40 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerReceiver = class {
         }
         case 14: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
-          const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec.$.structSpec);
-          console.log('[GeneratedReceiver] Calling impl.issueTranslateFullPageRequest');
-          const result = this.impl.issueTranslateFullPageRequest(params.arg_source_language, params.arg_target_language);
-          break;
-        }
-        case 15: {
-          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
-          const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec.$.structSpec);
-          console.log('[GeneratedReceiver] Calling impl.issueEndTranslateModeRequest');
-          const result = this.impl.issueEndTranslateModeRequest();
-          break;
-        }
-        case 16: {
-          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.copyText');
           const result = this.impl.copyText(params.arg_text);
           break;
         }
-        case 17: {
+        case 15: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_CopyImage_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.copyImage');
           const result = this.impl.copyImage(params.arg_region);
           break;
         }
-        case 18: {
+        case 16: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_ClosePreselectionBubble_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.closePreselectionBubble');
           const result = this.impl.closePreselectionBubble();
           break;
         }
-        case 19: {
+        case 17: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_RecordUkmAndTaskCompletionForLensOverlayInteraction_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.recordUkmAndTaskCompletionForLensOverlayInteraction');
           const result = this.impl.recordUkmAndTaskCompletionForLensOverlayInteraction(params.arg_user_action);
           break;
         }
-        case 20: {
+        case 18: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_RecordLensOverlaySemanticEvent_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.recordLensOverlaySemanticEvent');
           const result = this.impl.recordLensOverlaySemanticEvent(params.arg_event);
           break;
         }
-        case 21: {
+        case 19: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_FetchSupportedLanguages_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.fetchSupportedLanguages');
@@ -1048,21 +1000,21 @@ mojo.internal.bindings.lens.mojom.LensPageHandlerReceiver = class {
           }
           break;
         }
-        case 22: {
+        case 20: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_FinishReshowOverlay_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.finishReshowOverlay');
           const result = this.impl.finishReshowOverlay();
           break;
         }
-        case 23: {
+        case 21: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_AcceptPrivacyNotice_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.acceptPrivacyNotice');
           const result = this.impl.acceptPrivacyNotice();
           break;
         }
-        case 24: {
+        case 22: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPageHandler_DismissPrivacyNotice_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.dismissPrivacyNotice');
@@ -1146,9 +1098,6 @@ mojo.internal.bindings.lens.mojom.LensPageRemote = class {
   setTextSelection(arg_selection_start_index, arg_selection_end_index) {
     return this.$.setTextSelection(arg_selection_start_index, arg_selection_end_index);
   }
-  setTranslateMode(arg_source_language, arg_target_language) {
-    return this.$.setTranslateMode(arg_source_language, arg_target_language);
-  }
   clearRegionSelection() {
     return this.$.clearRegionSelection();
   }
@@ -1173,7 +1122,6 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('lens.mojom.LensPage', [
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1293,18 +1241,9 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
       false);
   }
 
-  setTranslateMode(arg_source_language, arg_target_language) {
-    return this.proxy.sendMessage(
-      this.ordinals[11],  // ordinal
-      mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec,
-      null,
-      [arg_source_language, arg_target_language],
-      false);
-  }
-
   clearRegionSelection() {
     return this.proxy.sendMessage(
-      this.ordinals[12],  // ordinal
+      this.ordinals[11],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec,
       null,
       [],
@@ -1313,7 +1252,7 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
 
   clearTextSelection() {
     return this.proxy.sendMessage(
-      this.ordinals[13],  // ordinal
+      this.ordinals[12],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPage_ClearTextSelection_ParamsSpec,
       null,
       [],
@@ -1322,7 +1261,7 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
 
   clearAllSelections() {
     return this.proxy.sendMessage(
-      this.ordinals[14],  // ordinal
+      this.ordinals[13],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPage_ClearAllSelections_ParamsSpec,
       null,
       [],
@@ -1331,7 +1270,7 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
 
   onCopyCommand() {
     return this.proxy.sendMessage(
-      this.ordinals[15],  // ordinal
+      this.ordinals[14],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPage_OnCopyCommand_ParamsSpec,
       null,
       [],
@@ -1340,7 +1279,7 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
 
   suppressGhostLoader() {
     return this.proxy.sendMessage(
-      this.ordinals[16],  // ordinal
+      this.ordinals[15],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPage_SuppressGhostLoader_ParamsSpec,
       null,
       [],
@@ -1349,7 +1288,7 @@ mojo.internal.bindings.lens.mojom.LensPageRemoteCallHandler = class {
 
   onOverlayReshown(arg_screenshot_data) {
     return this.proxy.sendMessage(
-      this.ordinals[17],  // ordinal
+      this.ordinals[16],  // ordinal
       mojo.internal.bindings.lens.mojom.LensPage_OnOverlayReshown_ParamsSpec,
       null,
       [arg_screenshot_data],
@@ -1374,7 +1313,6 @@ mojo.internal.bindings.lens.mojom.LensPageReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('lens.mojom.LensPage', [
-      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -1514,47 +1452,40 @@ mojo.internal.bindings.lens.mojom.LensPageReceiver = class {
         }
         case 11: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
-          const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec.$.structSpec);
-          console.log('[GeneratedReceiver] Calling impl.setTranslateMode');
-          const result = this.impl.setTranslateMode(params.arg_source_language, params.arg_target_language);
-          break;
-        }
-        case 12: {
-          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.clearRegionSelection');
           const result = this.impl.clearRegionSelection();
           break;
         }
-        case 13: {
+        case 12: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_ClearTextSelection_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.clearTextSelection');
           const result = this.impl.clearTextSelection();
           break;
         }
-        case 14: {
+        case 13: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_ClearAllSelections_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.clearAllSelections');
           const result = this.impl.clearAllSelections();
           break;
         }
-        case 15: {
+        case 14: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_OnCopyCommand_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onCopyCommand');
           const result = this.impl.onCopyCommand();
           break;
         }
-        case 16: {
+        case 15: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_SuppressGhostLoader_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.suppressGhostLoader');
           const result = this.impl.suppressGhostLoader();
           break;
         }
-        case 17: {
+        case 16: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.lens.mojom.LensPage_OnOverlayReshown_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.onOverlayReshown');
@@ -1656,9 +1587,8 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_query', 0, 0, mojo.internal.String, null, false, 0, undefined),
       mojo.internal.StructField('arg_selection_start_index', 8, 0, mojo.internal.Int32, 0, false, 0, undefined),
       mojo.internal.StructField('arg_selection_end_index', 12, 0, mojo.internal.Int32, 0, false, 0, undefined),
-      mojo.internal.StructField('arg_is_translate', 16, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
-    [[0, 32]]);
+    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateSelectionRequest_ParamsSpec, 'lens.mojom.LensPageHandler_IssueTranslateSelectionRequest_Params', [
@@ -1677,18 +1607,6 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_selection_end_index', 20, 0, mojo.internal.Int32, 0, false, 0, undefined),
     ],
     [[0, 32]]);
-
-mojo.internal.Struct(
-    mojo.internal.bindings.lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_ParamsSpec, 'lens.mojom.LensPageHandler_IssueTranslateFullPageRequest_Params', [
-      mojo.internal.StructField('arg_source_language', 0, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_target_language', 8, 0, mojo.internal.String, null, false, 0, undefined),
-    ],
-    [[0, 24]]);
-
-mojo.internal.Struct(
-    mojo.internal.bindings.lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_ParamsSpec, 'lens.mojom.LensPageHandler_IssueEndTranslateModeRequest_Params', [
-    ],
-    [[0, 8]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.lens.mojom.LensPageHandler_CopyText_ParamsSpec, 'lens.mojom.LensPageHandler_CopyText_Params', [
@@ -1812,13 +1730,6 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_selection_end_index', 4, 0, mojo.internal.Int32, 0, false, 0, undefined),
     ],
     [[0, 16]]);
-
-mojo.internal.Struct(
-    mojo.internal.bindings.lens.mojom.LensPage_SetTranslateMode_ParamsSpec, 'lens.mojom.LensPage_SetTranslateMode_Params', [
-      mojo.internal.StructField('arg_source_language', 0, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_target_language', 8, 0, mojo.internal.String, null, false, 0, undefined),
-    ],
-    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.lens.mojom.LensPage_ClearRegionSelection_ParamsSpec, 'lens.mojom.LensPage_ClearRegionSelection_Params', [

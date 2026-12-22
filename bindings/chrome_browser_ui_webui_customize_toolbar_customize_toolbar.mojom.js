@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -192,6 +192,8 @@ mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler
 if (mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentTabIndicatorStyle_ParamsSpec.$.structSpec && mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentTabIndicatorStyle_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentTabIndicatorStyle_ParamsSpec.$ = {};
 mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec = mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec.$.structSpec && mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec.$ = {};
+mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec = mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec.$.structSpec && mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec.$ = {};
 mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClient = mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClient || {};
 mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClientSpec = mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClientSpec || { $ : {} };
 if (mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClientSpec.$.structSpec && mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClientSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarClientSpec.$ = {};
@@ -501,12 +503,16 @@ mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler
   setAgentFlyoutContent(arg_content) {
     return this.$.setAgentFlyoutContent(arg_content);
   }
+  setAgentShowNotificationCenterButton(arg_show) {
+    return this.$.setAgentShowNotificationCenterButton(arg_show);
+  }
 };
 
 mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandlerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('side_panel.customize_chrome.mojom.CustomizeToolbarHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -660,6 +666,15 @@ mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler
       false);
   }
 
+  setAgentShowNotificationCenterButton(arg_show) {
+    return this.proxy.sendMessage(
+      this.ordinals[15],  // ordinal
+      mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec,
+      null,
+      [arg_show],
+      false);
+  }
+
 };
 
 mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler.getRemote = function() {
@@ -678,6 +693,7 @@ mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('side_panel.customize_chrome.mojom.CustomizeToolbarHandler', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -894,6 +910,13 @@ mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler
           const params = decoder.decodeStructInline(mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setAgentFlyoutContent');
           const result = this.impl.setAgentFlyoutContent(params.arg_content);
+          break;
+        }
+        case 15: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setAgentShowNotificationCenterButton');
+          const result = this.impl.setAgentShowNotificationCenterButton(params.arg_show);
           break;
         }
       }
@@ -1119,6 +1142,7 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_hover_delay', 16, 0, mojo.internal.bindings.mojo_base.mojom.TimeDeltaSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_tab_indicator_style', 24, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentTabIndicatorStyleSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_around_tab_indicator_supported', 28, 0, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_show_notification_center_button', 28, 1, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_flyout_content', 32, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentFlyoutContentSpec, null, false, 0, undefined),
     ],
     [[0, 48]]);
@@ -1240,6 +1264,12 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_ParamsSpec, 'side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentFlyoutContent_Params', [
       mojo.internal.StructField('arg_content', 0, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentFlyoutContentSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_ParamsSpec, 'side_panel.customize_chrome.mojom.CustomizeToolbarHandler_SetAgentShowNotificationCenterButton_Params', [
+      mojo.internal.StructField('arg_show', 0, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
     [[0, 16]]);
 

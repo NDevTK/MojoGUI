@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -129,6 +129,7 @@ mojo.internal.bindings.url = mojo.internal.bindings.url || {};
 
 mojo.internal.bindings.glic.mojom.GlicExperimentalTriggeringStateSpec = mojo.internal.bindings.glic.mojom.GlicExperimentalTriggeringStateSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.ActuationEligibilitySpec = mojo.internal.bindings.glic.mojom.ActuationEligibilitySpec || { $: mojo.internal.Enum().$ };
+mojo.internal.bindings.glic.mojom.GuestUrlPresetSpec = mojo.internal.bindings.glic.mojom.GuestUrlPresetSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.GlicProviderTypeSpec = mojo.internal.bindings.glic.mojom.GlicProviderTypeSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.FreCompletionWaitModeSpec = mojo.internal.bindings.glic.mojom.FreCompletionWaitModeSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.glic.mojom.InvokeConversationSelectionSpec = mojo.internal.bindings.glic.mojom.InvokeConversationSelectionSpec || { $: {} };
@@ -171,8 +172,14 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_P
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ResponseParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ResponseParamsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetInternalsDataPayload_ResponseParamsSpec.$ = {};
+mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec.$ = {};
+mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec.$ = {};
+mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ResponseParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ResponseParamsSpec || { $: {} };
@@ -201,6 +208,8 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_Respo
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_ResponseParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_ResponseParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_ResponseParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec.$ = {};
+mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec = mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec.$ = {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactory = mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactory || {};
 mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactorySpec = mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactorySpec || { $ : {} };
 if (mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactorySpec.$.structSpec && mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactorySpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactorySpec.$ = {};
@@ -264,6 +273,15 @@ mojo.internal.bindings.glic.mojom.ActuationEligibility = {
   kProviderUnsupported: 6,
 };
 
+// Enum: GuestUrlPreset
+mojo.internal.bindings.glic.mojom.GuestUrlPreset = {
+  kDefault: 0,
+  kAutopush: 1,
+  kStaging: 2,
+  kPreprod: 3,
+  kProd: 4,
+};
+
 // Enum: GlicProviderType
 mojo.internal.bindings.glic.mojom.GlicProviderType = {
   kGemini: 0,
@@ -310,6 +328,9 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemote = class {
   getInternalsDataPayload() {
     return this.$.getInternalsDataPayload();
   }
+  setGuestUrlPreset(arg_preset) {
+    return this.$.setGuestUrlPreset(arg_preset);
+  }
   setGuestUrlPresets(arg_autopush, arg_staging, arg_preprod, arg_prod) {
     return this.$.setGuestUrlPresets(arg_autopush, arg_staging, arg_preprod, arg_prod);
   }
@@ -346,12 +367,17 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemote = class {
   setGuestUrlQueryParams(arg_query_params) {
     return this.$.setGuestUrlQueryParams(arg_query_params);
   }
+  restartBrowser() {
+    return this.$.restartBrowser();
+  }
 };
 
 mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('glic.mojom.InternalsPageHandler', [
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -377,18 +403,27 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
       false);
   }
 
-  setGuestUrlPresets(arg_autopush, arg_staging, arg_preprod, arg_prod) {
+  setGuestUrlPreset(arg_preset) {
     return this.proxy.sendMessage(
       this.ordinals[1],  // ordinal
+      mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec,
+      mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec,
+      [arg_preset],
+      false);
+  }
+
+  setGuestUrlPresets(arg_autopush, arg_staging, arg_preprod, arg_prod) {
+    return this.proxy.sendMessage(
+      this.ordinals[2],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec,
-      null,
+      mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec,
       [arg_autopush, arg_staging, arg_preprod, arg_prod],
       false);
   }
 
   triggerInvokeFromInternalsAction(arg_options) {
     return this.proxy.sendMessage(
-      this.ordinals[2],  // ordinal
+      this.ordinals[3],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec,
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ResponseParamsSpec,
       [arg_options],
@@ -397,7 +432,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   getOpenTabs() {
     return this.proxy.sendMessage(
-      this.ordinals[3],  // ordinal
+      this.ordinals[4],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetOpenTabs_ParamsSpec,
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetOpenTabs_ResponseParamsSpec,
       [],
@@ -406,7 +441,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   setWebContinuityOriginatingHostUrlPreset(arg_web_continuity_originating_host_url) {
     return this.proxy.sendMessage(
-      this.ordinals[4],  // ordinal
+      this.ordinals[5],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetWebContinuityOriginatingHostUrlPreset_ParamsSpec,
       null,
       [arg_web_continuity_originating_host_url],
@@ -415,7 +450,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   setShowErrorAllowed(arg_allowed) {
     return this.proxy.sendMessage(
-      this.ordinals[5],  // ordinal
+      this.ordinals[6],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetShowErrorAllowed_ParamsSpec,
       null,
       [arg_allowed],
@@ -424,7 +459,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   showExperimentalOptIn() {
     return this.proxy.sendMessage(
-      this.ordinals[6],  // ordinal
+      this.ordinals[7],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_ShowExperimentalOptIn_ParamsSpec,
       null,
       [],
@@ -433,7 +468,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   revokeExperimentalTriggeringConsent() {
     return this.proxy.sendMessage(
-      this.ordinals[7],  // ordinal
+      this.ordinals[8],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_RevokeExperimentalTriggeringConsent_ParamsSpec,
       null,
       [],
@@ -442,7 +477,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   revokeGlicConsent() {
     return this.proxy.sendMessage(
-      this.ordinals[8],  // ordinal
+      this.ordinals[9],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_RevokeGlicConsent_ParamsSpec,
       null,
       [],
@@ -451,7 +486,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   revokeActuationConsent() {
     return this.proxy.sendMessage(
-      this.ordinals[9],  // ordinal
+      this.ordinals[10],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_RevokeActuationConsent_ParamsSpec,
       null,
       [],
@@ -460,7 +495,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   setHotkeyGlobalScopeMigratedV2(arg_migrated) {
     return this.proxy.sendMessage(
-      this.ordinals[10],  // ordinal
+      this.ordinals[11],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetHotkeyGlobalScopeMigratedV2_ParamsSpec,
       null,
       [arg_migrated],
@@ -469,7 +504,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   setUiLocaleOverride(arg_locale) {
     return this.proxy.sendMessage(
-      this.ordinals[11],  // ordinal
+      this.ordinals[12],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_ParamsSpec,
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_ResponseParamsSpec,
       [arg_locale],
@@ -478,10 +513,19 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerRemoteCallHandler = class 
 
   setGuestUrlQueryParams(arg_query_params) {
     return this.proxy.sendMessage(
-      this.ordinals[12],  // ordinal
+      this.ordinals[13],  // ordinal
       mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec,
       null,
       [arg_query_params],
+      false);
+  }
+
+  restartBrowser() {
+    return this.proxy.sendMessage(
+      this.ordinals[14],  // ordinal
+      mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec,
+      null,
+      [],
       false);
   }
 
@@ -503,6 +547,8 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('glic.mojom.InternalsPageHandler', [
+      { explicit: null },
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -579,12 +625,39 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerReceiver = class {
         }
         case 1: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
-          const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec.$.structSpec);
-          console.log('[GeneratedReceiver] Calling impl.setGuestUrlPresets');
-          const result = this.impl.setGuestUrlPresets(params.arg_autopush, params.arg_staging, params.arg_preprod, params.arg_prod);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setGuestUrlPreset');
+          const result = this.impl.setGuestUrlPreset(params.arg_preset);
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const resp_obj = response;
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] setGuestUrlPreset FAILED:', e));
+          }
           break;
         }
         case 2: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setGuestUrlPresets');
+          const result = this.impl.setGuestUrlPresets(params.arg_autopush, params.arg_staging, params.arg_preprod, params.arg_prod);
+          const expectsResponse = header.expectsResponse || (header.flags & 1);
+          if (expectsResponse) {
+            Promise.resolve(result).then(response => {
+              const resp_obj = response;
+              const message = new mojo.internal.Message(
+                this.router_, 0, mojo.internal.kMessageFlagIsResponse,
+                header.ordinal, header.requestId, mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec.$.structSpec, resp_obj);
+              this.router_.send(message);
+            }).catch(e => console.error('[GeneratedReceiver] setGuestUrlPresets FAILED:', e));
+          }
+          break;
+        }
+        case 3: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.triggerInvokeFromInternalsAction');
@@ -601,7 +674,7 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerReceiver = class {
           }
           break;
         }
-        case 3: {
+        case 4: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_GetOpenTabs_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.getOpenTabs');
@@ -619,56 +692,56 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerReceiver = class {
           }
           break;
         }
-        case 4: {
+        case 5: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetWebContinuityOriginatingHostUrlPreset_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setWebContinuityOriginatingHostUrlPreset');
           const result = this.impl.setWebContinuityOriginatingHostUrlPreset(params.arg_web_continuity_originating_host_url);
           break;
         }
-        case 5: {
+        case 6: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetShowErrorAllowed_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setShowErrorAllowed');
           const result = this.impl.setShowErrorAllowed(params.arg_allowed);
           break;
         }
-        case 6: {
+        case 7: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_ShowExperimentalOptIn_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.showExperimentalOptIn');
           const result = this.impl.showExperimentalOptIn();
           break;
         }
-        case 7: {
+        case 8: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_RevokeExperimentalTriggeringConsent_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.revokeExperimentalTriggeringConsent');
           const result = this.impl.revokeExperimentalTriggeringConsent();
           break;
         }
-        case 8: {
+        case 9: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_RevokeGlicConsent_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.revokeGlicConsent');
           const result = this.impl.revokeGlicConsent();
           break;
         }
-        case 9: {
+        case 10: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_RevokeActuationConsent_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.revokeActuationConsent');
           const result = this.impl.revokeActuationConsent();
           break;
         }
-        case 10: {
+        case 11: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetHotkeyGlobalScopeMigratedV2_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setHotkeyGlobalScopeMigratedV2');
           const result = this.impl.setHotkeyGlobalScopeMigratedV2(params.arg_migrated);
           break;
         }
-        case 11: {
+        case 12: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetUiLocaleOverride_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setUiLocaleOverride');
@@ -686,11 +759,18 @@ mojo.internal.bindings.glic.mojom.InternalsPageHandlerReceiver = class {
           }
           break;
         }
-        case 12: {
+        case 13: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlQueryParams_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setGuestUrlQueryParams');
           const result = this.impl.setGuestUrlQueryParams(params.arg_query_params);
+          break;
+        }
+        case 14: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.restartBrowser');
+          const result = this.impl.restartBrowser();
           break;
         }
       }
@@ -925,17 +1005,20 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.ConfigInfoSpec, 'glic.mojom.ConfigInfo', [
       mojo.internal.StructField('arg_guest_url', 0, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_autopush_guest_url', 8, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_staging_guest_url', 16, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_preprod_guest_url', 24, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_prod_guest_url', 32, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_web_continuity_originating_host_url', 40, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_ui_locale_override', 48, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_guest_url_explicit_locale', 56, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_available_ui_locales', 64, 0, mojo.internal.Array(mojo.internal.bindings.glic.mojom.LocaleOptionSpec, false), null, false, 0, undefined),
-      mojo.internal.StructField('arg_guest_url_query_params', 72, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_guest_url_preset', 8, 0, mojo.internal.bindings.glic.mojom.GuestUrlPresetSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_guest_url_restart_required', 12, 0, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_guest_url_overridden_by_command_line', 12, 1, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_autopush_guest_url', 16, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_staging_guest_url', 24, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_preprod_guest_url', 32, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_prod_guest_url', 40, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_web_continuity_originating_host_url', 48, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_ui_locale_override', 56, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_guest_url_explicit_locale', 64, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_available_ui_locales', 72, 0, mojo.internal.Array(mojo.internal.bindings.glic.mojom.LocaleOptionSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_guest_url_query_params', 80, 0, mojo.internal.String, null, false, 0, undefined),
     ],
-    [[0, 88]]);
+    [[0, 96]]);
 
 // Struct: TieredRolloutInfo
 mojo.internal.Struct(
@@ -1076,6 +1159,17 @@ mojo.internal.Struct(
     [[0, 16]]);
 
 mojo.internal.Struct(
+    mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ParamsSpec, 'glic.mojom.InternalsPageHandler_SetGuestUrlPreset_Params', [
+      mojo.internal.StructField('arg_preset', 0, 0, mojo.internal.bindings.glic.mojom.GuestUrlPresetSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParamsSpec, 'glic.mojom.InternalsPageHandler_SetGuestUrlPreset_ResponseParams', [
+    ],
+    [[0, 8]]);
+
+mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ParamsSpec, 'glic.mojom.InternalsPageHandler_SetGuestUrlPresets_Params', [
       mojo.internal.StructField('arg_autopush', 0, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_staging', 8, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
@@ -1083,6 +1177,11 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_prod', 24, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, false, 0, undefined),
     ],
     [[0, 40]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParamsSpec, 'glic.mojom.InternalsPageHandler_SetGuestUrlPresets_ResponseParams', [
+    ],
+    [[0, 8]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_ParamsSpec, 'glic.mojom.InternalsPageHandler_TriggerInvokeFromInternalsAction_Params', [
@@ -1163,6 +1262,11 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_query_params', 0, 0, mojo.internal.String, null, false, 0, undefined),
     ],
     [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.glic.mojom.InternalsPageHandler_RestartBrowser_ParamsSpec, 'glic.mojom.InternalsPageHandler_RestartBrowser_Params', [
+    ],
+    [[0, 8]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.glic.mojom.InternalsPageHandlerFactory_CreateInternalsPageHandler_ParamsSpec, 'glic.mojom.InternalsPageHandlerFactory_CreateInternalsPageHandler_Params', [

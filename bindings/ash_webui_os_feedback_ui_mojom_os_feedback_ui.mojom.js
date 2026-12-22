@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -861,7 +861,6 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_is_internal_account', 8, 1, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_settings_search_do_not_record_metrics', 8, 2, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_from_autofill', 8, 3, mojo.internal.Bool, false, false, 0, undefined),
-      mojo.internal.StructField('arg_trace_id', 12, 0, mojo.internal.Int32, 0, false, 0, undefined),
       mojo.internal.StructField('arg_autofill_metadata', 16, 0, mojo.internal.String, null, true, 0, undefined),
       mojo.internal.StructField('arg_page_url', 24, 0, mojo.internal.bindings.url.mojom.UrlSpec, null, true, 0, undefined),
       mojo.internal.StructField('arg_extra_diagnostics', 32, 0, mojo.internal.String, null, true, 0, undefined),

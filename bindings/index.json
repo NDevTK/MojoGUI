@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T19:38:51.078425Z",
-  "version": "162.0.8230.0",
+  "generated_at": "2026-12-22T17:21:08.863625Z",
+  "version": "162.0.8232.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -4436,6 +4436,7 @@
       "file": "chrome_browser_glic_internals_glic_internals.mojom.js",
       "methods": [
         "GetInternalsDataPayload",
+        "SetGuestUrlPreset",
         "SetGuestUrlPresets",
         "TriggerInvokeFromInternalsAction",
         "GetOpenTabs",
@@ -4447,7 +4448,8 @@
         "RevokeActuationConsent",
         "SetHotkeyGlobalScopeMigratedV2",
         "SetUiLocaleOverride",
-        "SetGuestUrlQueryParams"
+        "SetGuestUrlQueryParams",
+        "RestartBrowser"
       ],
       "metadata": {
         "usage": {
@@ -4738,6 +4740,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -4772,6 +4775,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -4804,6 +4808,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -4852,8 +4857,6 @@
         "IssueTextSelectionRequest",
         "IssueTranslateSelectionRequest",
         "IssueMathSelectionRequest",
-        "IssueTranslateFullPageRequest",
-        "IssueEndTranslateModeRequest",
         "CopyText",
         "CopyImage",
         "ClosePreselectionBubble",
@@ -4896,7 +4899,6 @@
         "PageContentTypeChanged",
         "SetPostRegionSelection",
         "SetTextSelection",
-        "SetTranslateMode",
         "ClearRegionSelection",
         "ClearTextSelection",
         "ClearAllSelections",
@@ -5091,6 +5093,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -5144,6 +5147,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam",
@@ -5199,6 +5203,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam",
@@ -5266,6 +5271,7 @@
           "feature:kGlicActorUiOverlay",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -8767,7 +8773,8 @@
         "SetAgentHoverBehavior",
         "SetAgentHoverDelay",
         "SetAgentTabIndicatorStyle",
-        "SetAgentFlyoutContent"
+        "SetAgentFlyoutContent",
+        "SetAgentShowNotificationCenterButton"
       ],
       "metadata": {
         "usage": {
@@ -10587,6 +10594,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -12565,7 +12573,7 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpTabGroupsModule",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
@@ -12602,7 +12610,7 @@
         "gates": [
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpTabGroupsModule",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
@@ -12635,7 +12643,7 @@
           "feature:kInstallElement",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay",
-          "feature:kNtpTabGroupsModule",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatform",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
@@ -16034,6 +16042,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -29496,6 +29505,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -29525,6 +29535,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -42585,6 +42596,7 @@
         "RequestNonEmptyFrameNotification",
         "CancelNonEmptyFrameNotification",
         "SetFrameSinkDebugLabel",
+        "SetUndrawnFrameThrottleDisabled",
         "CreateRootCompositorFrameSink",
         "CreateFrameSinkBundle",
         "CreateCompositorFrameSink",
@@ -50859,6 +50871,7 @@
           "feature:kNtpWidgetPlatformOpenWindowsParam",
           "feature:kNtpRecentlyClosedWidgetParam",
           "feature:kNtpTabGroupsModule",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
           "feature:kNtpWidgetPlatformLaunchpadParam"
@@ -51651,7 +51664,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -51673,7 +51687,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule"
+          "feature:kNtpTabGroupsModule",
+          "feature:kNtpWidgetPlatform"
         ]
       }
     },
@@ -51759,9 +51774,9 @@
           "feature:kExtensionDynamicScriptMonitoring",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
-          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -51813,9 +51828,9 @@
           "feature:kExtensionDynamicScriptMonitoring",
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
-          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -52296,7 +52311,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformChromeShortcutsParam"
+          "feature:kNtpWidgetPlatformTabGroupsParam"
         ]
       }
     },
@@ -52325,7 +52340,7 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformChromeShortcutsParam"
+          "feature:kNtpWidgetPlatformTabGroupsParam"
         ]
       }
     },
@@ -53508,10 +53523,7 @@
       "source": "chrome/browser/lens/core/mojom/text.mojom",
       "module": "lens.mojom",
       "imports": [
-        "chrome/browser/lens/core/mojom/geometry.mojom",
-        "ui/gfx/geometry/mojom/geometry.mojom",
-        "mojo/public/mojom/base/big_buffer.mojom",
-        "skia/public/mojom/skcolor.mojom"
+        "chrome/browser/lens/core/mojom/geometry.mojom"
       ]
     },
     {
@@ -65340,6 +65352,7 @@
       "module": "blink.mojom",
       "imports": [
         "third_party/blink/public/mojom/content_extraction/script_tools.mojom",
+        "third_party/blink/public/mojom/messaging/cloneable_message.mojom",
         "third_party/blink/public/mojom/tokens/tokens.mojom",
         "url/mojom/origin.mojom"
       ]

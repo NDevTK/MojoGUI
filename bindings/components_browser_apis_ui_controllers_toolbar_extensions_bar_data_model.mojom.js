@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -184,8 +184,9 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_tooltip', 24, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
       mojo.internal.StructField('arg_is_visible', 32, 0, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_force_visible', 32, 1, mojo.internal.Bool, false, false, 0, undefined),
-      mojo.internal.StructField('arg_is_pinned_by_default_iph_anchor', 32, 2, mojo.internal.Bool, false, false, 0, undefined),
-      mojo.internal.StructField('arg_is_context_menu_visible', 32, 3, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_reorderable', 32, 2, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_is_pinned_by_default_iph_anchor', 32, 3, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_is_context_menu_visible', 32, 4, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_flat_edge', 36, 0, mojo.internal.bindings.extensions_bar.mojom.FlatEdgeSpec, 0, false, 0, undefined),
       mojo.internal.StructField('arg_icon', 40, 0, mojo.internal.bindings.toolbar_ui_api.mojom.IconHandleSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_text', 48, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),

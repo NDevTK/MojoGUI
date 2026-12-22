@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -148,6 +148,8 @@ mojo.internal.bindings.viz.mojom.FrameSinkManager_CancelNonEmptyFrameNotificatio
 if (mojo.internal.bindings.viz.mojom.FrameSinkManager_CancelNonEmptyFrameNotification_ParamsSpec.$.structSpec && mojo.internal.bindings.viz.mojom.FrameSinkManager_CancelNonEmptyFrameNotification_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.viz.mojom.FrameSinkManager_CancelNonEmptyFrameNotification_ParamsSpec.$ = {};
 mojo.internal.bindings.viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_ParamsSpec = mojo.internal.bindings.viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_ParamsSpec.$.structSpec && mojo.internal.bindings.viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_ParamsSpec.$ = {};
+mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec = mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec.$.structSpec && mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec.$ = {};
 mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec = mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec.$.structSpec && mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec.$ = {};
 mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateFrameSinkBundle_ParamsSpec = mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateFrameSinkBundle_ParamsSpec || { $: {} };
@@ -380,6 +382,9 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemote = class {
   setFrameSinkDebugLabel(arg_frame_sink_id, arg_debug_label) {
     return this.$.setFrameSinkDebugLabel(arg_frame_sink_id, arg_debug_label);
   }
+  setUndrawnFrameThrottleDisabled(arg_frame_sink_id, arg_disabled) {
+    return this.$.setUndrawnFrameThrottleDisabled(arg_frame_sink_id, arg_disabled);
+  }
   createRootCompositorFrameSink(arg_params) {
     return this.$.createRootCompositorFrameSink(arg_params);
   }
@@ -471,6 +476,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
       { explicit: null },
       { explicit: null },
       { explicit: null },
+      { explicit: null },
     ]);
   }
 
@@ -519,9 +525,18 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
       false);
   }
 
-  createRootCompositorFrameSink(arg_params) {
+  setUndrawnFrameThrottleDisabled(arg_frame_sink_id, arg_disabled) {
     return this.proxy.sendMessage(
       this.ordinals[5],  // ordinal
+      mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec,
+      null,
+      [arg_frame_sink_id, arg_disabled],
+      false);
+  }
+
+  createRootCompositorFrameSink(arg_params) {
+    return this.proxy.sendMessage(
+      this.ordinals[6],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec,
       null,
       [arg_params],
@@ -530,7 +545,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   createFrameSinkBundle(arg_bundle_id, arg_receiver, arg_client) {
     return this.proxy.sendMessage(
-      this.ordinals[6],  // ordinal
+      this.ordinals[7],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateFrameSinkBundle_ParamsSpec,
       null,
       [arg_bundle_id, arg_receiver, arg_client],
@@ -539,7 +554,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   createCompositorFrameSink(arg_frame_sink_id, arg_bundle_id, arg_compositor_frame_sink, arg_compositor_frame_sink_client, arg_config) {
     return this.proxy.sendMessage(
-      this.ordinals[7],  // ordinal
+      this.ordinals[8],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateCompositorFrameSink_ParamsSpec,
       null,
       [arg_frame_sink_id, arg_bundle_id, arg_compositor_frame_sink, arg_compositor_frame_sink_client, arg_config],
@@ -548,7 +563,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   destroyCompositorFrameSink(arg_frame_sink_id) {
     return this.proxy.sendMessage(
-      this.ordinals[8],  // ordinal
+      this.ordinals[9],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_DestroyCompositorFrameSink_ParamsSpec,
       mojo.internal.bindings.viz.mojom.FrameSinkManager_DestroyCompositorFrameSink_ResponseParamsSpec,
       [arg_frame_sink_id],
@@ -557,7 +572,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   registerFrameSinkHierarchy(arg_parent_frame_sink_id, arg_child_frame_sink_id) {
     return this.proxy.sendMessage(
-      this.ordinals[9],  // ordinal
+      this.ordinals[10],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_RegisterFrameSinkHierarchy_ParamsSpec,
       null,
       [arg_parent_frame_sink_id, arg_child_frame_sink_id],
@@ -566,7 +581,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   unregisterFrameSinkHierarchy(arg_parent_frame_sink_id, arg_child_frame_sink_id) {
     return this.proxy.sendMessage(
-      this.ordinals[10],  // ordinal
+      this.ordinals[11],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_UnregisterFrameSinkHierarchy_ParamsSpec,
       null,
       [arg_parent_frame_sink_id, arg_child_frame_sink_id],
@@ -575,7 +590,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   addVideoDetectorObserver(arg_observer) {
     return this.proxy.sendMessage(
-      this.ordinals[11],  // ordinal
+      this.ordinals[12],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_AddVideoDetectorObserver_ParamsSpec,
       null,
       [arg_observer],
@@ -584,7 +599,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   createVideoCapturer(arg_receiver, arg_capture_version_source) {
     return this.proxy.sendMessage(
-      this.ordinals[12],  // ordinal
+      this.ordinals[13],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateVideoCapturer_ParamsSpec,
       null,
       [arg_receiver, arg_capture_version_source],
@@ -593,7 +608,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   evictSurfaces(arg_surface_ids) {
     return this.proxy.sendMessage(
-      this.ordinals[13],  // ordinal
+      this.ordinals[14],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_EvictSurfaces_ParamsSpec,
       null,
       [arg_surface_ids],
@@ -602,7 +617,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   throttle(arg_frame_sink_ids, arg_interval) {
     return this.proxy.sendMessage(
-      this.ordinals[14],  // ordinal
+      this.ordinals[15],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_Throttle_ParamsSpec,
       null,
       [arg_frame_sink_ids, arg_interval],
@@ -611,7 +626,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   startThrottlingAllFrameSinks(arg_interval) {
     return this.proxy.sendMessage(
-      this.ordinals[15],  // ordinal
+      this.ordinals[16],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_StartThrottlingAllFrameSinks_ParamsSpec,
       null,
       [arg_interval],
@@ -620,7 +635,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   stopThrottlingAllFrameSinks() {
     return this.proxy.sendMessage(
-      this.ordinals[16],  // ordinal
+      this.ordinals[17],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_StopThrottlingAllFrameSinks_ParamsSpec,
       null,
       [],
@@ -629,7 +644,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   requestCopyOfOutput(arg_surface_id, arg_request, arg_capture_exact_surface_id, arg_timeout) {
     return this.proxy.sendMessage(
-      this.ordinals[17],  // ordinal
+      this.ordinals[18],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_RequestCopyOfOutput_ParamsSpec,
       null,
       [arg_surface_id, arg_request, arg_capture_exact_surface_id, arg_timeout],
@@ -638,7 +653,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   updateDebugRendererSettings(arg_debug_settings) {
     return this.proxy.sendMessage(
-      this.ordinals[18],  // ordinal
+      this.ordinals[19],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_UpdateDebugRendererSettings_ParamsSpec,
       null,
       [arg_debug_settings],
@@ -647,7 +662,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   clearUnclaimedViewTransitionResources(arg_transition_token) {
     return this.proxy.sendMessage(
-      this.ordinals[19],  // ordinal
+      this.ordinals[20],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_ClearUnclaimedViewTransitionResources_ParamsSpec,
       null,
       [arg_transition_token],
@@ -656,7 +671,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   createMetricsRecorderForTest(arg_receiver) {
     return this.proxy.sendMessage(
-      this.ordinals[20],  // ordinal
+      this.ordinals[21],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateMetricsRecorderForTest_ParamsSpec,
       null,
       [arg_receiver],
@@ -665,7 +680,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   enableFrameSinkManagerTestApi(arg_receiver) {
     return this.proxy.sendMessage(
-      this.ordinals[21],  // ordinal
+      this.ordinals[22],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_EnableFrameSinkManagerTestApi_ParamsSpec,
       null,
       [arg_receiver],
@@ -674,7 +689,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   setupRendererInputRouterDelegateRegistry(arg_receiver) {
     return this.proxy.sendMessage(
-      this.ordinals[22],  // ordinal
+      this.ordinals[23],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_SetupRendererInputRouterDelegateRegistry_ParamsSpec,
       null,
       [arg_receiver],
@@ -683,7 +698,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   notifyRendererBlockStateChanged(arg_blocked, arg_render_input_routers) {
     return this.proxy.sendMessage(
-      this.ordinals[23],  // ordinal
+      this.ordinals[24],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_NotifyRendererBlockStateChanged_ParamsSpec,
       null,
       [arg_blocked, arg_render_input_routers],
@@ -692,7 +707,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerRemoteCallHandler = class {
 
   requestInputBack() {
     return this.proxy.sendMessage(
-      this.ordinals[24],  // ordinal
+      this.ordinals[25],  // ordinal
       mojo.internal.bindings.viz.mojom.FrameSinkManager_RequestInputBack_ParamsSpec,
       null,
       [],
@@ -717,6 +732,7 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('viz.mojom.FrameSinkManager', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -832,26 +848,33 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerReceiver = class {
         }
         case 5: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setUndrawnFrameThrottleDisabled');
+          const result = this.impl.setUndrawnFrameThrottleDisabled(params.arg_frame_sink_id, params.arg_disabled);
+          break;
+        }
+        case 6: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateRootCompositorFrameSink_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createRootCompositorFrameSink');
           const result = this.impl.createRootCompositorFrameSink(params.arg_params);
           break;
         }
-        case 6: {
+        case 7: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateFrameSinkBundle_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createFrameSinkBundle');
           const result = this.impl.createFrameSinkBundle(params.arg_bundle_id, params.arg_receiver, params.arg_client);
           break;
         }
-        case 7: {
+        case 8: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateCompositorFrameSink_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createCompositorFrameSink');
           const result = this.impl.createCompositorFrameSink(params.arg_frame_sink_id, params.arg_bundle_id, params.arg_compositor_frame_sink, params.arg_compositor_frame_sink_client, params.arg_config);
           break;
         }
-        case 8: {
+        case 9: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_DestroyCompositorFrameSink_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.destroyCompositorFrameSink');
@@ -868,112 +891,112 @@ mojo.internal.bindings.viz.mojom.FrameSinkManagerReceiver = class {
           }
           break;
         }
-        case 9: {
+        case 10: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_RegisterFrameSinkHierarchy_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.registerFrameSinkHierarchy');
           const result = this.impl.registerFrameSinkHierarchy(params.arg_parent_frame_sink_id, params.arg_child_frame_sink_id);
           break;
         }
-        case 10: {
+        case 11: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_UnregisterFrameSinkHierarchy_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.unregisterFrameSinkHierarchy');
           const result = this.impl.unregisterFrameSinkHierarchy(params.arg_parent_frame_sink_id, params.arg_child_frame_sink_id);
           break;
         }
-        case 11: {
+        case 12: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_AddVideoDetectorObserver_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.addVideoDetectorObserver');
           const result = this.impl.addVideoDetectorObserver(params.arg_observer);
           break;
         }
-        case 12: {
+        case 13: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateVideoCapturer_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createVideoCapturer');
           const result = this.impl.createVideoCapturer(params.arg_receiver, params.arg_capture_version_source);
           break;
         }
-        case 13: {
+        case 14: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_EvictSurfaces_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.evictSurfaces');
           const result = this.impl.evictSurfaces(params.arg_surface_ids);
           break;
         }
-        case 14: {
+        case 15: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_Throttle_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.throttle');
           const result = this.impl.throttle(params.arg_frame_sink_ids, params.arg_interval);
           break;
         }
-        case 15: {
+        case 16: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_StartThrottlingAllFrameSinks_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.startThrottlingAllFrameSinks');
           const result = this.impl.startThrottlingAllFrameSinks(params.arg_interval);
           break;
         }
-        case 16: {
+        case 17: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_StopThrottlingAllFrameSinks_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.stopThrottlingAllFrameSinks');
           const result = this.impl.stopThrottlingAllFrameSinks();
           break;
         }
-        case 17: {
+        case 18: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_RequestCopyOfOutput_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.requestCopyOfOutput');
           const result = this.impl.requestCopyOfOutput(params.arg_surface_id, params.arg_request, params.arg_capture_exact_surface_id, params.arg_timeout);
           break;
         }
-        case 18: {
+        case 19: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_UpdateDebugRendererSettings_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.updateDebugRendererSettings');
           const result = this.impl.updateDebugRendererSettings(params.arg_debug_settings);
           break;
         }
-        case 19: {
+        case 20: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_ClearUnclaimedViewTransitionResources_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.clearUnclaimedViewTransitionResources');
           const result = this.impl.clearUnclaimedViewTransitionResources(params.arg_transition_token);
           break;
         }
-        case 20: {
+        case 21: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_CreateMetricsRecorderForTest_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.createMetricsRecorderForTest');
           const result = this.impl.createMetricsRecorderForTest(params.arg_receiver);
           break;
         }
-        case 21: {
+        case 22: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_EnableFrameSinkManagerTestApi_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.enableFrameSinkManagerTestApi');
           const result = this.impl.enableFrameSinkManagerTestApi(params.arg_receiver);
           break;
         }
-        case 22: {
+        case 23: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_SetupRendererInputRouterDelegateRegistry_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setupRendererInputRouterDelegateRegistry');
           const result = this.impl.setupRendererInputRouterDelegateRegistry(params.arg_receiver);
           break;
         }
-        case 23: {
+        case 24: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_NotifyRendererBlockStateChanged_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.notifyRendererBlockStateChanged');
           const result = this.impl.notifyRendererBlockStateChanged(params.arg_blocked, params.arg_render_input_routers);
           break;
         }
-        case 24: {
+        case 25: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.viz.mojom.FrameSinkManager_RequestInputBack_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.requestInputBack');
@@ -1446,6 +1469,13 @@ mojo.internal.Struct(
     mojo.internal.bindings.viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_ParamsSpec, 'viz.mojom.FrameSinkManager_SetFrameSinkDebugLabel_Params', [
       mojo.internal.StructField('arg_frame_sink_id', 0, 0, mojo.internal.bindings.viz.mojom.FrameSinkIdSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_debug_label', 8, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_ParamsSpec, 'viz.mojom.FrameSinkManager_SetUndrawnFrameThrottleDisabled_Params', [
+      mojo.internal.StructField('arg_frame_sink_id', 0, 0, mojo.internal.bindings.viz.mojom.FrameSinkIdSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_disabled', 8, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
     [[0, 24]]);
 

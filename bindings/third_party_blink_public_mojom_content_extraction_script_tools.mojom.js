@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -171,6 +171,7 @@ mojo.internal.bindings.blink.mojom.ExecuteRemoteScriptToolError = {
   kDataError: 2,
   kOperationError: 3,
   kAbortError: 4,
+  kToolExecutionError: 5,
 };
 
 // Interface: ScriptToolHost

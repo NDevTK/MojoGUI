@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -127,6 +127,8 @@ mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
 mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom || {};
 mojo.internal.bindings.url = mojo.internal.bindings.url || {};
 
+mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec = mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec || { $: {} };
+if (mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec.$.structSpec && mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec.$ = {};
 mojo.internal.bindings.blink.mojom.ModelContextHost = mojo.internal.bindings.blink.mojom.ModelContextHost || {};
 mojo.internal.bindings.blink.mojom.ModelContextHostSpec = mojo.internal.bindings.blink.mojom.ModelContextHostSpec || { $ : {} };
 if (mojo.internal.bindings.blink.mojom.ModelContextHostSpec.$.structSpec && mojo.internal.bindings.blink.mojom.ModelContextHostSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.ModelContextHostSpec.$ = {};
@@ -181,6 +183,9 @@ mojo.internal.bindings.blink.mojom.ModelContext_CancelScriptTool_ParamsSpec = mo
 if (mojo.internal.bindings.blink.mojom.ModelContext_CancelScriptTool_ParamsSpec.$.structSpec && mojo.internal.bindings.blink.mojom.ModelContext_CancelScriptTool_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.blink.mojom.ModelContext_CancelScriptTool_ParamsSpec.$ = {};
 
 // External type stubs (from imports)
+mojo.internal.bindings.blink = mojo.internal.bindings.blink || {};
+mojo.internal.bindings.blink.mojom = mojo.internal.bindings.blink.mojom || {};
+mojo.internal.bindings.blink.mojom.CloneableMessageSpec = mojo.internal.bindings.blink.mojom.CloneableMessageSpec || { $: mojo.internal.OpaqueStruct.$ };
 mojo.internal.bindings.blink = mojo.internal.bindings.blink || {};
 mojo.internal.bindings.blink.mojom = mojo.internal.bindings.blink.mojom || {};
 mojo.internal.bindings.blink.mojom.ContinuationTokenSpec = mojo.internal.bindings.blink.mojom.ContinuationTokenSpec || { $: mojo.internal.OpaqueStruct.$ };
@@ -826,6 +831,14 @@ mojo.internal.bindings.blink.mojom.ModelContextRequest = mojo.internal.bindings.
 
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)
+
+// Struct: ScriptToolRejection
+mojo.internal.Struct(
+    mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec, 'blink.mojom.ScriptToolRejection', [
+      mojo.internal.StructField('arg_message', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_reason', 8, 0, mojo.internal.bindings.blink.mojom.CloneableMessageSpec, null, true, 0, undefined),
+    ],
+    [[0, 24]]);
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.ModelContextHost_BindModelContext_ParamsSpec, 'blink.mojom.ModelContextHost_BindModelContext_Params', [
       mojo.internal.StructField('arg_model_context', 0, 0, mojo.internal.AssociatedInterfaceProxy(mojo.internal.bindings.blink.mojom.ModelContextRemote), null, false, 0, undefined),
@@ -876,8 +889,9 @@ mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.ModelContextHost_ExecuteRemoteScriptTool_ResponseParamsSpec, 'blink.mojom.ModelContextHost_ExecuteRemoteScriptTool_ResponseParams', [
       mojo.internal.StructField('arg_result', 0, 0, mojo.internal.String, null, true, 0, undefined),
       mojo.internal.StructField('arg_error', 8, 0, mojo.internal.bindings.blink.mojom.ExecuteRemoteScriptToolErrorSpec, null, true, 0, undefined),
+      mojo.internal.StructField('arg_rejection', 16, 0, mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec, null, true, 0, undefined),
     ],
-    [[0, 24]]);
+    [[0, 32]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.ModelContextHost_CancelRemoteScriptTool_ParamsSpec, 'blink.mojom.ModelContextHost_CancelRemoteScriptTool_Params', [
@@ -945,8 +959,9 @@ mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.ModelContext_ExecuteScriptTool_ResponseParamsSpec, 'blink.mojom.ModelContext_ExecuteScriptTool_ResponseParams', [
       mojo.internal.StructField('arg_result', 0, 0, mojo.internal.String, null, true, 0, undefined),
       mojo.internal.StructField('arg_error_code', 8, 0, mojo.internal.bindings.blink.mojom.ScriptToolErrorCodeSpec, null, true, 0, undefined),
+      mojo.internal.StructField('arg_rejection', 16, 0, mojo.internal.bindings.blink.mojom.ScriptToolRejectionSpec, null, true, 0, undefined),
     ],
-    [[0, 24]]);
+    [[0, 32]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.blink.mojom.ModelContext_ResumeScriptTool_ParamsSpec, 'blink.mojom.ModelContext_ResumeScriptTool_Params', [

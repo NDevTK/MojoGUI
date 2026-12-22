@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -157,6 +157,7 @@ mojo.internal.bindings.glic.mojom.GlicFeature = {
   kSelectionSmallChip: 24,
   kWakeTransportSession: 25,
   kContextMenu: 26,
+  kActivityHub: 27,
 };
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)

@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -306,6 +306,10 @@ mojo.internal.bindings.settings_search.mojom.SettingId = {
   kFindAndFillWithGemini: 726,
   kManageConnectedApps: 727,
   kPasskeys: 728,
+  kAutofillSettings: 729,
+  kPaymentMethods: 730,
+  kAddresses: 731,
+  kLoyaltyCards: 732,
   kAi: 800,
   kAiModeShareOpenTabs: 801,
   kAiModeNeverShareSites: 802,

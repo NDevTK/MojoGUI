@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -139,6 +139,7 @@ mojo.internal.bindings.metrics.mojom.TriggerEvent = {
   kThreadHung: 6,
   kPeriodicHeapCollection: 7,
   kPeriodicHeapChurnCollection: 8,
+  kPeriodicRefsetCollection: 9,
 };
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)

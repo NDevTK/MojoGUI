@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -190,8 +190,8 @@ mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParserRemote = class
   close() {
     this.proxy.close();
   }
-  parse(arg_raw_html) {
-    return this.$.parse(arg_raw_html);
+  parse(arg_raw_html, arg_separate_safari_reading_list) {
+    return this.$.parse(arg_raw_html, arg_separate_safari_reading_list);
   }
   reencodeFavicons(arg_raw_favicons) {
     return this.$.reencodeFavicons(arg_raw_favicons);
@@ -207,12 +207,12 @@ mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParserRemoteCallHand
     ]);
   }
 
-  parse(arg_raw_html) {
+  parse(arg_raw_html, arg_separate_safari_reading_list) {
     return this.proxy.sendMessage(
       this.ordinals[0],  // ordinal
       mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParser_Parse_ParamsSpec,
       mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParser_Parse_ResponseParamsSpec,
-      [arg_raw_html],
+      [arg_raw_html, arg_separate_safari_reading_list],
       false);
   }
 
@@ -292,7 +292,7 @@ mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParserReceiver = cla
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParser_Parse_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.parse');
-          const result = this.impl.parse(params.arg_raw_html);
+          const result = this.impl.parse(params.arg_raw_html, params.arg_separate_safari_reading_list);
           const expectsResponse = header.expectsResponse || (header.flags & 1);
           if (expectsResponse) {
             Promise.resolve(result).then(response => {
@@ -383,8 +383,9 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParser_Parse_ParamsSpec, 'user_data_importer.mojom.BookmarkHtmlParser_Parse_Params', [
       mojo.internal.StructField('arg_raw_html', 0, 0, mojo.internal.String, null, false, 0, undefined),
+      mojo.internal.StructField('arg_separate_safari_reading_list', 8, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
-    [[0, 16]]);
+    [[0, 24]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.user_data_importer.mojom.BookmarkHtmlParser_Parse_ResponseParamsSpec, 'user_data_importer.mojom.BookmarkHtmlParser_Parse_ResponseParams', [

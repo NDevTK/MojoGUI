@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -300,8 +300,9 @@ mojo.internal.bindings.toolbar_ui_api.mojom.ContextMenuType = {
   kPinnedActionGlicSmartSelection: 37,
   kPinnedActionShowChromeLabs: 38,
   kPinnedActionSidePanelShowGlic: 39,
-  kAppMenu: 40,
-  kGlic: 41,
+  kPinnedActionSidePanelShowTabsFromOtherDevices: 40,
+  kAppMenu: 41,
+  kGlic: 42,
 };
 
 // Enum: SplitTabActiveLocation
@@ -480,7 +481,8 @@ mojo.internal.bindings.toolbar_ui_api.mojom.PinnedToolbarAction = {
   kGlicSmartSelectionToolbar: 29,
   kShowChromeLabs: 30,
   kSidePanelShowGlic: 31,
-  kDivider: 32,
+  kSidePanelShowTabsFromOtherDevices: 32,
+  kDivider: 33,
 };
 
 // Enum: DownloadProgressRingStatus
@@ -924,6 +926,7 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_activated', 4, 3, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_badge_number_$flag', 4, 4, mojo.internal.Bool, false, false, 0, { isPrimary: true, linkedValueFieldName: 'arg_badge_number_$value', originalFieldName: 'arg_badge_number' }),
       mojo.internal.StructField('arg_is_context_menu_visible', 4, 5, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_is_showing_bubble', 4, 6, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_engaged_indicator_style', 8, 0, mojo.internal.bindings.toolbar_ui_api.mojom.PinnedToolbarActionEngagedIndicatorStyleSpec, 0, false, 0, undefined),
       mojo.internal.StructField('arg_badge_number_$value', 12, 0, mojo.internal.Int32, 0, false, 0, { isPrimary: false, linkedValueFieldName: 'arg_badge_number_$flag', originalFieldName: 'arg_badge_number' }),
       mojo.internal.StructField('arg_tooltip', 16, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),

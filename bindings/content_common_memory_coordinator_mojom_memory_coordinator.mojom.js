@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -172,7 +172,7 @@ mojo.internal.bindings.mojo_base.mojom.MemoryLimitSpec = mojo.internal.bindings.
 mojo.internal.bindings.content.mojom.MemoryType = {
   kNativeHeap: 0,
   kV8Heap: 1,
-  kJavaHeap: 2,
+  EnableIf: 1,
 };
 
 // Interface: ChildMemoryCoordinator
@@ -640,13 +640,13 @@ mojo.internal.Struct(
 
 mojo.internal.Struct(
     mojo.internal.bindings.content.mojom.ChildMemoryCoordinator_EnableDiagnosticsReporting_ParamsSpec, 'content.mojom.ChildMemoryCoordinator_EnableDiagnosticsReporting_Params', [
-      mojo.internal.StructField('arg_host', 0, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.content.mojom.MemoryCoordinatorDiagnosticsHostRemote), null, false, 0, undefined),
+      mojo.internal.StructField('arg_host', 0, 0, mojo.internal.AssociatedInterfaceProxy(mojo.internal.bindings.content.mojom.MemoryCoordinatorDiagnosticsHostRemote), null, false, 0, undefined),
     ],
     [[0, 16]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.content.mojom.ChildMemoryConsumerRegistryHost_BindCoordinator_ParamsSpec, 'content.mojom.ChildMemoryConsumerRegistryHost_BindCoordinator_Params', [
-      mojo.internal.StructField('arg_coordinator', 0, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.content.mojom.ChildMemoryCoordinatorRemote), null, false, 0, undefined),
+      mojo.internal.StructField('arg_coordinator', 0, 0, mojo.internal.AssociatedInterfaceProxy(mojo.internal.bindings.content.mojom.ChildMemoryCoordinatorRemote), null, false, 0, undefined),
     ],
     [[0, 16]]);
 

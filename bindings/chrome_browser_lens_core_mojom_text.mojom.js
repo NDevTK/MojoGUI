@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8230.0';
+        const versionStr = window.mojoVersion || '162.0.8232.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -125,11 +125,8 @@
 mojo.internal.bindings.lens.mojom = mojo.internal.bindings.lens.mojom || {};
 mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
 mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom || {};
-mojo.internal.bindings.gfx = mojo.internal.bindings.gfx || {};
-mojo.internal.bindings.skia = mojo.internal.bindings.skia || {};
 
 mojo.internal.bindings.lens.mojom.WritingDirectionSpec = mojo.internal.bindings.lens.mojom.WritingDirectionSpec || { $: mojo.internal.Enum().$ };
-mojo.internal.bindings.lens.mojom.AlignmentSpec = mojo.internal.bindings.lens.mojom.AlignmentSpec || { $: mojo.internal.Enum().$ };
 mojo.internal.bindings.lens.mojom.TextSpec = mojo.internal.bindings.lens.mojom.TextSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.TextSpec.$.structSpec && mojo.internal.bindings.lens.mojom.TextSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.TextSpec.$ = {};
 mojo.internal.bindings.lens.mojom.TextLayoutSpec = mojo.internal.bindings.lens.mojom.TextLayoutSpec || { $: {} };
@@ -138,43 +135,21 @@ mojo.internal.bindings.lens.mojom.WordSpec = mojo.internal.bindings.lens.mojom.W
 if (mojo.internal.bindings.lens.mojom.WordSpec.$.structSpec && mojo.internal.bindings.lens.mojom.WordSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.WordSpec.$ = {};
 mojo.internal.bindings.lens.mojom.LineSpec = mojo.internal.bindings.lens.mojom.LineSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.LineSpec.$.structSpec && mojo.internal.bindings.lens.mojom.LineSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.LineSpec.$ = {};
-mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec = mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec || { $: {} };
-if (mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec.$.structSpec && mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec.$ = {};
-mojo.internal.bindings.lens.mojom.TranslatedLineSpec = mojo.internal.bindings.lens.mojom.TranslatedLineSpec || { $: {} };
-if (mojo.internal.bindings.lens.mojom.TranslatedLineSpec.$.structSpec && mojo.internal.bindings.lens.mojom.TranslatedLineSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.TranslatedLineSpec.$ = {};
-mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec = mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec || { $: {} };
-if (mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec.$.structSpec && mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec.$ = {};
 mojo.internal.bindings.lens.mojom.ParagraphSpec = mojo.internal.bindings.lens.mojom.ParagraphSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.ParagraphSpec.$.structSpec && mojo.internal.bindings.lens.mojom.ParagraphSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.ParagraphSpec.$ = {};
 mojo.internal.bindings.lens.mojom.FormulaMetadataSpec = mojo.internal.bindings.lens.mojom.FormulaMetadataSpec || { $: {} };
 if (mojo.internal.bindings.lens.mojom.FormulaMetadataSpec.$.structSpec && mojo.internal.bindings.lens.mojom.FormulaMetadataSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.lens.mojom.FormulaMetadataSpec.$ = {};
 
 // External type stubs (from imports)
-mojo.internal.bindings.gfx = mojo.internal.bindings.gfx || {};
-mojo.internal.bindings.gfx.mojom = mojo.internal.bindings.gfx.mojom || {};
-mojo.internal.bindings.gfx.mojom.SizeSpec = mojo.internal.bindings.gfx.mojom.SizeSpec || { $: mojo.internal.OpaqueStruct.$ };
 mojo.internal.bindings.lens = mojo.internal.bindings.lens || {};
 mojo.internal.bindings.lens.mojom = mojo.internal.bindings.lens.mojom || {};
 mojo.internal.bindings.lens.mojom.GeometrySpec = mojo.internal.bindings.lens.mojom.GeometrySpec || { $: mojo.internal.OpaqueStruct.$ };
-mojo.internal.bindings.mojo_base = mojo.internal.bindings.mojo_base || {};
-mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom || {};
-mojo.internal.bindings.mojo_base.mojom.BigBufferSpec = mojo.internal.bindings.mojo_base.mojom.BigBufferSpec || { $: mojo.internal.OpaqueStruct.$ };
-mojo.internal.bindings.skia = mojo.internal.bindings.skia || {};
-mojo.internal.bindings.skia.mojom = mojo.internal.bindings.skia.mojom || {};
-mojo.internal.bindings.skia.mojom.SkColorSpec = mojo.internal.bindings.skia.mojom.SkColorSpec || { $: mojo.internal.OpaqueStruct.$ };
 
 // Enum: WritingDirection
 mojo.internal.bindings.lens.mojom.WritingDirection = {
   kLeftToRight: 0,
   kRightToLeft: 1,
   kTopToBottom: 2,
-};
-
-// Enum: Alignment
-mojo.internal.bindings.lens.mojom.Alignment = {
-  kDefaultLeftAlgined: 0,
-  kRightAligned: 1,
-  kCenterAligned: 2,
 };
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)
@@ -213,50 +188,15 @@ mojo.internal.Struct(
     ],
     [[0, 24]]);
 
-// Struct: BackgroundImageData
-mojo.internal.Struct(
-    mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec, 'lens.mojom.BackgroundImageData', [
-      mojo.internal.StructField('arg_background_image', 0, 0, mojo.internal.bindings.mojo_base.mojom.BigBufferSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_image_size', 16, 0, mojo.internal.bindings.gfx.mojom.SizeSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_vertical_padding', 24, 0, mojo.internal.Float, 0, false, 0, undefined),
-      mojo.internal.StructField('arg_horizontal_padding', 28, 0, mojo.internal.Float, 0, false, 0, undefined),
-      mojo.internal.StructField('arg_text_mask', 32, 0, mojo.internal.bindings.mojo_base.mojom.BigBufferSpec, null, false, 0, undefined),
-    ],
-    [[0, 56]]);
-
-// Struct: TranslatedLine
-mojo.internal.Struct(
-    mojo.internal.bindings.lens.mojom.TranslatedLineSpec, 'lens.mojom.TranslatedLine', [
-      mojo.internal.StructField('arg_words', 0, 0, mojo.internal.Array(mojo.internal.bindings.lens.mojom.WordSpec, false), null, false, 0, undefined),
-      mojo.internal.StructField('arg_translation', 8, 0, mojo.internal.String, null, false, 0, undefined),
-      mojo.internal.StructField('arg_text_color', 16, 0, mojo.internal.bindings.skia.mojom.SkColorSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_background_primary_color', 24, 0, mojo.internal.bindings.skia.mojom.SkColorSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_background_image_data', 32, 0, mojo.internal.bindings.lens.mojom.BackgroundImageDataSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_geometry', 40, 0, mojo.internal.bindings.lens.mojom.GeometrySpec, null, true, 0, undefined),
-    ],
-    [[0, 56]]);
-
-// Struct: TranslatedParagraph
-mojo.internal.Struct(
-    mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec, 'lens.mojom.TranslatedParagraph', [
-      mojo.internal.StructField('arg_lines', 0, 0, mojo.internal.Array(mojo.internal.bindings.lens.mojom.TranslatedLineSpec, false), null, false, 0, undefined),
-      mojo.internal.StructField('arg_resized_bitmap_size', 8, 0, mojo.internal.bindings.gfx.mojom.SizeSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_alignment', 16, 0, mojo.internal.bindings.lens.mojom.AlignmentSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_writing_direction', 20, 0, mojo.internal.bindings.lens.mojom.WritingDirectionSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_content_language', 24, 0, mojo.internal.String, null, true, 0, undefined),
-    ],
-    [[0, 40]]);
-
 // Struct: Paragraph
 mojo.internal.Struct(
     mojo.internal.bindings.lens.mojom.ParagraphSpec, 'lens.mojom.Paragraph', [
       mojo.internal.StructField('arg_lines', 0, 0, mojo.internal.Array(mojo.internal.bindings.lens.mojom.LineSpec, false), null, false, 0, undefined),
-      mojo.internal.StructField('arg_translation', 8, 0, mojo.internal.bindings.lens.mojom.TranslatedParagraphSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_geometry', 16, 0, mojo.internal.bindings.lens.mojom.GeometrySpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_writing_direction', 24, 0, mojo.internal.bindings.lens.mojom.WritingDirectionSpec, null, true, 0, undefined),
-      mojo.internal.StructField('arg_content_language', 32, 0, mojo.internal.String, null, true, 0, undefined),
+      mojo.internal.StructField('arg_geometry', 8, 0, mojo.internal.bindings.lens.mojom.GeometrySpec, null, true, 0, undefined),
+      mojo.internal.StructField('arg_writing_direction', 16, 0, mojo.internal.bindings.lens.mojom.WritingDirectionSpec, null, true, 0, undefined),
+      mojo.internal.StructField('arg_content_language', 24, 0, mojo.internal.String, null, true, 0, undefined),
     ],
-    [[0, 48]]);
+    [[0, 40]]);
 
 // Struct: FormulaMetadata
 mojo.internal.Struct(
