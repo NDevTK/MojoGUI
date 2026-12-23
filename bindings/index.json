@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T17:21:08.863625Z",
-  "version": "162.0.8232.0",
+  "generated_at": "2026-12-23T16:58:13.412917Z",
+  "version": "162.0.8234.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -44,6 +44,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -5859,7 +5860,8 @@
         "Stop",
         "Pause",
         "TakeOver",
-        "Resume"
+        "Resume",
+        "FocusTab"
       ],
       "metadata": {
         "usage": {
@@ -8774,7 +8776,8 @@
         "SetAgentHoverDelay",
         "SetAgentTabIndicatorStyle",
         "SetAgentFlyoutContent",
-        "SetAgentShowNotificationCenterButton"
+        "SetAgentShowNotificationCenterButton",
+        "SetAgentShowActuationOverlay"
       ],
       "metadata": {
         "usage": {
@@ -8809,88 +8812,6 @@
         },
         "scope": "context",
         "category": "internal"
-      }
-    },
-    {
-      "name": "PageHandlerFactory",
-      "module": "data_sharing.mojom",
-      "file": "chrome_browser_ui_webui_data_sharing_data_sharing.mojom.js",
-      "methods": [
-        "CreatePageHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "PageHandler",
-      "module": "data_sharing.mojom",
-      "file": "chrome_browser_ui_webui_data_sharing_data_sharing.mojom.js",
-      "methods": [
-        "ShowUI",
-        "CloseUI",
-        "ApiInitComplete",
-        "MakeTabGroupShared",
-        "GetShareLink",
-        "GetTabGroupPreview",
-        "OpenTabGroup",
-        "AboutToUnShareTabGroup",
-        "OnTabGroupUnShareComplete",
-        "OnGroupAction"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: data_sharing.mojom.PageHandlerFactory.CreatePageHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "Page",
-      "module": "data_sharing.mojom",
-      "file": "chrome_browser_ui_webui_data_sharing_data_sharing.mojom.js",
-      "methods": [
-        "OnAccessTokenFetched",
-        "ReadGroups",
-        "ReadGroupWithToken",
-        "DeleteGroup",
-        "LeaveGroup"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kWebPayments",
-          "feature:kWebAppInstallation",
-          "feature:kInstallElement",
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
       }
     },
     {
@@ -10890,7 +10811,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
       }
     },
     {
@@ -10909,7 +10833,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
       }
     },
     {
@@ -12171,6 +12098,7 @@
       "file": "chrome_browser_ui_webui_settings_agents_mojom_agents.mojom.js",
       "methods": [
         "GetAgents",
+        "SetTabAccessAllowed",
         "GetOriginLists",
         "AddAlwaysAllowedOrigin",
         "RemoveAlwaysAllowedOrigin",
@@ -14956,6 +14884,7 @@
         "OnReadingModeHidden",
         "OnTabWillDetach",
         "OnTabMuteStateChange",
+        "OnTabTitleChanged",
         "OnImageDataDownloaded",
         "OnPinStatusReceived",
         "UpdateContent",
@@ -15623,10 +15552,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -22264,7 +22190,6 @@
         "category": "internal",
         "gates": [
           "feature:kPolicyPageMojoMigration",
-          "feature:kTabsFromOtherDevicesSidePanel",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -23086,10 +23011,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -23877,7 +23799,7 @@
         "category": "internal",
         "gates": [
           "feature:kWebLockScreenApi",
-          "feature:kTextDetector",
+          "feature:kPersistentWidgetAPI",
           "feature:kCustomizeChromeWallpaperSearch",
           "feature:kOptimizationGuideModelExecution"
         ]
@@ -24491,7 +24413,6 @@
       "methods": [
         "ScrollFieldIntoView",
         "TriggerFormExtraction",
-        "TriggerFormExtractionWithResponse",
         "ApplyFieldsAction",
         "ApplyFieldAction",
         "ExtractFormWithField",
@@ -27247,43 +27168,6 @@
       }
     },
     {
-      "name": "PageTextConsumer",
-      "module": "optimization_guide.mojom",
-      "file": "components_optimization_guide_content_mojom_page_text_service.mojom.js",
-      "methods": [
-        "OnTextDumpChunk",
-        "OnChunksEnd"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
-      "name": "PageTextService",
-      "module": "optimization_guide.mojom",
-      "file": "components_optimization_guide_content_mojom_page_text_service.mojom.js",
-      "methods": [
-        "RequestPageTextDump"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
-      }
-    },
-    {
       "name": "PageHandlerFactory",
       "module": "optimization_guide_internals.mojom",
       "file": "components_optimization_guide_optimization_guide_internals_webui_optimization_guide_internals.mojom.js",
@@ -27396,8 +27280,7 @@
         "scope": "context",
         "category": "direct",
         "gates": [
-          "feature:kWebLockScreenApi",
-          "feature:kTextDetector"
+          "feature:kWebLockScreenApi"
         ]
       }
     },
@@ -28046,6 +27929,7 @@
         "SetLocalEventMonitorEnabled",
         "SetCursor",
         "EnableImmersiveFullscreen",
+        "UpdateImmersiveFullscreenTabWidget",
         "EnableImmersiveFullscreenWithTransparentTitlebar",
         "DisableImmersiveFullscreen",
         "UpdateToolbarVisibility",
@@ -30098,7 +29982,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kTextDetector",
           "feature:kWebViewMemoryProfilingClient",
           "feature:kWebPayments"
         ]
@@ -30130,7 +30013,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kTextDetector",
           "feature:kWebViewMemoryProfilingClient",
           "feature:kWebPayments"
         ]
@@ -30211,6 +30093,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -30299,6 +30182,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
         ]
@@ -32648,6 +32532,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kAgents",
           "feature:kAgentsPermissionElement",
           "feature:kSurfaceEmbed"
@@ -32676,7 +32561,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -34674,10 +34562,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -35855,6 +35740,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kPersistentWidgetAPI",
           "feature:kLazyBrowserInterfaceBroker",
           "feature:kGlicActorUi",
           "feature:kGlicActorUiOverlay"
@@ -37162,6 +37048,7 @@
         "gates": [
           "feature:kFontAccess",
           "feature:kEnforceGamepadPermissionsPolicy",
+          "feature:kPersistentWidgetAPI",
           "feature:kLazyBrowserInterfaceBroker"
         ]
       }
@@ -37623,7 +37510,10 @@
           "direct": []
         },
         "scope": "context",
-        "category": "associated"
+        "category": "associated",
+        "gates": [
+          "feature:kPersistentWidgetAPI"
+        ]
       }
     },
     {
@@ -41563,8 +41453,7 @@
         "category": "direct",
         "gates": [
           "feature:kComputePressure",
-          "feature:kCrossOriginStorage",
-          "feature:kTextDetector"
+          "feature:kCrossOriginStorage"
         ]
       }
     },
@@ -41585,10 +41474,7 @@
           ]
         },
         "scope": "context",
-        "category": "direct",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "direct"
       }
     },
     {
@@ -41624,10 +41510,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -41691,6 +41574,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kPersistentWidgetAPI",
           "feature:kLazyBrowserInterfaceBroker"
         ]
       }
@@ -41716,6 +41600,7 @@
         "gates": [
           "feature:kTextDetector",
           "feature:kIndigo",
+          "feature:kPersistentWidgetAPI",
           "feature:kLazyBrowserInterfaceBroker",
           "feature:kPolicyPageMojoMigration",
           "feature:kGlicActorUi",
@@ -43347,10 +43232,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -43369,10 +43251,7 @@
           ]
         },
         "scope": "context",
-        "category": "direct",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "direct"
       }
     },
     {
@@ -44287,7 +44166,8 @@
         "gates": [
           "feature:kComputePressure",
           "feature:kCrossOriginStorage",
-          "feature:kFontDataServiceForCSSLocalFonts"
+          "feature:kFontDataServiceForCSSLocalFonts",
+          "feature:kPersistentWidgetAPI"
         ],
         "scrambled": false
       }
@@ -44353,7 +44233,8 @@
         "category": "associated",
         "gates": [
           "feature:kComputePressure",
-          "feature:kCrossOriginStorage"
+          "feature:kCrossOriginStorage",
+          "feature:kPersistentWidgetAPI"
         ],
         "scrambled": false
       }
@@ -44416,6 +44297,9 @@
         },
         "scope": "context",
         "category": "associated",
+        "gates": [
+          "feature:kPersistentWidgetAPI"
+        ],
         "scrambled": false
       }
     },
@@ -44548,7 +44432,8 @@
         "scope": "context",
         "category": "associated",
         "gates": [
-          "feature:kComputePressure"
+          "feature:kComputePressure",
+          "feature:kPersistentWidgetAPI"
         ]
       }
     },
@@ -44569,7 +44454,6 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kPermissionsPolicyForDedicatedWorkers",
           "feature:kLazyBrowserInterfaceBroker",
           "feature:kNtpFooter",
           "feature:kAgents",
@@ -45125,7 +45009,10 @@
           "direct": []
         },
         "scope": "context",
-        "category": "associated"
+        "category": "associated",
+        "gates": [
+          "feature:kPersistentWidgetAPI"
+        ]
       }
     },
     {
@@ -45147,7 +45034,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kPersistentWidgetAPI"
+        ]
       }
     },
     {
@@ -45268,10 +45158,7 @@
           ]
         },
         "scope": "context",
-        "category": "direct",
-        "gates": [
-          "feature:kTextDetector"
-        ]
+        "category": "direct"
       }
     },
     {
@@ -46519,6 +46406,7 @@
         "scope": "context",
         "category": "direct",
         "gates": [
+          "feature:kSubApps",
           "feature:kPaymentLinkDetection",
           "feature:kExtensionDynamicScriptMonitoring"
         ]
@@ -46681,22 +46569,6 @@
         "scope": "context",
         "category": "internal",
         "scrambled": false
-      }
-    },
-    {
-      "name": "NavigationStateKeepAliveHandle",
-      "module": "blink.mojom",
-      "file": "third_party_blink_public_mojom_frame_remote_frame.mojom.js",
-      "methods": [],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: blink.mojom.LocalFrameHost.IssueKeepAliveHandle"
-          ]
-        },
-        "scope": "context",
-        "category": "internal"
       }
     },
     {
@@ -46924,6 +46796,7 @@
         "gates": [
           "feature:kFontAccess",
           "feature:kEnforceGamepadPermissionsPolicy",
+          "feature:kPersistentWidgetAPI",
           "feature:kLazyBrowserInterfaceBroker"
         ],
         "scrambled": false
@@ -48402,6 +48275,23 @@
       }
     },
     {
+      "name": "NavigationStateKeepAliveHandle",
+      "module": "blink.mojom",
+      "file": "third_party_blink_public_mojom_navigation_initiator_navigation_state.mojom.js",
+      "methods": [],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: blink.mojom.LocalFrameHost.IssueKeepAliveHandle"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "scrambled": false
+      }
+    },
+    {
       "name": "NavigationResumeDeferredCommitListener",
       "module": "blink.mojom",
       "file": "third_party_blink_public_mojom_navigation_navigation_params.mojom.js",
@@ -49053,6 +48943,27 @@
           "feature:kInstallElement"
         ],
         "scrambled": false
+      }
+    },
+    {
+      "name": "PersistentWidgetManager",
+      "module": "blink.mojom",
+      "file": "third_party_blink_public_mojom_persistent_widgets_persistent_widgets.mojom.js",
+      "methods": [
+        "GetOrCreatePersistentWidget"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [
+            "Source: Associated Interface (RFH/Navigation)"
+          ],
+          "direct": []
+        },
+        "scope": "context",
+        "category": "associated",
+        "gates": [
+          "feature:kPersistentWidgetAPI"
+        ]
       }
     },
     {
@@ -49776,7 +49687,10 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kTextDetector"
+        ]
       }
     },
     {
@@ -49822,6 +49736,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kTextDetector",
           "feature:kAgents",
           "feature:kAgentsPermissionElement",
           "feature:kSurfaceEmbed"
@@ -50862,6 +50777,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kPersistentWidgetAPI",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpWidgetPlatform",
@@ -51929,11 +51845,32 @@
       }
     },
     {
+      "name": "PageHandlerFactory",
+      "module": "history.mojom",
+      "file": "ui_webui_resources_cr_components_history_history.mojom.js",
+      "methods": [
+        "CreatePageHandler"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: WebUI Binder (Restricted)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
+        ]
+      }
+    },
+    {
       "name": "PageHandler",
       "module": "history.mojom",
       "file": "ui_webui_resources_cr_components_history_history.mojom.js",
       "methods": [
-        "SetPage",
         "QueryHistory",
         "QueryHistoryContinuation",
         "RetryPendingWebHistoryNow",
@@ -51958,7 +51895,7 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Source: WebUI Binder (Restricted)"
+            "Internal Interface: history.mojom.PageHandlerFactory.CreatePageHandler"
           ]
         },
         "scope": "context",
@@ -54063,16 +54000,6 @@
       "module": "side_panel.customize_chrome.mojom",
       "imports": [
         "mojo/public/mojom/base/time.mojom",
-        "url/mojom/url.mojom"
-      ]
-    },
-    {
-      "filename": "chrome_browser_ui_webui_data_sharing_data_sharing.mojom.js",
-      "source": "chrome/browser/ui/webui/data_sharing/data_sharing.mojom",
-      "module": "data_sharing.mojom",
-      "imports": [
-        "components/data_sharing/public/protocol/group_data.mojom",
-        "mojo/public/mojom/base/absl_status.mojom",
         "url/mojom/url.mojom"
       ]
     },
@@ -58096,14 +58023,6 @@
       ]
     },
     {
-      "filename": "components_optimization_guide_content_mojom_page_text_service.mojom.js",
-      "source": "components/optimization_guide/content/mojom/page_text_service.mojom",
-      "module": "optimization_guide.mojom",
-      "imports": [
-        "mojo/public/mojom/base/string16.mojom"
-      ]
-    },
-    {
       "filename": "components_optimization_guide_core_optimization_guide_common.mojom.js",
       "source": "components/optimization_guide/core/optimization_guide_common.mojom",
       "module": "optimization_guide_common.mojom",
@@ -59164,6 +59083,7 @@
         "third_party/blink/public/mojom/loader/resource_load_info.mojom",
         "third_party/blink/public/mojom/loader/url_loader_factory_bundle.mojom",
         "third_party/blink/public/mojom/messaging/transferable_message.mojom",
+        "third_party/blink/public/mojom/navigation/initiator_navigation_state.mojom",
         "third_party/blink/public/mojom/navigation/navigation_params.mojom",
         "third_party/blink/public/mojom/page/page.mojom",
         "third_party/blink/public/mojom/page/prerender_page_param.mojom",
@@ -61279,6 +61199,12 @@
     {
       "filename": "mojo_public_mojom_base_unguessable_token.mojom.js",
       "source": "mojo/public/mojom/base/unguessable_token.mojom",
+      "module": "mojo_base.mojom",
+      "imports": []
+    },
+    {
+      "filename": "mojo_public_mojom_base_utf8_string.mojom.js",
+      "source": "mojo/public/mojom/base/utf8_string.mojom",
       "module": "mojo_base.mojom",
       "imports": []
     },
@@ -65666,18 +65592,6 @@
       "imports": []
     },
     {
-      "filename": "third_party_blink_public_mojom_fenced_frame_fenced_frame_config.mojom.js",
-      "source": "third_party/blink/public/mojom/fenced_frame/fenced_frame_config.mojom",
-      "module": "blink.mojom",
-      "imports": [
-        "services/network/public/mojom/permissions_policy/permissions_policy.mojom",
-        "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom",
-        "ui/gfx/geometry/mojom/geometry.mojom",
-        "url/mojom/url.mojom",
-        "url/mojom/origin.mojom"
-      ]
-    },
-    {
       "filename": "third_party_blink_public_mojom_fetch_fetch_api_request.mojom.js",
       "source": "third_party/blink/public/mojom/fetch/fetch_api_request.mojom",
       "module": "blink.mojom",
@@ -66005,6 +65919,7 @@
         "third_party/blink/public/mojom/messaging/delegated_capability.mojom",
         "third_party/blink/public/mojom/messaging/task_attribution_id.mojom",
         "third_party/blink/public/mojom/messaging/transferable_message.mojom",
+        "third_party/blink/public/mojom/navigation/initiator_navigation_state.mojom",
         "third_party/blink/public/mojom/navigation/navigation_api_history_entry_arrays.mojom",
         "third_party/blink/public/mojom/navigation/navigation_params.mojom",
         "third_party/blink/public/mojom/opengraph/metadata.mojom",
@@ -66030,12 +65945,19 @@
       ]
     },
     {
+      "filename": "third_party_blink_public_mojom_frame_frame_name_digest.mojom.js",
+      "source": "third_party/blink/public/mojom/frame/frame_name_digest.mojom",
+      "module": "blink.mojom",
+      "imports": []
+    },
+    {
       "filename": "third_party_blink_public_mojom_frame_frame_owner_properties.mojom.js",
       "source": "third_party/blink/public/mojom/frame/frame_owner_properties.mojom",
       "module": "blink.mojom",
       "imports": [
         "third_party/blink/public/mojom/scroll/scrollbar_mode.mojom",
         "third_party/blink/public/mojom/frame/color_scheme.mojom",
+        "third_party/blink/public/mojom/frame/frame_name_digest.mojom",
         "third_party/blink/public/mojom/css/preferred_color_scheme.mojom"
       ]
     },
@@ -66153,6 +66075,7 @@
         "third_party/blink/public/mojom/input/scroll_direction.mojom",
         "third_party/blink/public/mojom/loader/referrer.mojom",
         "third_party/blink/public/mojom/messaging/transferable_message.mojom",
+        "third_party/blink/public/mojom/navigation/initiator_navigation_state.mojom",
         "third_party/blink/public/mojom/navigation/navigation_policy.mojom",
         "services/network/public/mojom/permissions_policy/permissions_policy.mojom",
         "third_party/blink/public/mojom/scroll/scroll_into_view_params.mojom",
@@ -66928,6 +66851,14 @@
       "imports": []
     },
     {
+      "filename": "third_party_blink_public_mojom_navigation_initiator_navigation_state.mojom.js",
+      "source": "third_party/blink/public/mojom/navigation/initiator_navigation_state.mojom",
+      "module": "blink.mojom",
+      "imports": [
+        "third_party/blink/public/mojom/tokens/tokens.mojom"
+      ]
+    },
+    {
       "filename": "third_party_blink_public_mojom_navigation_navigation_api_history_entry_arrays.mojom.js",
       "source": "third_party/blink/public/mojom/navigation/navigation_api_history_entry_arrays.mojom",
       "module": "blink.mojom",
@@ -66957,7 +66888,6 @@
         "services/network/public/mojom/web_sandbox_flags.mojom",
         "services/viz/public/mojom/compositing/local_surface_id.mojom",
         "third_party/blink/public/mojom/back_forward_cache_not_restored_reasons.mojom",
-        "third_party/blink/public/mojom/fenced_frame/fenced_frame_config.mojom",
         "third_party/blink/public/mojom/fetch/fetch_api_request.mojom",
         "third_party/blink/public/mojom/frame/agent_cluster_key.mojom",
         "third_party/blink/public/mojom/frame/frame_policy.mojom",
@@ -67294,6 +67224,17 @@
       "source": "third_party/blink/public/mojom/persistent_renderer_prefs.mojom",
       "module": "blink.mojom",
       "imports": []
+    },
+    {
+      "filename": "third_party_blink_public_mojom_persistent_widgets_persistent_widgets.mojom.js",
+      "source": "third_party/blink/public/mojom/persistent_widgets/persistent_widgets.mojom",
+      "module": "blink.mojom",
+      "imports": [
+        "mojo/public/mojom/base/unguessable_token.mojom",
+        "third_party/blink/public/mojom/frame/remote_frame.mojom",
+        "third_party/blink/public/mojom/tokens/tokens.mojom",
+        "url/mojom/url.mojom"
+      ]
     },
     {
       "filename": "third_party_blink_public_mojom_picture_in_picture_picture_in_picture.mojom.js",
