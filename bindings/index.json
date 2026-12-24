@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T16:58:13.412917Z",
-  "version": "162.0.8234.0",
+  "generated_at": "2026-12-24T16:56:57.771162Z",
+  "version": "162.0.8236.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -253,7 +253,8 @@
         "StopPresentingStudentScreen",
         "PresentOwnScreen",
         "StopPresentingOwnScreen",
-        "GetGeminiStatus"
+        "GetGeminiStatus",
+        "SwitchToTab"
       ],
       "metadata": {
         "usage": {
@@ -3782,7 +3783,6 @@
         "OnContextUpdated",
         "SetExpandButtonEnabled",
         "SetThreadTitle",
-        "OnSidePanelStateChanged",
         "SetProfileAvatarUrl",
         "SetAccountInfo",
         "SetSignedInAccountCount",
@@ -5418,7 +5418,9 @@
       "module": "ntp.open_windows.mojom",
       "file": "chrome_browser_new_tab_page_modules_widget_platform_widgets_open_windows_open_windows.mojom.js",
       "methods": [
-        "OpenNewWindow"
+        "ActivateWindow",
+        "OpenNewWindow",
+        "UpdateOpenWindows"
       ],
       "metadata": {
         "usage": {
@@ -5430,6 +5432,39 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kNtpNextFeatures",
+          "feature:kNtpMostRelevantTabResumptionModule",
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabResumptionParam",
+          "feature:kNtpCalendarModule",
+          "feature:kNtpWidgetPlatformCalendarParam",
+          "feature:kNtpWidgetPlatformOpenWindowsParam",
+          "feature:kNtpRecentlyClosedWidgetParam",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
+        ]
+      }
+    },
+    {
+      "name": "Page",
+      "module": "ntp.open_windows.mojom",
+      "file": "chrome_browser_new_tab_page_modules_widget_platform_widgets_open_windows_open_windows.mojom.js",
+      "methods": [
+        "SetOpenWindows"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
           "feature:kNtpNextFeatures",
           "feature:kNtpMostRelevantTabResumptionModule",
           "feature:kNtpWidgetPlatform",
@@ -5927,7 +5962,8 @@
       "module": "actor_task_side_panel.mojom",
       "file": "chrome_browser_ui_webui_actor_task_side_panel_actor_task_side_panel.mojom.js",
       "methods": [
-        "ShowUI"
+        "ShowUI",
+        "CloseUI"
       ],
       "metadata": {
         "usage": {
@@ -65231,7 +65267,6 @@
       "source": "third_party/blink/public/mojom/content_extraction/ai_page_content.mojom",
       "module": "blink.mojom",
       "imports": [
-        "third_party/blink/public/mojom/content_extraction/script_tools.mojom",
         "third_party/blink/public/mojom/forms/form_control_type.mojom",
         "third_party/blink/public/mojom/tokens/tokens.mojom",
         "ui/accessibility/ax_enums.mojom",
