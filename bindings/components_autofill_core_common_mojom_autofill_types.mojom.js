@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8236.0';
+        const versionStr = window.mojoVersion || '162.0.8238.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -677,6 +677,7 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_host_form_id', 24, 0, mojo.internal.bindings.autofill.mojom.FormRendererIdSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_is_autofilled', 32, 0, mojo.internal.Bool, false, false, 0, undefined),
       mojo.internal.StructField('arg_force_override', 32, 1, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_is_sensitive', 32, 2, mojo.internal.Bool, false, false, 0, undefined),
     ],
     [[0, 48]]);
 

@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8236.0';
+        const versionStr = window.mojoVersion || '162.0.8238.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -361,8 +361,8 @@ mojo.internal.bindings.autofill.mojom.AutofillAgentRemote = class {
   applyFieldsAction(arg_action_type, arg_action_persistence, arg_fields, arg_fill_id, arg_supports_refill) {
     return this.$.applyFieldsAction(arg_action_type, arg_action_persistence, arg_fields, arg_fill_id, arg_supports_refill);
   }
-  applyFieldAction(arg_action_type, arg_action_persistence, arg_field, arg_value) {
-    return this.$.applyFieldAction(arg_action_type, arg_action_persistence, arg_field, arg_value);
+  applyFieldAction(arg_action_type, arg_action_persistence, arg_field, arg_value, arg_is_sensitive) {
+    return this.$.applyFieldAction(arg_action_type, arg_action_persistence, arg_field, arg_value, arg_is_sensitive);
   }
   extractFormWithField(arg_field_id) {
     return this.$.extractFormWithField(arg_field_id);
@@ -460,12 +460,12 @@ mojo.internal.bindings.autofill.mojom.AutofillAgentRemoteCallHandler = class {
       false);
   }
 
-  applyFieldAction(arg_action_type, arg_action_persistence, arg_field, arg_value) {
+  applyFieldAction(arg_action_type, arg_action_persistence, arg_field, arg_value, arg_is_sensitive) {
     return this.proxy.sendMessage(
       this.ordinals[3],  // ordinal
       mojo.internal.bindings.autofill.mojom.AutofillAgent_ApplyFieldAction_ParamsSpec,
       null,
-      [arg_action_type, arg_action_persistence, arg_field, arg_value],
+      [arg_action_type, arg_action_persistence, arg_field, arg_value, arg_is_sensitive],
       false);
   }
 
@@ -710,7 +710,7 @@ mojo.internal.bindings.autofill.mojom.AutofillAgentReceiver = class {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.autofill.mojom.AutofillAgent_ApplyFieldAction_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.applyFieldAction');
-          const result = this.impl.applyFieldAction(params.arg_action_type, params.arg_action_persistence, params.arg_field, params.arg_value);
+          const result = this.impl.applyFieldAction(params.arg_action_type, params.arg_action_persistence, params.arg_field, params.arg_value, params.arg_is_sensitive);
           break;
         }
         case 4: {
@@ -1835,8 +1835,9 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_action_persistence', 4, 0, mojo.internal.bindings.autofill.mojom.ActionPersistenceSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_field', 8, 0, mojo.internal.bindings.autofill.mojom.FieldRendererIdSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_value', 16, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_is_sensitive', 24, 0, mojo.internal.Bool, false, false, 0, undefined),
     ],
-    [[0, 32]]);
+    [[0, 40]]);
 
 mojo.internal.Struct(
     mojo.internal.bindings.autofill.mojom.AutofillAgent_ExtractFormWithField_ParamsSpec, 'autofill.mojom.AutofillAgent_ExtractFormWithField_Params', [
