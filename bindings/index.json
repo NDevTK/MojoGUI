@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T16:59:56.988205Z",
-  "version": "162.0.8238.0",
+  "generated_at": "2026-12-26T16:00:30.414824Z",
+  "version": "162.0.8240.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
