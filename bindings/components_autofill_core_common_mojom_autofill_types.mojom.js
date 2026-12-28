@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8242.0';
+        const versionStr = window.mojoVersion || '162.0.8245.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -154,6 +154,10 @@ mojo.internal.bindings.autofill.mojom.FieldRendererIdSpec = mojo.internal.bindin
 if (mojo.internal.bindings.autofill.mojom.FieldRendererIdSpec.$.structSpec && mojo.internal.bindings.autofill.mojom.FieldRendererIdSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.autofill.mojom.FieldRendererIdSpec.$ = {};
 mojo.internal.bindings.autofill.mojom.FillIdSpec = mojo.internal.bindings.autofill.mojom.FillIdSpec || { $: {} };
 if (mojo.internal.bindings.autofill.mojom.FillIdSpec.$.structSpec && mojo.internal.bindings.autofill.mojom.FillIdSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.autofill.mojom.FillIdSpec.$ = {};
+mojo.internal.bindings.autofill.mojom.ValidatedStringSpec = mojo.internal.bindings.autofill.mojom.ValidatedStringSpec || { $: {} };
+if (mojo.internal.bindings.autofill.mojom.ValidatedStringSpec.$.structSpec && mojo.internal.bindings.autofill.mojom.ValidatedStringSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.autofill.mojom.ValidatedStringSpec.$ = {};
+mojo.internal.bindings.autofill.mojom.ValidatedString16Spec = mojo.internal.bindings.autofill.mojom.ValidatedString16Spec || { $: {} };
+if (mojo.internal.bindings.autofill.mojom.ValidatedString16Spec.$.structSpec && mojo.internal.bindings.autofill.mojom.ValidatedString16Spec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.autofill.mojom.ValidatedString16Spec.$ = {};
 mojo.internal.bindings.autofill.mojom.SelectOptionSpec = mojo.internal.bindings.autofill.mojom.SelectOptionSpec || { $: {} };
 if (mojo.internal.bindings.autofill.mojom.SelectOptionSpec.$.structSpec && mojo.internal.bindings.autofill.mojom.SelectOptionSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.autofill.mojom.SelectOptionSpec.$ = {};
 mojo.internal.bindings.autofill.mojom.AutocompleteParsingResultSpec = mojo.internal.bindings.autofill.mojom.AutocompleteParsingResultSpec || { $: {} };
@@ -602,6 +606,20 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.autofill.mojom.FillIdSpec, 'autofill.mojom.FillId', [
       mojo.internal.StructField('arg_id', 0, 0, mojo.internal.bindings.mojo_base.mojom.UnguessableTokenSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+// Struct: ValidatedString
+mojo.internal.Struct(
+    mojo.internal.bindings.autofill.mojom.ValidatedStringSpec, 'autofill.mojom.ValidatedString', [
+      mojo.internal.StructField('arg_str', 0, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+// Struct: ValidatedString16
+mojo.internal.Struct(
+    mojo.internal.bindings.autofill.mojom.ValidatedString16Spec, 'autofill.mojom.ValidatedString16', [
+      mojo.internal.StructField('arg_str', 0, 0, mojo.internal.bindings.mojo_base.mojom.String16Spec, null, false, 0, undefined),
     ],
     [[0, 16]]);
 
