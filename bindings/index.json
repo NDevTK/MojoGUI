@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T20:30:03.493099Z",
-  "version": "162.0.8245.0",
+  "generated_at": "2026-12-29T17:39:59.328718Z",
+  "version": "162.0.8246.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -3459,7 +3459,6 @@
         "IsPendingErrorPage",
         "IsEmbeddedPageErrorDocument",
         "SetThreadTitle",
-        "IsShownInTab",
         "OpenOnboardingHelpUi",
         "OpenAskGHelpUi",
         "OnWebviewMessage",
@@ -3496,7 +3495,6 @@
       "methods": [
         "SetThreadTitle",
         "SetTaskDetails",
-        "OnSidePanelStateChanged",
         "FocusComposebox",
         "PostAimMessage",
         "OnHandshakeComplete",
@@ -3744,7 +3742,6 @@
         "OpenLogOutFlow",
         "OpenFeedbackUi",
         "OpenDogfoodFeedback",
-        "MoveTaskUiToNewTab",
         "ShowThreadHistory",
         "OnTabClickedFromSourcesMenu",
         "OnFileClickedFromSourcesMenu",
@@ -3781,7 +3778,6 @@
         "OnPinButtonEligibilityChanged",
         "OnAiPageStatusChanged",
         "OnContextUpdated",
-        "SetExpandButtonEnabled",
         "SetThreadTitle",
         "SetProfileAvatarUrl",
         "SetAccountInfo",
@@ -4845,6 +4841,7 @@
       "file": "chrome_browser_lens_core_mojom_lens.mojom.js",
       "methods": [
         "ActivityRequestedByOverlay",
+        "AskAboutThisPageRequestedByOverlay",
         "CloseRequestedByOverlayCloseButton",
         "CloseRequestedByOverlayBackgroundClick",
         "NotifyOverlayInitialized",
@@ -5983,6 +5980,33 @@
       }
     },
     {
+      "name": "Page",
+      "module": "actor_task_side_panel.mojom",
+      "file": "chrome_browser_ui_webui_actor_task_side_panel_actor_task_side_panel.mojom.js",
+      "methods": [
+        "OnSelectedTaskChanged"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
+      }
+    },
+    {
       "name": "PageHandlerFactory",
       "module": "agent_permission_prompt.mojom",
       "file": "chrome_browser_ui_webui_agent_permission_prompt_agent_permission_prompt.mojom.js",
@@ -6090,6 +6114,35 @@
       }
     },
     {
+      "name": "Page",
+      "module": "agents_flyout.mojom",
+      "file": "chrome_browser_ui_webui_agents_flyout_agents_flyout.mojom.js",
+      "methods": [
+        "OnAgentsChanged"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+          ]
+        },
+        "scope": "context",
+        "category": "internal",
+        "gates": [
+          "feature:kWebPayments",
+          "feature:kWebAppInstallation",
+          "feature:kInstallElement",
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpFooter",
+          "feature:kAgents",
+          "feature:kAgentsPermissionElement",
+          "feature:kActorTaskUi"
+        ]
+      }
+    },
+    {
       "name": "PageHandler",
       "module": "agents_flyout.mojom",
       "file": "chrome_browser_ui_webui_agents_flyout_agents_flyout.mojom.js",
@@ -6099,7 +6152,8 @@
         "NewConversation",
         "ChatAboutTab",
         "OpenConversation",
-        "OpenShortcut"
+        "OpenShortcut",
+        "ClickNotification"
       ],
       "metadata": {
         "usage": {
