@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T17:39:59.328718Z",
-  "version": "162.0.8246.0",
+  "generated_at": "2026-12-30T17:25:13.568798Z",
+  "version": "162.0.8248.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -254,7 +254,8 @@
         "PresentOwnScreen",
         "StopPresentingOwnScreen",
         "GetGeminiStatus",
-        "SwitchToTab"
+        "SwitchToTab",
+        "CloseAppWindow"
       ],
       "metadata": {
         "usage": {
@@ -3466,7 +3467,6 @@
         "OnboardingTooltipDismissed",
         "AskGTooltipDismissed",
         "OnContextMenuOpened",
-        "NotifySmartTabSharingTryItIphResult",
         "NotifySmartTabSharingDefaultOnIphResult",
         "RegisterWindow",
         "CloseWindow"
@@ -3498,7 +3498,6 @@
         "FocusComposebox",
         "PostAimMessage",
         "OnHandshakeComplete",
-        "SetOAuthToken",
         "OnCookieSyncCompleted",
         "HideInput",
         "RestoreInput",
@@ -3516,7 +3515,6 @@
         "LockInput",
         "UnlockInput",
         "TurnOnSmartTabSharing",
-        "ShowSmartTabSharingTryItIph",
         "ShowSmartTabSharingDefaultOnIph",
         "OnWindowClosed",
         "ResetForNewThread"
@@ -4580,7 +4578,11 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
       }
     },
     {
@@ -4611,7 +4613,11 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
       }
     },
     {
@@ -4635,7 +4641,11 @@
           ]
         },
         "scope": "context",
-        "category": "internal"
+        "category": "internal",
+        "gates": [
+          "feature:kActorTaskUi",
+          "feature:kTabsFromOtherDevicesSidePanel"
+        ]
       }
     },
     {
@@ -4961,90 +4971,6 @@
         "gates": [
           "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
-        ]
-      }
-    },
-    {
-      "name": "LensSidePanelPageHandlerFactory",
-      "module": "lens.mojom",
-      "file": "chrome_browser_lens_core_mojom_lens_side_panel.mojom.js",
-      "methods": [
-        "CreateSidePanelPageHandler"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Source: WebUI Binder (Restricted)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "LensSidePanelPageHandler",
-      "module": "lens.mojom",
-      "file": "chrome_browser_lens_core_mojom_lens_side_panel.mojom.js",
-      "methods": [
-        "PopAndLoadQueryFromHistory",
-        "GetIsContextualSearchbox",
-        "OnScrollToMessage",
-        "RequestSendFeedback",
-        "OnAimMessage",
-        "OnImageQueryWithEmptyText"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: lens.mojom.LensSidePanelPageHandlerFactory.CreateSidePanelPageHandler"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
-      }
-    },
-    {
-      "name": "LensSidePanelPage",
-      "module": "lens.mojom",
-      "file": "chrome_browser_lens_core_mojom_lens_side_panel.mojom.js",
-      "methods": [
-        "LoadResultsInFrame",
-        "SetIsLoadingResults",
-        "SetPageContentUploadProgress",
-        "SetBackArrowVisible",
-        "SetShowErrorPage",
-        "SuppressGhostLoader",
-        "PageContentTypeChanged",
-        "ShowToast",
-        "SendClientMessageToAim",
-        "AimHandshakeReceived",
-        "AimResultsChanged",
-        "FocusResultsFrame",
-        "SetIsOverlayShowing",
-        "FocusSearchbox"
-      ],
-      "metadata": {
-        "usage": {
-          "associated": [],
-          "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
-          ]
-        },
-        "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -5893,7 +5819,8 @@
         "Pause",
         "TakeOver",
         "Resume",
-        "FocusTab"
+        "FocusTab",
+        "AnswerUserRequest"
       ],
       "metadata": {
         "usage": {
@@ -9292,7 +9219,8 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -9318,7 +9246,8 @@
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -9340,7 +9269,8 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
     },
@@ -10903,6 +10833,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
@@ -10925,6 +10856,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
+          "feature:kActorTaskUi",
           "feature:kTabsFromOtherDevicesSidePanel"
         ]
       }
@@ -11398,7 +11330,8 @@
         "ClearAutocompleteMatches",
         "ClearPopup",
         "SetDefaultSearchProvider",
-        "FocusSearchWithDefaultSearchEngineKeywordMode"
+        "FocusSearchWithDefaultSearchEngineKeywordMode",
+        "SetScreenOrigin"
       ],
       "metadata": {
         "usage": {
@@ -11930,7 +11863,8 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpTabGroupsModule"
         ]
       }
     },
@@ -11982,7 +11916,8 @@
         "category": "internal",
         "gates": [
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpTabGroupsModule"
         ]
       }
     },
@@ -12008,7 +11943,8 @@
           "feature:kWebAppInstallation",
           "feature:kInstallElement",
           "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
+          "feature:kGlicActorUiOverlay",
+          "feature:kNtpTabGroupsModule"
         ]
       }
     },
@@ -12189,6 +12125,7 @@
       "methods": [
         "GetAgents",
         "SetTabAccessAllowed",
+        "SetAgentPinned",
         "GetOriginLists",
         "AddAlwaysAllowedOrigin",
         "RemoveAlwaysAllowedOrigin",
@@ -36156,8 +36093,7 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kEnforceGamepadPermissionsPolicy",
-          "feature:kWebMachineLearningNeuralNetwork"
+          "feature:kEnforceGamepadPermissionsPolicy"
         ]
       }
     },
@@ -44789,8 +44725,7 @@
         "scope": "context",
         "category": "direct",
         "gates": [
-          "feature:kEnforceGamepadPermissionsPolicy",
-          "feature:kWebMachineLearningNeuralNetwork"
+          "feature:kEnforceGamepadPermissionsPolicy"
         ],
         "scrambled": false
       }
@@ -46911,6 +46846,24 @@
         "gates": [
           "feature:kFontDataServiceForCSSLocalFonts"
         ]
+      }
+    },
+    {
+      "name": "GpuApiAccessController",
+      "module": "blink.mojom",
+      "file": "third_party_blink_public_mojom_gpu_gpu.mojom.js",
+      "methods": [
+        "RequestWebGpuAccess"
+      ],
+      "metadata": {
+        "usage": {
+          "associated": [],
+          "direct": [
+            "Source: BrowserInterfaceBroker (Global Broker)"
+          ]
+        },
+        "scope": "context",
+        "category": "direct"
       }
     },
     {
@@ -51671,7 +51624,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam"
         ]
       }
     },
@@ -51694,7 +51648,8 @@
         "category": "internal",
         "gates": [
           "feature:kNtpTabGroupsModule",
-          "feature:kNtpWidgetPlatform"
+          "feature:kNtpWidgetPlatform",
+          "feature:kNtpWidgetPlatformTabGroupsParam"
         ]
       }
     },
@@ -51783,6 +51738,7 @@
           "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -51837,6 +51793,7 @@
           "feature:kNtpWidgetPlatformTabGroupsParam",
           "feature:kNtpWidgetPlatformChromeShortcutsParam",
           "feature:kLaunchpad",
+          "feature:kNtpWidgetPlatformLaunchpadParam",
           "feature:kApiGlicPrivateTabSharing"
         ]
       }
@@ -52338,7 +52295,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformTabGroupsParam"
+          "feature:kNtpWidgetPlatformTabGroupsParam",
+          "feature:kNtpWidgetPlatformChromeShortcutsParam"
         ]
       }
     },
@@ -52367,7 +52325,8 @@
         "gates": [
           "feature:kNtpTabGroupsModule",
           "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformTabGroupsParam"
+          "feature:kNtpWidgetPlatformTabGroupsParam",
+          "feature:kNtpWidgetPlatformChromeShortcutsParam"
         ]
       }
     },
@@ -53515,15 +53474,6 @@
       "source": "chrome/browser/lens/core/mojom/lens_ghost_loader.mojom",
       "module": "lens.mojom",
       "imports": []
-    },
-    {
-      "filename": "chrome_browser_lens_core_mojom_lens_side_panel.mojom.js",
-      "source": "chrome/browser/lens/core/mojom/lens_side_panel.mojom",
-      "module": "lens.mojom",
-      "imports": [
-        "chrome/browser/lens/core/mojom/page_content_type.mojom",
-        "url/mojom/url.mojom"
-      ]
     },
     {
       "filename": "chrome_browser_lens_core_mojom_overlay_object.mojom.js",
