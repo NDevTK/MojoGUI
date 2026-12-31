@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8248.0';
+        const versionStr = window.mojoVersion || '162.0.8250.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -654,11 +654,6 @@ mojo.internal.Union(
       'arg_tool_response': {
         'ordinal': 4,
         'type': mojo.internal.bindings.mojo_base.mojom.DictionaryValueSpec,
-        'nullable': false,
-      },
-      'arg_thought': {
-        'ordinal': 5,
-        'type': mojo.internal.String,
         'nullable': false,
       },
     });

@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8248.0';
+        const versionStr = window.mojoVersion || '162.0.8250.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -147,6 +147,8 @@ mojo.internal.bindings.extensions.mojom.LocalFrame_AppWindowClosed_ParamsSpec = 
 if (mojo.internal.bindings.extensions.mojom.LocalFrame_AppWindowClosed_ParamsSpec.$.structSpec && mojo.internal.bindings.extensions.mojom.LocalFrame_AppWindowClosed_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.extensions.mojom.LocalFrame_AppWindowClosed_ParamsSpec.$ = {};
 mojo.internal.bindings.extensions.mojom.LocalFrame_NotifyRenderViewType_ParamsSpec = mojo.internal.bindings.extensions.mojom.LocalFrame_NotifyRenderViewType_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.extensions.mojom.LocalFrame_NotifyRenderViewType_ParamsSpec.$.structSpec && mojo.internal.bindings.extensions.mojom.LocalFrame_NotifyRenderViewType_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.extensions.mojom.LocalFrame_NotifyRenderViewType_ParamsSpec.$ = {};
+mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec = mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec || { $: {} };
+if (mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec.$.structSpec && mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec.$ = {};
 mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec = mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec || { $: {} };
 if (mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec.$.structSpec && mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec.$ = {};
 mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteCode_ParamsSpec = mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteCode_ParamsSpec || { $: {} };
@@ -320,6 +322,9 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemote = class {
   notifyRenderViewType(arg_view_type) {
     return this.$.notifyRenderViewType(arg_view_type);
   }
+  setAgentPageExtensionId(arg_extension_id) {
+    return this.$.setAgentPageExtensionId(arg_extension_id);
+  }
   messageInvoke(arg_extension_id, arg_module_name, arg_function_name, arg_args) {
     return this.$.messageInvoke(arg_extension_id, arg_module_name, arg_function_name, arg_args);
   }
@@ -341,6 +346,7 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemoteCallHandler = class {
   constructor(proxy) {
     this.proxy = proxy;
     this.ordinals = window.mojoScrambler.getOrdinals('extensions.mojom.LocalFrame', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -399,9 +405,18 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemoteCallHandler = class {
       false);
   }
 
-  messageInvoke(arg_extension_id, arg_module_name, arg_function_name, arg_args) {
+  setAgentPageExtensionId(arg_extension_id) {
     return this.proxy.sendMessage(
       this.ordinals[5],  // ordinal
+      mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec,
+      null,
+      [arg_extension_id],
+      false);
+  }
+
+  messageInvoke(arg_extension_id, arg_module_name, arg_function_name, arg_args) {
+    return this.proxy.sendMessage(
+      this.ordinals[6],  // ordinal
       mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec,
       null,
       [arg_extension_id, arg_module_name, arg_function_name, arg_args],
@@ -410,7 +425,7 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemoteCallHandler = class {
 
   executeCode(arg_param) {
     return this.proxy.sendMessage(
-      this.ordinals[6],  // ordinal
+      this.ordinals[7],  // ordinal
       mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteCode_ParamsSpec,
       mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteCode_ResponseParamsSpec,
       [arg_param],
@@ -419,7 +434,7 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemoteCallHandler = class {
 
   executeDeclarativeScript(arg_tab_id, arg_extension_id, arg_script_id, arg_url) {
     return this.proxy.sendMessage(
-      this.ordinals[7],  // ordinal
+      this.ordinals[8],  // ordinal
       mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteDeclarativeScript_ParamsSpec,
       null,
       [arg_tab_id, arg_extension_id, arg_script_id, arg_url],
@@ -428,7 +443,7 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemoteCallHandler = class {
 
   updateBrowserWindowId(arg_window_id) {
     return this.proxy.sendMessage(
-      this.ordinals[8],  // ordinal
+      this.ordinals[9],  // ordinal
       mojo.internal.bindings.extensions.mojom.LocalFrame_UpdateBrowserWindowId_ParamsSpec,
       null,
       [arg_window_id],
@@ -437,7 +452,7 @@ mojo.internal.bindings.extensions.mojom.LocalFrameRemoteCallHandler = class {
 
   dispatchOnConnect(arg_port_id, arg_channel_type, arg_channel_name, arg_tab_info, arg_external_connection_info, arg_port, arg_port_host) {
     return this.proxy.sendMessage(
-      this.ordinals[9],  // ordinal
+      this.ordinals[10],  // ordinal
       mojo.internal.bindings.extensions.mojom.LocalFrame_DispatchOnConnect_ParamsSpec,
       mojo.internal.bindings.extensions.mojom.LocalFrame_DispatchOnConnect_ResponseParamsSpec,
       [arg_port_id, arg_channel_type, arg_channel_name, arg_tab_info, arg_external_connection_info, arg_port, arg_port_host],
@@ -462,6 +477,7 @@ mojo.internal.bindings.extensions.mojom.LocalFrameReceiver = class {
     this.endpoint = null;
     this.ordinalMap = new Map();
     const ordinals = window.mojoScrambler.getOrdinals('extensions.mojom.LocalFrame', [
+      { explicit: null },
       { explicit: null },
       { explicit: null },
       { explicit: null },
@@ -552,12 +568,19 @@ mojo.internal.bindings.extensions.mojom.LocalFrameReceiver = class {
         }
         case 5: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
+          const params = decoder.decodeStructInline(mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec.$.structSpec);
+          console.log('[GeneratedReceiver] Calling impl.setAgentPageExtensionId');
+          const result = this.impl.setAgentPageExtensionId(params.arg_extension_id);
+          break;
+        }
+        case 6: {
+          const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.extensions.mojom.LocalFrame_MessageInvoke_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.messageInvoke');
           const result = this.impl.messageInvoke(params.arg_extension_id, params.arg_module_name, params.arg_function_name, params.arg_args);
           break;
         }
-        case 6: {
+        case 7: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteCode_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.executeCode');
@@ -574,21 +597,21 @@ mojo.internal.bindings.extensions.mojom.LocalFrameReceiver = class {
           }
           break;
         }
-        case 7: {
+        case 8: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.extensions.mojom.LocalFrame_ExecuteDeclarativeScript_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.executeDeclarativeScript');
           const result = this.impl.executeDeclarativeScript(params.arg_tab_id, params.arg_extension_id, params.arg_script_id, params.arg_url);
           break;
         }
-        case 8: {
+        case 9: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.extensions.mojom.LocalFrame_UpdateBrowserWindowId_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.updateBrowserWindowId');
           const result = this.impl.updateBrowserWindowId(params.arg_window_id);
           break;
         }
-        case 9: {
+        case 10: {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.extensions.mojom.LocalFrame_DispatchOnConnect_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.dispatchOnConnect');
@@ -1097,6 +1120,12 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.extensions.mojom.LocalFrame_NotifyRenderViewType_ParamsSpec, 'extensions.mojom.LocalFrame_NotifyRenderViewType_Params', [
       mojo.internal.StructField('arg_view_type', 0, 0, mojo.internal.bindings.extensions.mojom.ViewTypeSpec, null, false, 0, undefined),
+    ],
+    [[0, 16]]);
+
+mojo.internal.Struct(
+    mojo.internal.bindings.extensions.mojom.LocalFrame_SetAgentPageExtensionId_ParamsSpec, 'extensions.mojom.LocalFrame_SetAgentPageExtensionId_Params', [
+      mojo.internal.StructField('arg_extension_id', 0, 0, mojo.internal.bindings.extensions.mojom.ExtensionIdSpec, null, true, 0, undefined),
     ],
     [[0, 16]]);
 

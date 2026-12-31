@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8248.0';
+        const versionStr = window.mojoVersion || '162.0.8250.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -129,6 +129,8 @@ mojo.internal.bindings.mojo_base.mojom = mojo.internal.bindings.mojo_base.mojom 
 
 mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec = mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec || { $: {} };
 if (mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec.$.structSpec && mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec.$ = {};
+mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec = mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec || { $: {} };
+if (mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec.$.structSpec && mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec.$ = {};
 mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactory = mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactory || {};
 mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactorySpec = mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactorySpec || { $ : {} };
 if (mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactorySpec.$.structSpec && mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactorySpec.$.structSpec.name === 'OpaqueStruct') mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactorySpec.$ = {};
@@ -494,8 +496,8 @@ mojo.internal.bindings.ntp.open_windows.mojom.PageRemote = class {
   close() {
     this.proxy.close();
   }
-  setOpenWindows(arg_windows) {
-    return this.$.setOpenWindows(arg_windows);
+  setOpenWindows(arg_details) {
+    return this.$.setOpenWindows(arg_details);
   }
 };
 
@@ -507,12 +509,12 @@ mojo.internal.bindings.ntp.open_windows.mojom.PageRemoteCallHandler = class {
     ]);
   }
 
-  setOpenWindows(arg_windows) {
+  setOpenWindows(arg_details) {
     return this.proxy.sendMessage(
       this.ordinals[0],  // ordinal
       mojo.internal.bindings.ntp.open_windows.mojom.Page_SetOpenWindows_ParamsSpec,
       null,
-      [arg_windows],
+      [arg_details],
       false);
   }
 
@@ -582,7 +584,7 @@ mojo.internal.bindings.ntp.open_windows.mojom.PageReceiver = class {
           const decoder = new mojo.internal.Decoder(message.payload, message.handles);
           const params = decoder.decodeStructInline(mojo.internal.bindings.ntp.open_windows.mojom.Page_SetOpenWindows_ParamsSpec.$.structSpec);
           console.log('[GeneratedReceiver] Calling impl.setOpenWindows');
-          const result = this.impl.setOpenWindows(params.arg_windows);
+          const result = this.impl.setOpenWindows(params.arg_details);
           break;
         }
       }
@@ -610,6 +612,14 @@ mojo.internal.Struct(
       mojo.internal.StructField('arg_subtitle', 16, 0, mojo.internal.String, null, false, 0, undefined),
     ],
     [[0, 32]]);
+
+// Struct: OpenWindowsDetails
+mojo.internal.Struct(
+    mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec, 'ntp.open_windows.mojom.OpenWindowsDetails', [
+      mojo.internal.StructField('arg_windows', 0, 0, mojo.internal.Array(mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_summary', 8, 0, mojo.internal.String, null, false, 0, undefined),
+    ],
+    [[0, 24]]);
 mojo.internal.Struct(
     mojo.internal.bindings.ntp.open_windows.mojom.PageHandlerFactory_CreatePageHandler_ParamsSpec, 'ntp.open_windows.mojom.PageHandlerFactory_CreatePageHandler_Params', [
       mojo.internal.StructField('arg_page', 0, 0, mojo.internal.InterfaceProxy(mojo.internal.bindings.ntp.open_windows.mojom.PageRemote), null, false, 0, undefined),
@@ -635,7 +645,7 @@ mojo.internal.Struct(
 
 mojo.internal.Struct(
     mojo.internal.bindings.ntp.open_windows.mojom.Page_SetOpenWindows_ParamsSpec, 'ntp.open_windows.mojom.Page_SetOpenWindows_Params', [
-      mojo.internal.StructField('arg_windows', 0, 0, mojo.internal.Array(mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowSpec, false), null, false, 0, undefined),
+      mojo.internal.StructField('arg_details', 0, 0, mojo.internal.bindings.ntp.open_windows.mojom.OpenWindowsDetailsSpec, null, false, 0, undefined),
     ],
     [[0, 16]]);
 

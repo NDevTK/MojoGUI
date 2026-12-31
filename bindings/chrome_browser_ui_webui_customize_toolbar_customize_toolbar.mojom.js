@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8248.0';
+        const versionStr = window.mojoVersion || '162.0.8250.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -259,6 +259,7 @@ mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentEntryPointPosition
   kLeftOfOmnibox: 0,
   kRightOfOmnibox: 1,
   kTabStrip: 2,
+  kFollowGlic: 3,
 };
 
 // Enum: AgentLeftClickAction
@@ -1159,14 +1160,15 @@ mojo.internal.Struct(
 mojo.internal.Struct(
     mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentSettingsSpec, 'side_panel.customize_chrome.mojom.AgentSettings', [
       mojo.internal.StructField('arg_entry_point_position', 0, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentEntryPointPositionSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_left_click_action', 4, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentLeftClickActionSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_side_panel_position', 8, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentSidePanelPositionSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_hover_behavior', 12, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentHoverBehaviorSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_hover_delay', 16, 0, mojo.internal.bindings.mojo_base.mojom.TimeDeltaSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_tab_indicator_style', 24, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentTabIndicatorStyleSpec, null, false, 0, undefined),
-      mojo.internal.StructField('arg_around_tab_indicator_supported', 28, 0, mojo.internal.Bool, false, false, 0, undefined),
-      mojo.internal.StructField('arg_show_notification_center_button', 28, 1, mojo.internal.Bool, false, false, 0, undefined),
-      mojo.internal.StructField('arg_show_actuation_overlay', 28, 2, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_follow_glic_position_supported', 4, 0, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_around_tab_indicator_supported', 4, 1, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_show_notification_center_button', 4, 2, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_show_actuation_overlay', 4, 3, mojo.internal.Bool, false, false, 0, undefined),
+      mojo.internal.StructField('arg_left_click_action', 8, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentLeftClickActionSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_side_panel_position', 12, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentSidePanelPositionSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_hover_behavior', 16, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentHoverBehaviorSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_tab_indicator_style', 20, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentTabIndicatorStyleSpec, null, false, 0, undefined),
+      mojo.internal.StructField('arg_hover_delay', 24, 0, mojo.internal.bindings.mojo_base.mojom.TimeDeltaSpec, null, false, 0, undefined),
       mojo.internal.StructField('arg_flyout_content', 32, 0, mojo.internal.bindings.side_panel.customize_chrome.mojom.AgentFlyoutContentSpec, null, false, 0, undefined),
     ],
     [[0, 48]]);

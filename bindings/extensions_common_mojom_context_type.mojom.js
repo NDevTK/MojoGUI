@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8248.0';
+        const versionStr = window.mojoVersion || '162.0.8250.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -139,7 +139,8 @@ mojo.internal.bindings.extensions.mojom.ContextType = {
   kUntrustedWebUi: 6,
   kOffscreenExtension: 7,
   kUserScript: 8,
-  kUnspecified: 9,
+  kAgentPage: 9,
+  kUnspecified: 10,
 };
 
 // Specs (at the end to ensure classes are defined for InterfaceProxy)

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T17:25:13.568798Z",
-  "version": "162.0.8248.0",
+  "generated_at": "2026-12-31T17:38:45.569678Z",
+  "version": "162.0.8250.0",
   "interfaces": [
     {
       "name": "LocalMainFrame",
@@ -6076,10 +6076,6 @@
       "methods": [
         "GetAgents",
         "ShowUI",
-        "NewConversation",
-        "ChatAboutTab",
-        "OpenConversation",
-        "OpenShortcut",
         "ClickNotification"
       ],
       "metadata": {
@@ -10371,15 +10367,14 @@
         "usage": {
           "associated": [],
           "direct": [
-            "Internal Interface: Inferred (Not in Desktop BinderMap)"
+            "Source: WebUI Binder (Restricted)"
           ]
         },
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter",
-          "feature:kAgents",
-          "feature:kAgentsPermissionElement"
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -10408,9 +10403,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpFooter",
-          "feature:kAgents",
-          "feature:kAgentsPermissionElement"
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -15993,12 +15987,8 @@
         "scope": "context",
         "category": "internal",
         "gates": [
-          "feature:kNtpTabGroupsModule",
-          "feature:kNtpWidgetPlatform",
-          "feature:kNtpWidgetPlatformTabGroupsParam",
-          "feature:kNtpWidgetPlatformChromeShortcutsParam",
-          "feature:kLaunchpad",
-          "feature:kNtpWidgetPlatformLaunchpadParam"
+          "feature:kGlicActorUi",
+          "feature:kGlicActorUiOverlay"
         ]
       }
     },
@@ -27404,11 +27394,7 @@
           ]
         },
         "scope": "context",
-        "category": "internal",
-        "gates": [
-          "feature:kGlicActorUi",
-          "feature:kGlicActorUiOverlay"
-        ]
+        "category": "internal"
       }
     },
     {
@@ -32325,6 +32311,7 @@
         "SetTabId",
         "AppWindowClosed",
         "NotifyRenderViewType",
+        "SetAgentPageExtensionId",
         "MessageInvoke",
         "ExecuteCode",
         "ExecuteDeclarativeScript",
