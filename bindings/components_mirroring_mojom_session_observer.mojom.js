@@ -50,7 +50,7 @@
         }
         
         // Get current version (may change after async detection)
-        const versionStr = window.mojoVersion || '162.0.8250.0';
+        const versionStr = window.mojoVersion || '162.0.8252.0';
         
         // Invalidate cache if version changed
         if (this._lastVersion !== versionStr) {
@@ -162,6 +162,8 @@ mojo.internal.bindings.mirroring.mojom.SessionError = {
   ENCODING_ERROR: 11,
   CAST_TRANSPORT_ERROR: 12,
   OPENSCREEN_SESSION_ERROR: 13,
+  OPENSCREEN_SESSION_INACTIVITY_TIMEOUT: 14,
+  OPENSCREEN_MESSAGE_PARSE_ERROR: 15,
 };
 
 // Interface: SessionObserver
